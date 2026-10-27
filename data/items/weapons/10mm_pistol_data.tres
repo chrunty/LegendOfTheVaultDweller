@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cnwovn6whgogv"]
+
+[ext_resource type="Texture2D" uid="uid://dkxgps48t4c3c" path="res://assets/icons/10mmPistol.png" id="1_dyvjf"]
+[ext_resource type="Script" uid="uid://b4ed5osjfe85e" path="res://scripts/resources/traits/ItemTrait.cs" id="1_eq04j"]
+[ext_resource type="PackedScene" uid="uid://cl24707id3qc0" path="res://prefabs/items/10mm_pistol_held.tscn" id="1_k7uuv"]
+[ext_resource type="Script" uid="uid://c31iu4g1xiwd1" path="res://scripts/resources/data/ItemData.cs" id="2_wpt0d"]
+[ext_resource type="Resource" uid="uid://bdspcy5f6dfnd" path="res://data/items/weapons/10mm_traits/10mm_weapon_stats_trait.tres" id="4_faiuu"]
+[ext_resource type="Resource" uid="uid://bra4518xqvdmi" path="res://data/items/weapons/10mm_traits/10mm_condition_trait.tres" id="5_cs85a"]
+[ext_resource type="Resource" uid="uid://8ijj3tkp7oyj" path="res://data/items/weapons/10mm_traits/10mm_magazine_trait.tres" id="6_mki3s"]
+[ext_resource type="PackedScene" uid="uid://8yg1xrdbev75" path="res://prefabs/items/10mm_pistol_world.tscn" id="7_k7uuv"]
+
+[resource]
+script = ExtResource("2_wpt0d")
+Id = &"10mm_pistol"
+DisplayName = "10mm Pistol"
+Description = "A Colt 6520 10mm autoloading pistol. Each pull of the trigger will automatically reload the firearm until the magazine is empty. Single shot only, using the powerful 10mm round."
+Icon = ExtResource("1_dyvjf")
+WorldScene = ExtResource("7_k7uuv")
+HeldScene = ExtResource("1_k7uuv")
+Traits = Array[ExtResource("1_eq04j")]([ExtResource("5_cs85a"), ExtResource("4_faiuu"), ExtResource("6_mki3s")])
+metadata/_custom_type_script = "uid://c31iu4g1xiwd1"

@@ -1,0 +1,40 @@
+[gd_scene format=4 uid="uid://dfy7n3vu7m1pq"]
+
+[ext_resource type="Material" uid="uid://clt2jjyxl2wtb" path="res://assets/Materials/Cave/cave_floor_01.tres" id="1_fd1v5"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_2ixlb"]
+_surfaces = [{
+"aabb": AABB(-0.5, -0.5, -0.5, 1, 0.5, 1),
+"attribute_data": PackedByteArray("AACAPwAAAAAAAAAAAAAAAAAAgD8AAIA/eoLaPsJpbj8Z9pU9wmkuPxn2lT3CaW4/AACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AACAPwAAgD8AAAAAAAAAAAAAAAAAAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAIA/AACAPwAAAAAAAAAAAACAPwAAgD8AAAAAAAAAAAAAAAAAAIA/eoLaPsJpLj8Z9pU9wmkuP3qC2j7CaW4/"),
+"format": 34359738391,
+"material": ExtResource("1_fd1v5"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAvwAAAL8AAAC/AAAAvwAAAAAAAAC/AAAAvwAAAL8AAAA/AAAAPwAAAL8AAAA/AAAAvwAAAAAAAAC/AAAAvwAAAL8AAAC/AAAAvwAAAL8AAAC/AAAAvwAAAL8AAAA/AAAAPwAAAL8AAAA/AAAAvwAAAL8AAAA/AAAAvwAAAAAAAAC/AAAAvwAAAAAAAAA/AAAAvwAAAL8AAAA/AAAAvwAAAAAAAAA/AAAAPwAAAAAAAAA/AAAAvwAAAAAAAAA/AAAAvwAAAAAAAAC/AAAAPwAAAAAAAAA/AAAAvwAAAL8AAAA/AAAAPwAAAAAAAAA/AAAAPwAAAL8AAAA/AAAAPwAAAAAAAAA/AAAAvwAAAAAAAAC/AAAAPwAAAL8AAAA/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/////v/+//z////+//7//P////7//v/8//38AAP//AAD/fwAA//8AAP9/AAD//wAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/////v/+//z////+//7//P////7//v/8/")
+}]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_svv77"]
+data = PackedVector3Array(-0.5, -0.5, -0.5, -0.5, 0, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0, -0.5, -0.5, 0, 0.5, -0.5, -0.5, 0.5, -0.5, 0, 0.5, 0.5, 0, 0.5, -0.5, 0, 0.5, -0.5, 0, -0.5, 0.5, 0, 0.5, -0.5, -0.5, 0.5, 0.5, 0, 0.5, 0.5, -0.5, 0.5, 0.5, 0, 0.5, -0.5, 0, -0.5, 0.5, -0.5, 0.5)
+
+[node name="CaveFloorDiagTile01" type="MeshInstance3D" unique_id=931019069]
+mesh = SubResource("ArrayMesh_2ixlb")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1971084980]
+visible = false
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1333221557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+size = Vector3(1, 0.5, 1)
+material = ExtResource("1_fd1v5")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="CSGCombiner3D/CSGBox3D2" unique_id=1992598878]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -0.70710677, -0.38739747, -0.70710677)
+operation = 2
+polygon = PackedVector2Array(0, 0, 0, 1, 2, 1, 2, 0)
+material = ExtResource("1_fd1v5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=609514630]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=82892562]
+shape = SubResource("ConcavePolygonShape3D_svv77")

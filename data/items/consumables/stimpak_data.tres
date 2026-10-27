@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cktgrr4lt1n2k"]
+
+[ext_resource type="Texture2D" uid="uid://b0n8hh8kkq45u" path="res://assets/icons/Stimpak.png" id="1_24c0q"]
+[ext_resource type="Script" uid="uid://b4ed5osjfe85e" path="res://scripts/resources/traits/ItemTrait.cs" id="2_24c0q"]
+[ext_resource type="PackedScene" uid="uid://bvhvrb5fcuuky" path="res://prefabs/items/stimpak_world.tscn" id="3_24c0q"]
+[ext_resource type="Script" uid="uid://c31iu4g1xiwd1" path="res://scripts/resources/data/ItemData.cs" id="3_m0gah"]
+
+[resource]
+script = ExtResource("3_m0gah")
+Id = &"stimpak"
+DisplayName = "Stimpak"
+Description = "A healing chem. When injected, the chem provides immediate healing of minor wounds."
+Icon = ExtResource("1_24c0q")
+MaxStack = 99
+WorldScene = ExtResource("3_24c0q")
+metadata/_custom_type_script = "uid://c31iu4g1xiwd1"

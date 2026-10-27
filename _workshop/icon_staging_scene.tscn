@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://d1deno4hne60u"]
+
+[ext_resource type="Texture2D" path="res://assets/icons/FO2Stimpak.png" id="1_7bsro"]
+[ext_resource type="ArrayMesh" uid="uid://dm561q8538c5c" path="res://assets/equipment/10mm_pistol/10mmProjectile.tres" id="1_pv1lm"]
+[ext_resource type="ArrayMesh" uid="uid://cl1x8m5tgcaq4" path="res://assets/equipment/stimpak/Stimpak.tres" id="3_fsktr"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7bsro"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_fsktr"]
+sky_material = SubResource("ProceduralSkyMaterial_7bsro")
+
+[sub_resource type="Environment" id="Environment_w8imk"]
+background_mode = 2
+sky = SubResource("Sky_fsktr")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pv1lm"]
+albedo_color = Color(1, 0.35711798, 0.23591375, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f35eo"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7bsro"]
+albedo_color = Color(0.6888507, 0.5792899, 0.22288078, 1)
+metallic = 0.5
+roughness = 0.25
+
+[node name="IconStagingScene" type="Node3D" unique_id=1899663072]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=532386349]
+environment = SubResource("Environment_w8imk")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=685848489]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="FloorCheck" type="CSGBox3D" parent="." unique_id=439123353]
+transform = Transform3D(0.9999988, 0, 0, 0, -4.371139e-08, -0.9999992, 0, 1, -4.3711353e-08, 0, 0, 0)
+visible = false
+size = Vector3(1, 1, 0.001)
+material = SubResource("StandardMaterial3D_pv1lm")
+
+[node name="CameraAnchor" type="Node3D" parent="." unique_id=366804184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013017163, 0, -0.03237643)
+
+[node name="Camera3D" type="Camera3D" parent="CameraAnchor" unique_id=523043168]
+transform = Transform3D(0.38775697, -0.27155787, 0.8808524, 0, 0.9556184, 0.29460746, -0.9217617, -0.1142361, 0.37054768, 0.13707821, 0.07830335, 0.0686814)
+fov = 41.0
+
+[node name="GreenScreen" type="CSGBox3D" parent="CameraAnchor/Camera3D" unique_id=372089257]
+transform = Transform3D(0.99999875, 1.4901161e-08, -1.7881393e-07, -3.7252903e-08, 1, 3.7252903e-07, -6.854534e-07, 8.195639e-08, 0.9999992, -4.0978193e-08, -9.685755e-08, -0.47420064)
+size = Vector3(0.6933594, 0.43579102, 0.001)
+material = SubResource("StandardMaterial3D_f35eo")
+
+[node name="Referance" type="Sprite3D" parent="CameraAnchor/Camera3D/GreenScreen" unique_id=1784593570]
+transform = Transform3D(0.5224999, 0, 0, 0, 0.5224999, 0, 0, 0, 1, 0, 6.4028427e-10, 0.013875506)
+visible = false
+texture = ExtResource("1_7bsro")
+
+[node name="10mmAmmoIcon" type="Node3D" parent="." unique_id=768885652]
+visible = false
+
+[node name="10mmProjectile" type="CSGMesh3D" parent="10mmAmmoIcon" unique_id=244359023]
+transform = Transform3D(1, 0, 0, 0, 1.3113416e-07, -1, 0, 1, 1.3113416e-07, -0.017470434, 0.024, 0.020995872)
+mesh = ExtResource("1_pv1lm")
+material = SubResource("StandardMaterial3D_7bsro")
+
+[node name="10mmProjectile2" type="CSGMesh3D" parent="10mmAmmoIcon" unique_id=185505699]
+transform = Transform3D(1, 0, 0, 0, 1.3113416e-07, -1, 0, 1, 1.3113416e-07, -0.026475154, 0.024, -0.032822333)
+mesh = ExtResource("1_pv1lm")
+material = SubResource("StandardMaterial3D_7bsro")
+
+[node name="10mmProjectile3" type="CSGMesh3D" parent="10mmAmmoIcon" unique_id=515778143]
+transform = Transform3D(1, 0, 0, 0, 1.3113416e-07, -1, 0, 1, 1.3113416e-07, 0.013143174, 0.024, -0.1089469)
+mesh = ExtResource("1_pv1lm")
+material = SubResource("StandardMaterial3D_7bsro")
+
+[node name="10mmProjectile4" type="CSGMesh3D" parent="10mmAmmoIcon" unique_id=808249715]
+transform = Transform3D(0.9893768, 1.2709095e-08, -0.1453751, 0, -1, -8.742279e-08, -0.14537512, 8.6494055e-08, -0.98937666, 0.014, 0.015, -0.006)
+mesh = ExtResource("1_pv1lm")
+material = SubResource("StandardMaterial3D_7bsro")
+
+[node name="10mmProjectile5" type="CSGMesh3D" parent="10mmAmmoIcon" unique_id=1906920895]
+transform = Transform3D(0.2024798, -8.561195e-08, 0.97928655, 1.7763568e-15, -1, -8.74228e-08, 0.9792869, 1.7701337e-08, -0.20247972, 0.03732358, 0.015100211, -0.068885356)
+mesh = ExtResource("1_pv1lm")
+
+[node name="SimpakIcon" type="Node3D" parent="." unique_id=1647091138]
+visible = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SimpakIcon" unique_id=1232628880]
+transform = Transform3D(0.4179891, -0.1740392, 0.21212137, -0.12953721, 0.21558611, 0.4321374, -0.24187851, -0.41621268, 0.1351362, 0, 0.031, -0.012)
+mesh = ExtResource("3_fsktr")

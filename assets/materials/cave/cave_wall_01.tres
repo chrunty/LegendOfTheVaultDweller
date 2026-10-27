@@ -1,0 +1,25 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cvla33mygf5cg"]
+
+[ext_resource type="Texture2D" uid="uid://b6mdeabtpua1w" path="res://assets/materials/textures/Groove/Groove_Albedo.png" id="1_g0ji4"]
+[ext_resource type="Texture2D" uid="uid://bv3wlcq16x1u6" path="res://assets/materials/textures/Groove/Groove_AO.png" id="2_fobd5"]
+[ext_resource type="Texture2D" uid="uid://c1lpmue0mo0nh" path="res://assets/materials/textures/Groove/Groove_Displacement.exr" id="3_eddb6"]
+[ext_resource type="Texture2D" uid="uid://b6bybsst6rv5a" path="res://assets/materials/textures/Groove/Groove_Metalness.png" id="4_jjb8e"]
+[ext_resource type="Texture2D" uid="uid://djpcmkwp3wpwy" path="res://assets/materials/textures/Groove/Groove_Normal.png" id="5_otk3i"]
+[ext_resource type="Texture2D" uid="uid://c8bguv1tninxk" path="res://assets/materials/textures/Groove/Groove_Roughness.png" id="6_xqmkt"]
+
+[resource]
+albedo_color = Color(0.86414003, 0.8157525, 0.8803013, 1)
+albedo_texture = ExtResource("1_g0ji4")
+metallic_specular = 0.1
+metallic_texture = ExtResource("4_jjb8e")
+roughness_texture = ExtResource("6_xqmkt")
+normal_enabled = true
+normal_texture = ExtResource("5_otk3i")
+ao_enabled = true
+ao_texture = ExtResource("2_fobd5")
+heightmap_texture = ExtResource("3_eddb6")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv2_world_triplanar = true
+texture_filter = 2

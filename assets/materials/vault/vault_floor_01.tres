@@ -1,0 +1,25 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ba5h62h418g4a"]
+
+[ext_resource type="Texture2D" uid="uid://rk46o2uacy83" path="res://assets/materials/textures/vault_floor_01/vault_floor_01_Diffuse.png" id="1_bx16i"]
+[ext_resource type="Texture2D" uid="uid://cmw76f1niwh5s" path="res://assets/materials/textures/vault_floor_01/vault_floor_01_AO.png" id="2_ph4pa"]
+[ext_resource type="Texture2D" uid="uid://c27s4l6m1srkh" path="res://assets/materials/textures/vault_floor_01/vault_floor_01_Displacement.exr" id="3_pgydh"]
+[ext_resource type="Texture2D" uid="uid://dob0s7l2faorn" path="res://assets/materials/textures/vault_floor_01/vault_floor_01_Specular.png" id="4_vhg6s"]
+[ext_resource type="Texture2D" uid="uid://dye6h4ll4u18u" path="res://assets/materials/textures/vault_floor_01/vault_floor_01_Normal.png" id="5_4jc77"]
+[ext_resource type="Texture2D" uid="uid://6n3no380hin4" path="res://assets/materials/textures/vault_floor_01/vault_floor_01_Roughness.png" id="6_quhn3"]
+
+[resource]
+albedo_color = Color(0.86, 0.93, 1, 1)
+albedo_texture = ExtResource("1_bx16i")
+metallic_specular = 0.1
+metallic_texture = ExtResource("4_vhg6s")
+roughness = 0.75
+roughness_texture = ExtResource("6_quhn3")
+normal_enabled = true
+normal_texture = ExtResource("5_4jc77")
+ao_enabled = true
+ao_light_affect = 0.4
+ao_texture = ExtResource("2_ph4pa")
+ao_texture_channel = 4
+heightmap_enabled = true
+heightmap_texture = ExtResource("3_pgydh")
+texture_filter = 0

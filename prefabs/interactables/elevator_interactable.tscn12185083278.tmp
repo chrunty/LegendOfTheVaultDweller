@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dc86yndw7v1p7"]
+
+[ext_resource type="PackedScene" uid="uid://bc0pqfyxy3akq" path="res://Assets/Meshes/Props/elevator.tscn" id="1_6nkgs"]
+[ext_resource type="Script" uid="uid://38qns6fof77x" path="res://Scripts/Interactables/elevator_interactable.gd" id="1_m8bc5"]
+[ext_resource type="PackedScene" uid="uid://blrfil2trqtcv" path="res://Scenes/Cogs/action_point_cog.tscn" id="4_xdrms"]
+[ext_resource type="PackedScene" uid="uid://dkjy5lo3fqt30" path="res://Assets/Interactables/elevator_door_interactable.tscn" id="5_tb0ms"]
+[ext_resource type="PackedScene" uid="uid://coty35x7ky28m" path="res://Assets/Meshes/Props/vault_ceiling_light_02.tscn" id="6_yf7hw"]
+[ext_resource type="PackedScene" uid="uid://65dgrh2twijb" path="res://Assets/Animations/vault_door_panel_animation.tscn" id="9_tyt82"]
+
+[node name="ElevatorInteractable" type="Node3D" unique_id=980242975 node_paths=PackedStringArray("_action_points")]
+script = ExtResource("1_m8bc5")
+_action_points = [NodePath("ActionPointCog")]
+
+[node name="ElevatorMesh" parent="." unique_id=1004596272 instance=ExtResource("1_6nkgs")]
+unique_name_in_owner = true
+
+[node name="VaultCeilingLight" parent="." unique_id=1012492454 instance=ExtResource("6_yf7hw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9916483, 0)
+
+[node name="_DebugFacingDirection" parent="VaultCeilingLight" index="0" unique_id=335784415]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.988, 0)
+visible = false
+
+[node name="SpotLight3D" parent="VaultCeilingLight" index="4" unique_id=852888339]
+spot_range = 2.25
+spot_angle = 28.0
+
+[node name="OmniLight3D2" parent="VaultCeilingLight/SpotLight3D" index="0" unique_id=1502418349]
+omni_range = 2.0
+
+[node name="ElevatorDoorInteractable" parent="." unique_id=2076194838 node_paths=PackedStringArray("_handle_animation") instance=ExtResource("5_tb0ms")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.925)
+_handle_animation = NodePath("HandleAnimationCog")
+
+[node name="HandleAnimationCog" parent="ElevatorDoorInteractable" unique_id=1686890459 instance=ExtResource("9_tyt82")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99999994, -2.0750003)
+animation_name = "Open"
+
+[node name="CSGBox3D" parent="ElevatorDoorInteractable/HandleAnimationCog/DoorPanelBlockMesh" parent_id_path=PackedInt32Array(1686890459, 2037379277) index="0" unique_id=245998252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.26099998)
+size = Vector3(0.3, 0.45000002, 0.13)
+
+[node name="CSGBox3D2" parent="ElevatorDoorInteractable/HandleAnimationCog/DoorPanelBlockMesh/CSGBox3D" index="0" unique_id=938610364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.100000024, 0.011500001)
+size = Vector3(0.2, 0.15, 0.169)
+
+[node name="CSGCylinder3D" parent="ElevatorDoorInteractable/HandleAnimationCog/DoorPanelBlockMesh/CSGBox3D" index="1" unique_id=1563703199]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.05, 0.0306862, 0.008125007)
+height = 0.16625
+
+[node name="CSGCylinder3D2" parent="ElevatorDoorInteractable/HandleAnimationCog/DoorPanelBlockMesh/CSGBox3D" index="2" unique_id=837067385]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.05, 0.0306862, 0.008125007)
+height = 0.16625
+
+[node name="CSGCylinder3D3" parent="ElevatorDoorInteractable/HandleAnimationCog/DoorPanelBlockMesh/CSGBox3D" index="3" unique_id=544359161]
+transform = Transform3D(-0.8660255, -2.167171e-08, 0.5000001, 0.5000001, 3.7748954e-08, 0.8660255, -3.764273e-08, 1, -2.1855698e-08, 9.240079e-09, 0.15000004, 0.047499955)
+height = 0.103
+
+[node name="CSGCylinder3D6" parent="ElevatorDoorInteractable/HandleAnimationCog/DoorPanelBlockMesh/CSGBox3D" index="4" unique_id=1493893924]
+transform = Transform3D(0.70710677, 1.2802769e-08, 0.70710665, 0.70710665, -3.0908616e-08, -0.70710677, 1.2802767e-08, 1, -3.0908613e-08, -9.272586e-09, 0.15000004, -0.02700007)
+
+[node name="ActionPointCog" parent="." unique_id=51983857 instance=ExtResource("4_xdrms")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.22500002)
+
+[node name="PromptCog" parent="ActionPointCog" index="0" unique_id=1765733686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.54399997)
+
+[node name="CollisionShape3D" parent="ActionPointCog" index="1" unique_id=279366033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.997, -0.594)
+
+[editable path="VaultCeilingLight"]
+[editable path="ElevatorDoorInteractable/HandleAnimationCog"]
+[editable path="ActionPointCog"]

@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://blrfil2trqtcv"]
+
+[ext_resource type="Script" uid="uid://btigjlxaq0umq" path="res://scripts/interactables/cogs/ActionPointCog.cs" id="1_axrcl"]
+[ext_resource type="FontFile" uid="uid://ccjqb2ohnyio5" path="res://assets/fonts/r_fallouty.ttf" id="2_m3nnq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_55512"]
+size = Vector3(0.7, 0.8, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_upnov"]
+transparency = 1
+albedo_color = Color(0.18, 0.8086668, 1, 0.15686275)
+
+[node name="ActionPointCog" type="Area3D" unique_id=972048041 node_paths=PackedStringArray("promptLabel")]
+collision_layer = 12
+collision_mask = 8
+script = ExtResource("1_axrcl")
+promptLabel = NodePath("Prompt")
+
+[node name="Prompt" type="Label3D" parent="." unique_id=1765733686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.40000004)
+pixel_size = 0.0025
+modulate = Color(0.44320756, 0.78001064, 0.30564013, 1)
+text = "--DEBUG--"
+font = ExtResource("2_m3nnq")
+vertical_alignment = 2
+uppercase = true
+line_spacing = -10.0
+autowrap_trim_flags = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=279366033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -0.4)
+shape = SubResource("BoxShape3D_55512")
+
+[node name="_DebugPromptFacingDirection" type="CSGCylinder3D" parent="." unique_id=670554960]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+height = 0.12452344
+sides = 16
+material = SubResource("StandardMaterial3D_upnov")
+metadata/_edit_group_ = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="_DebugPromptFacingDirection" unique_id=2066224236]
+operation = 2
+radius = 0.4
+height = 0.5
+sides = 3
+material = SubResource("StandardMaterial3D_upnov")
+
+[connection signal="area_entered" from="." to="." method="_OnAreaEnteredPoint"]
+[connection signal="area_exited" from="." to="." method="_OnAreaExitedPoint"]

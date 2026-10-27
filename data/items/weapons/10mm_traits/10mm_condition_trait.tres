@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ConditionTrait" format=3 uid="uid://bra4518xqvdmi"]
+
+[ext_resource type="Script" uid="uid://rqedbo2187a6" path="res://scripts/resources/traits/ConditionTrait.cs" id="1_bv3ca"]
+
+[resource]
+script = ExtResource("1_bv3ca")
+metadata/_custom_type_script = "uid://rqedbo2187a6"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="InventoryData" format=3 uid="uid://dwxevej4ci6f2"]
+
+[ext_resource type="Script" uid="uid://c31iu4g1xiwd1" path="res://scripts/resources/data/ItemData.cs" id="1_j6a3r"]
+[ext_resource type="Resource" uid="uid://cnwovn6whgogv" path="res://data/items/weapons/10mm_pistol_data.tres" id="2_wl4s5"]
+[ext_resource type="Resource" uid="uid://57wpysadhbil" path="res://data/items/ammo/10mm_jhp_ammo_data.tres" id="3_wl4s5"]
+[ext_resource type="Script" uid="uid://7k8rat55t0wa" path="res://scripts/resources/data/InventoryData.cs" id="4_4kqcc"]
+[ext_resource type="Resource" uid="uid://cktgrr4lt1n2k" path="res://data/items/consumables/stimpak_data.tres" id="4_p6wbn"]
+
+[resource]
+script = ExtResource("4_4kqcc")
+InvItems = Dictionary[ExtResource("1_j6a3r"), int]({
+ExtResource("2_wl4s5"): 1,
+ExtResource("3_wl4s5"): 32,
+ExtResource("4_p6wbn"): 3
+})
+metadata/_custom_type_script = "uid://7k8rat55t0wa"

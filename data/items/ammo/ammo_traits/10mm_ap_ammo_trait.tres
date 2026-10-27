@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AmmoTrait" format=3 uid="uid://duq5kqa4636ts"]
+
+[ext_resource type="ArrayMesh" uid="uid://dm561q8538c5c" path="res://assets/equipment/10mm_pistol/10mmProjectile.tres" id="2_drwoe"]
+[ext_resource type="PackedScene" uid="uid://drvv882kg8c2v" path="res://assets/particles/ProjectileSpark.tscn" id="2_sab0i"]
+[ext_resource type="PackedScene" uid="uid://cxm8y37f70gcr" path="res://prefabs/items/base_projectile.tscn" id="3_mvduo"]
+[ext_resource type="Script" uid="uid://ewo5at0buskn" path="res://scripts/resources/traits/AmmoTrait.cs" id="4_08g25"]
+
+[resource]
+script = ExtResource("4_08g25")
+DamageModifier = 0.5
+DamageResistanceMultiplier = 0.75
+ProjectileScene = ExtResource("3_mvduo")
+ProjectileMesh = ExtResource("2_drwoe")
+ImpactEffectScene = ExtResource("2_sab0i")
+metadata/_custom_type_script = "uid://ewo5at0buskn"

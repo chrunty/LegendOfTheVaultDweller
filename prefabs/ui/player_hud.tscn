@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://4ie2knts76j0"]
+
+[ext_resource type="Script" uid="uid://cotg4pt0m0wq1" path="res://scripts/ui/PlayerHud.cs" id="1_jh2mb"]
+[ext_resource type="Texture2D" uid="uid://dcag5wn1q3aax" path="res://assets/ui/crosshair.png" id="1_pi8qp"]
+[ext_resource type="FontFile" uid="uid://8suqvsxesjo1" path="res://assets/fonts/JH_FALLOUT.TTF" id="1_y31ga"]
+
+[sub_resource type="Theme" id="Theme_jh2mb"]
+default_font = ExtResource("1_y31ga")
+default_font_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y31ga"]
+bg_color = Color(0.1428257, 0.1428257, 0.1428257, 0.8)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 20
+
+[node name="PlayerHUD" type="Control" unique_id=458957083 node_paths=PackedStringArray("healthLabel", "ammoLabel", "itemIcon")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("1_jh2mb")
+healthLabel = NodePath("HealthPanel/HealthLabel")
+ammoLabel = NodePath("AmmoPanel/AmmoLabel")
+itemIcon = NodePath("IconPanel/ItemIcon")
+
+[node name="Crosshair" type="TextureRect" parent="." unique_id=610512040]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("1_pi8qp")
+expand_mode = 3
+
+[node name="HealthPanel" type="Panel" parent="." unique_id=449496489]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = -64.0
+offset_right = 120.0
+offset_bottom = -14.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+theme = SubResource("Theme_jh2mb")
+theme_override_styles/panel = SubResource("StyleBoxFlat_y31ga")
+
+[node name="HealthLabel" type="Label" parent="HealthPanel" unique_id=1450910013]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -42.0
+offset_top = -21.5
+offset_right = 42.0
+offset_bottom = 21.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
+text = "Health:
+0/*"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AmmoPanel" type="Panel" parent="." unique_id=2051473414]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -121.0
+offset_top = -64.0
+offset_right = -16.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(1, 1)
+theme = SubResource("Theme_jh2mb")
+theme_override_styles/panel = SubResource("StyleBoxFlat_y31ga")
+
+[node name="AmmoLabel" type="Label" parent="AmmoPanel" unique_id=1505021302]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -21.5
+offset_right = 35.0
+offset_bottom = 21.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "Ammo:
+0/*"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IconPanel" type="Panel" parent="." unique_id=578338301]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -178.0
+offset_top = -64.0
+offset_right = -128.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(1, 1)
+theme = SubResource("Theme_jh2mb")
+theme_override_styles/panel = SubResource("StyleBoxFlat_y31ga")
+
+[node name="ItemIcon" type="TextureRect" parent="IconPanel" unique_id=1792847361]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 5

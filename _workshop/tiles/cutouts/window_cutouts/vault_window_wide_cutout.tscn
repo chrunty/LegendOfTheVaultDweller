@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dodmoacwqij5l"]
+
+[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/Materials/Vault/vault_trim.tres" id="1_r1kvm"]
+
+[node name="VaultWindowWideCutout" type="CSGCombiner3D" unique_id=1840145239]
+operation = 2
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1874407490]
+size = Vector3(2, 1.55, 1)
+material = ExtResource("1_r1kvm")

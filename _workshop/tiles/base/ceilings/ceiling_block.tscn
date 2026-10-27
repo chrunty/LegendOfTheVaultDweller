@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cemb7vpec6pdx"]
+
+[ext_resource type="Material" uid="uid://bgbu6hpu6m2l3" path="res://assets/Materials/Grids/grid_04.tres" id="1_r6nbm"]
+
+[node name="CeilingBlock" type="CSGCombiner3D" unique_id=1998407726]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=573846479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+size = Vector3(1, 0.1, 1)
+material = ExtResource("1_r6nbm")

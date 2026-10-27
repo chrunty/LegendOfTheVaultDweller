@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cl24707id3qc0"]
+
+[ext_resource type="ArrayMesh" uid="uid://8bgtkh7mwgh4" path="res://assets/equipment/10mm_pistol/10mmFrame.tres" id="1_e51hh"]
+[ext_resource type="Script" uid="uid://dbsnure6jb8yn" path="res://scripts/equipment/rigs/RangedWeaponRig.cs" id="1_vvs60"]
+[ext_resource type="ArrayMesh" uid="uid://qrcxdd3wt8hr" path="res://assets/equipment/10mm_pistol/10mmCylinder.tres" id="2_bw885"]
+[ext_resource type="ArrayMesh" uid="uid://denn2fv1p4diw" path="res://assets/equipment/10mm_pistol/10mmHammer.tres" id="3_k6bp1"]
+[ext_resource type="Script" uid="uid://coloijcsbhcy3" path="res://scripts/equipment/cogs/MuzzleCog.cs" id="4_3lt8l"]
+[ext_resource type="ArrayMesh" uid="uid://tkyny5iusyde" path="res://assets/equipment/10mm_pistol/10mmTrigger.tres" id="4_wmxvj"]
+[ext_resource type="Script" uid="uid://duu2w8yee10dm" path="res://scripts/shared/cogs/AnimationCog.cs" id="8_eehwh"]
+[ext_resource type="Script" uid="uid://b4yk7ayx4tq5s" path="res://scripts/equipment/cogs/MagazineCog.cs" id="9_45cg8"]
+
+[sub_resource type="Animation" id="Animation_833g4"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_e51hh"]
+resource_name = "fire"
+
+[sub_resource type="Animation" id="Animation_bw885"]
+resource_name = "no_ammo"
+
+[sub_resource type="Animation" id="Animation_k6bp1"]
+resource_name = "reload"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wmxvj"]
+_data = {
+&"RESET": SubResource("Animation_833g4"),
+&"fire": SubResource("Animation_e51hh"),
+&"no_ammo": SubResource("Animation_bw885"),
+&"reload": SubResource("Animation_k6bp1")
+}
+
+[node name="10mmPistolHeld" type="Node3D" unique_id=1617097208 node_paths=PackedStringArray("animationCog", "muzzleCog", "ammoCog")]
+script = ExtResource("1_vvs60")
+animationCog = NodePath("AnimationCog")
+muzzleCog = NodePath("Mesh/10mmFrame/MuzzleCog")
+ammoCog = NodePath("MagazineCog")
+
+[node name="Mesh" type="Node3D" parent="." unique_id=364308084]
+
+[node name="10mmFrame" type="MeshInstance3D" parent="Mesh" unique_id=525067615]
+mesh = ExtResource("1_e51hh")
+
+[node name="10mmCylinder" type="MeshInstance3D" parent="Mesh/10mmFrame" unique_id=2019534864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05545325, -0.018975139)
+mesh = ExtResource("2_bw885")
+
+[node name="10mmHammer" type="MeshInstance3D" parent="Mesh/10mmFrame" unique_id=1993967570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.083308205, 0.03204705)
+mesh = ExtResource("3_k6bp1")
+
+[node name="10mmTrigger" type="MeshInstance3D" parent="Mesh/10mmFrame" unique_id=796101681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.014708005, -0.04283008)
+mesh = ExtResource("4_wmxvj")
+
+[node name="MuzzleCog" type="Marker3D" parent="Mesh/10mmFrame" unique_id=841191377]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 1, -2.456461e-09, 0.086955085, -0.21454924)
+script = ExtResource("4_3lt8l")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1254889098]
+libraries/ = SubResource("AnimationLibrary_wmxvj")
+
+[node name="AnimationCog" type="Node" parent="." unique_id=833161379 node_paths=PackedStringArray("animationPlayer", "toggleNodeVisiblity")]
+script = ExtResource("8_eehwh")
+animationPlayer = NodePath("../AnimationPlayer")
+toggleNodeVisiblity = []
+
+[node name="MagazineCog" type="Node" parent="." unique_id=1408707535]
+script = ExtResource("9_45cg8")

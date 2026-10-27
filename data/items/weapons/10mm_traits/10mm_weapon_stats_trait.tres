@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WeaponTrait" format=3 uid="uid://bdspcy5f6dfnd"]
+
+[ext_resource type="Script" uid="uid://c4f46hddp7jte" path="res://scripts/resources/traits/WeaponTrait.cs" id="1_dey5j"]
+
+[resource]
+script = ExtResource("1_dey5j")
+MinDamage = 5
+MaxDamage = 12
+Range = 25.0
+metadata/_custom_type_script = "uid://c4f46hddp7jte"

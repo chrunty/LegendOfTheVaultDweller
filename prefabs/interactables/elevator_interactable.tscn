@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dc86yndw7v1p7"]
+
+[ext_resource type="PackedScene" uid="uid://bc0pqfyxy3akq" path="res://_workshop/props/elevator.tscn" id="1_6nkgs"]
+[ext_resource type="Script" uid="uid://ls5am0nlnupm" path="res://scripts/interactables/BaseInteractable.cs" id="1_n43qu"]
+[ext_resource type="Script" uid="uid://clsw2f1b6heii" path="res://scripts/interactables/rigs/DoorRig.cs" id="3_66881"]
+[ext_resource type="PackedScene" uid="uid://blrfil2trqtcv" path="res://prefabs/interactables/action_point_cog.tscn" id="4_xdrms"]
+[ext_resource type="PackedScene" uid="uid://bqe61ago80q4t" path="res://_workshop/animations/elevator_door_animation.tscn" id="4_yf7hw"]
+[ext_resource type="Script" uid="uid://b2dl4un3bygmo" path="res://scripts/shared/cogs/TimerCog.cs" id="6_gxlff"]
+[ext_resource type="PackedScene" uid="uid://coty35x7ky28m" path="res://_workshop/props/vault_light_tall_ceiling_01_mesh.tscn" id="6_yf7hw"]
+[ext_resource type="PackedScene" uid="uid://65dgrh2twijb" path="res://_workshop/animations/vault_door_panel_animation.tscn" id="9_tyt82"]
+
+[node name="ElevatorInteractable" type="Node3D" unique_id=980242975 node_paths=PackedStringArray("actionPoints", "rigs")]
+script = ExtResource("1_n43qu")
+InteractableName = "Elevator"
+actionPoints = [NodePath("ElevatorDoor/ActionPointCog")]
+rigs = [NodePath("ElevatorDoor")]
+
+[node name="ElevatorMesh" parent="." unique_id=1004596272 instance=ExtResource("1_6nkgs")]
+
+[node name="VaultCeilingLight" parent="." unique_id=1012492454 instance=ExtResource("6_yf7hw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9916483, 0)
+
+[node name="_DebugFacingDirection" parent="VaultCeilingLight" index="0" unique_id=335784415]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.988, 0)
+visible = false
+
+[node name="SpotLight3D" parent="VaultCeilingLight/LightSwitch" parent_id_path=PackedInt32Array(1012492454, 1488151019) index="0" unique_id=852888339]
+spot_range = 2.25
+spot_angle = 28.0
+
+[node name="ElevatorDoor" type="Node3D" parent="." unique_id=264561549 node_paths=PackedStringArray("doorAnimation", "handleAnimation", "autoCloseTimer")]
+script = ExtResource("3_66881")
+doorAnimation = NodePath("DoorAnimationCog")
+handleAnimation = NodePath("HandleAnimationCog")
+autoCloseTimer = NodePath("AutoCloseCog")
+
+[node name="DoorAnimationCog" parent="ElevatorDoor" unique_id=958204767 instance=ExtResource("4_yf7hw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.195639e-08, 0, 0.925)
+
+[node name="HandleAnimationCog" parent="ElevatorDoor" unique_id=1686890459 instance=ExtResource("9_tyt82")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.2, 0, 0.99999994, -0.90000033)
+
+[node name="CSGCylinder3D3" parent="ElevatorDoor/HandleAnimationCog" index="1" unique_id=544359161]
+transform = Transform3D(-0.8660255, -2.167171e-08, 0.5000001, 0.5000001, 3.7748954e-08, 0.8660255, -3.764273e-08, 1, -2.1855698e-08, 8.71454e-09, 0.15000004, 0.32175064)
+height = 0.1515
+
+[node name="CSGCylinder3D5" parent="ElevatorDoor/HandleAnimationCog/CSGCylinder3D3" index="0" unique_id=1264973097]
+transform = Transform3D(1, -1.4210855e-13, 4.113539e-16, 6.750156e-13, 0.99999434, 1.7763568e-15, 8.226935e-16, 9.592327e-14, 0.5, 0.049497306, 0.027656078, -3.5762787e-07)
+height = 0.0813125
+
+[node name="ActionPointCog" parent="ElevatorDoor" unique_id=51983857 instance=ExtResource("4_xdrms")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.22500002)
+
+[node name="Prompt" parent="ElevatorDoor/ActionPointCog" index="0" unique_id=1765733686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.54399997)
+
+[node name="CollisionShape3D" parent="ElevatorDoor/ActionPointCog" index="1" unique_id=279366033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.997, -0.594)
+
+[node name="AutoCloseCog" type="Node" parent="ElevatorDoor" unique_id=2121110998]
+unique_name_in_owner = true
+script = ExtResource("6_gxlff")
+
+[editable path="VaultCeilingLight"]
+[editable path="ElevatorDoor/HandleAnimationCog"]
+[editable path="ElevatorDoor/ActionPointCog"]

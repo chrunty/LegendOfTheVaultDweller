@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://l1pvfdutdkv5"]
+
+[ext_resource type="Script" path="res://Scripts/UI/trade_ui.gd" id="1_81mrm"]
+[ext_resource type="Texture2D" uid="uid://cm28ai5o7c1ey" path="res://assets/UI/MenuBackground.png" id="2_xlqd7"]
+[ext_resource type="PackedScene" uid="uid://dsd1ilmyyptu7" path="res://prefabs/ui/inv_item_slot.tscn" id="3_hh5fw"]
+
+[node name="TradeUi" type="Control" unique_id=1219920267]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_81mrm")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1474028954]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 47.0
+offset_top = 10.0
+offset_right = -47.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_xlqd7")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="TextureRect" unique_id=811173383]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 66.0
+offset_top = 61.0
+offset_right = -538.0
+offset_bottom = -75.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerInventory" type="GridContainer" parent="TextureRect/ScrollContainer" unique_id=790999530]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="InventoryUiSlot" parent="TextureRect/ScrollContainer/PlayerInventory" unique_id=1585457237 instance=ExtResource("3_hh5fw")]
+layout_mode = 2
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="TextureRect" unique_id=2058664684]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 534.0
+offset_top = 61.0
+offset_right = -66.0
+offset_bottom = -75.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OtherInventory" type="GridContainer" parent="TextureRect/ScrollContainer2" unique_id=1487513902]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="InventoryUiSlot" parent="TextureRect/ScrollContainer2/OtherInventory" unique_id=613166696 instance=ExtResource("3_hh5fw")]
+layout_mode = 2

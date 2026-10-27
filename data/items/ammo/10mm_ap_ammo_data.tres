@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://lw6qk1iwcb2m"]
+
+[ext_resource type="Texture2D" uid="uid://c7puk2q7yk8a2" path="res://assets/icons/10mmAmmo.png" id="1_2nh3q"]
+[ext_resource type="Script" uid="uid://b4ed5osjfe85e" path="res://scripts/resources/traits/ItemTrait.cs" id="1_c411v"]
+[ext_resource type="Script" uid="uid://c31iu4g1xiwd1" path="res://scripts/resources/data/ItemData.cs" id="2_857bs"]
+[ext_resource type="Resource" uid="uid://duq5kqa4636ts" path="res://data/items/ammo/ammo_traits/10mm_ap_ammo_trait.tres" id="3_yqpq2"]
+
+[resource]
+script = ExtResource("2_857bs")
+Id = &"10mm_ap_rounds"
+DisplayName = "10mm AP Rounds"
+Description = "The AP gives more power to cut through armor but has lower overall damage."
+Icon = ExtResource("1_2nh3q")
+Traits = Array[ExtResource("1_c411v")]([ExtResource("3_yqpq2")])
+metadata/_custom_type_script = "uid://c31iu4g1xiwd1"

@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://ip8lpmbnui1d"]
+
+[ext_resource type="Script" uid="uid://0t10ycpx03lv" path="res://scripts/characters/CharacterController.cs" id="1_3vyb7"]
+[ext_resource type="Resource" uid="uid://cd08qwyesbdmk" path="res://data/characters/player_data.tres" id="2_atpat"]
+[ext_resource type="Script" uid="uid://b6s03iu0mje7k" path="res://scripts/characters/cogs/InteractorCog.cs" id="2_dyp2m"]
+[ext_resource type="Script" uid="uid://cg4kfs0n7jo21" path="res://scripts/InputSystem.cs" id="2_g2els"]
+[ext_resource type="Resource" uid="uid://b73gteueworu" path="res://data/settings/camera_settings_data.tres" id="3_jk2m4"]
+[ext_resource type="Script" uid="uid://bxa352w67038a" path="res://scripts/characters/cogs/HealthHitBoxCog.cs" id="3_qhqgy"]
+[ext_resource type="Resource" uid="uid://cnwovn6whgogv" path="res://data/items/weapons/10mm_pistol_data.tres" id="4_7vyk4"]
+[ext_resource type="Script" uid="uid://dfqdi4xd60cfl" path="res://scripts/characters/rigs/HandsRig.cs" id="4_eojnx"]
+[ext_resource type="Script" uid="uid://d2bblhygqehad" path="res://scripts/characters/cogs/HandCog.cs" id="4_kqtwu"]
+[ext_resource type="Script" uid="uid://d2k4pjnra1jqp" path="res://scripts/characters/cogs/PovCog.cs" id="7_y6xia"]
+[ext_resource type="Script" uid="uid://dl0owev44q3ag" path="res://scripts/characters/rigs/HeadRig.cs" id="9_7vyk4"]
+[ext_resource type="Script" uid="uid://26rluwavs8n7" path="res://scripts/characters/rigs/MovementRig.cs" id="10_2l4js"]
+[ext_resource type="Resource" uid="uid://cn7r6r8d0sbbr" path="res://data/items/flashlight.tres" id="10_d6tgn"]
+[ext_resource type="ArrayMesh" uid="uid://yh38em3e4dqq" path="res://assets/equipment/antiMaterielRifle/AntiMaterielRifle.tres" id="13_xhtjm"]
+[ext_resource type="Script" uid="uid://cjbc7lenab7jy" path="res://scripts/shared/rigs/InventoryRig.cs" id="14_g66nw"]
+[ext_resource type="PackedScene" uid="uid://4ie2knts76j0" path="res://prefabs/ui/player_hud.tscn" id="14_k4v7y"]
+[ext_resource type="Resource" uid="uid://dwxevej4ci6f2" path="res://data/inventories/player_inventory.tres" id="15_rpnd8"]
+[ext_resource type="PackedScene" uid="uid://lj2dwofll18b" path="res://prefabs/ui/container_ui.tscn" id="16_rpnd8"]
+[ext_resource type="Script" uid="uid://bmdo5ocbw3sx2" path="res://scripts/characters/cogs/PlayerBrainCog.cs" id="17_scg0k"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dyp2m"]
+radius = 0.3
+height = 1.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7vyk4"]
+albedo_color = Color(1, 0.65, 0, 0.80784315)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dyp2m"]
+height = 1.65
+radius = 0.31
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_76oj4"]
+radius = 0.35986328
+height = 1.2269653
+
+[node name="Player" type="CharacterBody3D" unique_id=2070181425 node_paths=PackedStringArray("brain", "Health", "movementRig", "headRig", "handsRig", "interactorCog", "inventoryRig")]
+collision_mask = 7
+script = ExtResource("1_3vyb7")
+Data = ExtResource("2_atpat")
+brain = NodePath("PlayerBrainCog")
+Health = NodePath("HealthHitBoxCog")
+movementRig = NodePath("MovementRig")
+headRig = NodePath("HeadRig")
+handsRig = NodePath("HeadRig/HandsRig")
+interactorCog = NodePath("HeadRig/InteractorCog")
+inventoryRig = NodePath("InventoryRig")
+
+[node name="CharacterCollisionShape" type="CollisionShape3D" parent="." unique_id=902221805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+shape = SubResource("CapsuleShape3D_dyp2m")
+
+[node name="CharacterMesh" type="CSGCylinder3D" parent="." unique_id=631980451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+radius = 0.295
+height = 1.65
+material = SubResource("StandardMaterial3D_7vyk4")
+
+[node name="MainHandHolsterMarker" type="Marker3D" parent="CharacterMesh" unique_id=1148901070]
+transform = Transform3D(1, 2.1733094e-08, 5.768542e-08, -5.7685426e-08, 0.6598443, 0.75140244, -2.1733095e-08, -0.75140244, 0.6598443, 0.34, 0, 0)
+
+[node name="OffhandHolsterMarker" type="Marker3D" parent="CharacterMesh" unique_id=1320478583]
+transform = Transform3D(1, 1.5311245e-07, -5.768541e-08, -5.768541e-08, 0.6598442, 0.75140244, 1.5311245e-07, -0.75140244, 0.6598442, -0.34, 0, 0)
+
+[node name="BackHolsterMarker" type="Marker3D" parent="CharacterMesh" unique_id=2058149243]
+transform = Transform3D(-1.1313341e-08, 0.9659258, -0.25881907, 4.222196e-08, 0.25881907, 0.9659258, 1, -3.5527137e-15, -4.371139e-08, 0, 0.275, 0.34)
+
+[node name="AntiMaterielRifleMesh" type="MeshInstance3D" parent="CharacterMesh/BackHolsterMarker" unique_id=1056414510]
+transform = Transform3D(1, 2.6645353e-15, 0, 0, 1, -3.8823512e-23, 0, 0, 1, 0, -0.06912701, 0.24448764)
+mesh = ExtResource("13_xhtjm")
+
+[node name="PlayerBrainCog" type="Node3D" parent="." unique_id=335131326 node_paths=PackedStringArray("input", "pov")]
+script = ExtResource("17_scg0k")
+input = NodePath("InputSystem")
+settings = ExtResource("3_jk2m4")
+pov = NodePath("PovCog")
+
+[node name="InputSystem" type="Node" parent="PlayerBrainCog" unique_id=1655030955]
+script = ExtResource("2_g2els")
+
+[node name="PovCog" type="Node3D" parent="PlayerBrainCog" unique_id=288622634 node_paths=PackedStringArray("camera", "thirdPersonCameraMarker")]
+script = ExtResource("7_y6xia")
+camera = NodePath("../../HeadRig/FirstPersonCamera")
+thirdPersonCameraMarker = NodePath("../../HeadRig/ThirdPersonCameraMarker")
+
+[node name="HealthHitBoxCog" type="Area3D" parent="." unique_id=269953418]
+script = ExtResource("3_qhqgy")
+
+[node name="HitBoxCollisionShape" type="CollisionShape3D" parent="HealthHitBoxCog" unique_id=2045638526]
+transform = Transform3D(-0.99920833, 0, -0.039782904, 0, 1, 0, 0.039782904, 0, -0.99920833, 0, 0.825, 0)
+shape = SubResource("CylinderShape3D_dyp2m")
+
+[node name="MovementRig" type="Node3D" parent="." unique_id=676155404 node_paths=PackedStringArray("playerMesh", "collisionShape", "hitBoxCollisionShape")]
+script = ExtResource("10_2l4js")
+playerMesh = NodePath("../CharacterMesh")
+collisionShape = NodePath("../CharacterCollisionShape")
+hitBoxCollisionShape = NodePath("../HealthHitBoxCog/HitBoxCollisionShape")
+
+[node name="HeadRig" type="Marker3D" parent="." unique_id=1650040612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.325, -0.1)
+script = ExtResource("9_7vyk4")
+
+[node name="FirstPersonCamera" type="Camera3D" parent="HeadRig" unique_id=1075324405]
+current = true
+fov = 65.0
+
+[node name="RayCast3D" type="RayCast3D" parent="HeadRig/FirstPersonCamera" unique_id=622291335]
+target_position = Vector3(0, 0, -50)
+collision_mask = 6
+
+[node name="ThirdPersonCameraMarker" type="Marker3D" parent="HeadRig" unique_id=333964472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.325, 2.5)
+
+[node name="HandsRig" type="Node3D" parent="HeadRig" unique_id=1885149577 node_paths=PackedStringArray("mainHandCog", "offhandCog", "mainHolsterMarker", "offHolsterMarker", "backHolsterMarker")]
+script = ExtResource("4_eojnx")
+mainHandCog = NodePath("MainHandCog")
+offhandCog = NodePath("OffhandCog")
+mainHolsterMarker = NodePath("../../CharacterMesh/MainHandHolsterMarker")
+offHolsterMarker = NodePath("../../CharacterMesh/OffhandHolsterMarker")
+backHolsterMarker = NodePath("../../CharacterMesh/BackHolsterMarker")
+
+[node name="MainHandCog" type="Marker3D" parent="HeadRig/HandsRig" unique_id=1018932479 node_paths=PackedStringArray("projectileRayCast", "holsterMarker")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.29999995, -0.479)
+script = ExtResource("4_kqtwu")
+projectileRayCast = NodePath("../../FirstPersonCamera/RayCast3D")
+holsterMarker = NodePath("../../../CharacterMesh/MainHandHolsterMarker")
+HeldItemData = ExtResource("4_7vyk4")
+
+[node name="OffhandCog" type="Marker3D" parent="HeadRig/HandsRig" unique_id=1049196331 node_paths=PackedStringArray("projectileRayCast", "holsterMarker")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, -0.29999995, -0.479)
+script = ExtResource("4_kqtwu")
+projectileRayCast = NodePath("../../FirstPersonCamera/RayCast3D")
+holsterMarker = NodePath("../../../CharacterMesh/OffhandHolsterMarker")
+HeldItemData = ExtResource("10_d6tgn")
+
+[node name="InteractorCog" type="Area3D" parent="HeadRig" unique_id=468757473]
+collision_layer = 8
+collision_mask = 14
+script = ExtResource("2_dyp2m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadRig/InteractorCog" unique_id=1326331308]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.6703919)
+shape = SubResource("CapsuleShape3D_76oj4")
+
+[node name="InventoryRig" type="Node3D" parent="." unique_id=1536574299 node_paths=PackedStringArray("InventoryUi")]
+script = ExtResource("14_g66nw")
+InventoryData = ExtResource("15_rpnd8")
+InventoryUi = NodePath("../InventoryUi")
+
+[node name="PlayerHud" parent="." unique_id=458957083 instance=ExtResource("14_k4v7y")]
+
+[node name="InventoryUi" parent="." unique_id=702342920 instance=ExtResource("16_rpnd8")]

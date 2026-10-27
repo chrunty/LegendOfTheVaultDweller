@@ -1,0 +1,908 @@
+[gd_scene format=3 uid="uid://bkts0rskvxeou"]
+
+[ext_resource type="PackedScene" uid="uid://dvtecss6g6gmh" path="res://prefabs/interactables/doors/vault_slim_door_interactable.tscn" id="1_5y2bn"]
+[ext_resource type="Texture2D" uid="uid://bdr60aygf8h1l" path="res://assets/materials/sky/gradient/Gradient_Sky-Sunset_02-1024x512.png" id="1_o82sj"]
+[ext_resource type="PackedScene" uid="uid://ch6ackg0k3rqt" path="res://_workshop/tiles/vault/doors/vault_door_slim_tile_01.tscn" id="2_kbjoq"]
+[ext_resource type="PackedScene" uid="uid://dx252u4624r51" path="res://_workshop/props/vault_light_spot_01_mesh.tscn" id="3_m2xr1"]
+[ext_resource type="PackedScene" uid="uid://c8w73bcxh3kmb" path="res://_workshop/tiles/vault/walls/vault_wall_r_tile_02.tscn" id="4_hj2pq"]
+[ext_resource type="PackedScene" uid="uid://c3mgs5xbcwvvy" path="res://_workshop/tiles/vault/walls/vault_wall_r_tile_01.tscn" id="5_04rbu"]
+[ext_resource type="PackedScene" uid="uid://citcsjvtq5k3o" path="res://_workshop/props/vault_terminal_03_mesh.tscn" id="6_ndqk6"]
+[ext_resource type="PackedScene" uid="uid://dch4usmx14mn4" path="res://_workshop/tiles/vault/walls/vault_wall_tile_01.tscn" id="7_c5dyf"]
+[ext_resource type="PackedScene" uid="uid://dvvlkfh1vwfxb" path="res://_workshop/tiles/vault/walls/vault_wall_tile_03.tscn" id="8_7doj7"]
+[ext_resource type="PackedScene" uid="uid://cor0jv0k00q8s" path="res://_workshop/props/vault_vent_02_mesh.tscn" id="9_1ein0"]
+[ext_resource type="PackedScene" uid="uid://dqkqd60isjsqo" path="res://_workshop/tiles/vault/ceilings/vault_ceiling_tile_01.tscn" id="10_0qigd"]
+[ext_resource type="PackedScene" uid="uid://cka0563lm0vip" path="res://prefabs/interactables/containers/locker_interactable.tscn" id="11_qa1vt"]
+[ext_resource type="PackedScene" uid="uid://wsj4t0yj33np" path="res://_workshop/props/vault_vent_01_mesh.tscn" id="12_q4mjk"]
+[ext_resource type="PackedScene" uid="uid://cwfh2qsdkgui1" path="res://_workshop/props/vault_chair_01_mesh.tscn" id="13_ap10w"]
+[ext_resource type="PackedScene" uid="uid://c36pbajmhavn2" path="res://_workshop/props/vault_table_01_mesh.tscn" id="14_jhad0"]
+[ext_resource type="PackedScene" uid="uid://cowdn5aaq6bna" path="res://_workshop/props/office_chair_01_mesh.tscn" id="15_pd36w"]
+[ext_resource type="PackedScene" uid="uid://boc775j2ea0s5" path="res://_workshop/props/lights/vault_wall_alarm_light.tscn" id="16_61jrn"]
+[ext_resource type="FontFile" uid="uid://8suqvsxesjo1" path="res://assets/fonts/JH_FALLOUT.TTF" id="17_kbtcf"]
+[ext_resource type="PackedScene" uid="uid://dpnw62dwt7to0" path="res://_workshop/tiles/vault/doors/vault_door_cog_tile01.tscn" id="18_vg8fp"]
+[ext_resource type="PackedScene" uid="uid://m2jsffbx56h2" path="res://prefabs/interactables/doors/vault_main_door_interactable.tscn" id="19_uu81q"]
+[ext_resource type="PackedScene" uid="uid://nisulnil5fug" path="res://_workshop/props/vault_terminal_01.tscn" id="20_6wuxv"]
+[ext_resource type="PackedScene" uid="uid://blrfil2trqtcv" path="res://prefabs/interactables/action_point_cog.tscn" id="21_kaa6k"]
+[ext_resource type="PackedScene" uid="uid://dbfxe5nuoll63" path="res://prefabs/interactables/containers/medkit_wall_interactable.tscn" id="22_h8ll6"]
+[ext_resource type="PackedScene" uid="uid://dhy2ort72d5p0" path="res://prefabs/interactables/containers/wall_panel_interactable.tscn" id="23_4b7wo"]
+[ext_resource type="PackedScene" uid="uid://dtsgfxqm1rd65" path="res://_workshop/tiles/vault/doors/vault_door_wide_tile_01.tscn" id="24_x6sc1"]
+[ext_resource type="PackedScene" uid="uid://ll067eirkuw" path="res://prefabs/interactables/doors/vault_wide_door_interactable.tscn" id="25_w55l6"]
+[ext_resource type="Script" uid="uid://cubvfbr6336b8" path="res://scripts/ItemSpawner.cs" id="26_6p073"]
+[ext_resource type="Resource" uid="uid://cnwovn6whgogv" path="res://data/items/weapons/10mm_pistol_data.tres" id="27_uwnq0"]
+[ext_resource type="Resource" uid="uid://cktgrr4lt1n2k" path="res://data/items/consumables/stimpak_data.tres" id="28_f6uq2"]
+[ext_resource type="PackedScene" uid="uid://ip8lpmbnui1d" path="res://prefabs/characters/player.tscn" id="29_pes0k"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vptxo"]
+sky_top_color = Color(0.49005544, 0.56407666, 0.6628767, 1)
+sky_horizon_color = Color(0.78817564, 0.6328238, 0.5364249, 1)
+sky_cover = ExtResource("1_o82sj")
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0nxvq"]
+sky_material = SubResource("ProceduralSkyMaterial_vptxo")
+
+[sub_resource type="Environment" id="Environment_1u7m5"]
+background_mode = 2
+sky = SubResource("Sky_0nxvq")
+ambient_light_source = 3
+ambient_light_energy = 0.6
+tonemap_mode = 4
+tonemap_exposure = 1.12
+tonemap_agx_contrast = 1.32
+ssao_enabled = true
+ssao_radius = 1.4
+ssao_intensity = 2.4
+ssil_enabled = true
+ssil_radius = 6.0
+sdfgi_enabled = true
+sdfgi_energy = 1.3
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.7882353, 0.6313726, 0.5372549, 1)
+fog_density = 0.16
+fog_aerial_perspective = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2venv"]
+albedo_color = Color(0.28368288, 0.31108743, 0.45488608, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paw1w"]
+albedo_color = Color(0.5228832, 0.52884007, 0.80353945, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yautc"]
+albedo_color = Color(0.2540653, 0.21874797, 0.34814414, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v45ci"]
+albedo_color = Color(0.13116002, 0.113400005, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_48ne7"]
+albedo_color = Color(0.44100004, 0.40500003, 0.54, 1)
+
+[node name="TestLevel" type="Node3D" unique_id=1468985077]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=600990079]
+transform = Transform3D(-0.290819, -0.4902768, 0.82161605, 0.15333797, 0.82374907, 0.545825, -0.94441086, 0.28472123, -0.16438381, 0, 0, 0)
+light_color = Color(1, 0.935741, 0.85430586, 1)
+light_energy = 2.6
+shadow_enabled = true
+directional_shadow_max_distance = 70.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2058156557]
+environment = SubResource("Environment_1u7m5")
+
+[node name="GreyBox" type="Node3D" parent="." unique_id=476276492]
+
+[node name="Floor" type="Node3D" parent="GreyBox" unique_id=548176789]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="GreyBox/Floor" unique_id=382956519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 10)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="GreyBox/Floor" unique_id=655798917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -10)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="GreyBox/Floor" unique_id=636617285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 10)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="GreyBox/Floor" unique_id=85994695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -10)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="GreyBox/Floor" unique_id=139149268]
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="GreyBox/Floor" unique_id=240743917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="GreyBox/Floor" unique_id=969457008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="GreyBox/Floor" unique_id=528346824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 30)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="GreyBox/Floor" unique_id=91819733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="GreyBox/Floor" unique_id=269771699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 20)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1791622514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 30)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1718604403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 20)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="GreyBox/Floor" unique_id=2019540214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="GreyBox/Floor" unique_id=2046639845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="GreyBox/Floor" unique_id=398056243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="GreyBox/Floor" unique_id=630205569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -10)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1523357461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 0)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1336484142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -10)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="GreyBox/Floor" unique_id=2040654241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 0)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="GreyBox/Floor" unique_id=898513879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 10)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="GreyBox/Floor" unique_id=659235859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 20)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="GreyBox/Floor" unique_id=469701558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 10)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1256233536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 20)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="GreyBox/Floor" unique_id=174707984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -30)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1600286363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -20)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="GreyBox/Floor" unique_id=2121324854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -30)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1265621649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -20)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="GreyBox/Floor" unique_id=360272510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -30)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="GreyBox/Floor" unique_id=2047564897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="GreyBox/Floor" unique_id=388083671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1802064778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -20)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1886851356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -30)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D33" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1860923852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -20)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D34" type="CSGBox3D" parent="GreyBox/Floor" unique_id=243968886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -30)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D35" type="CSGBox3D" parent="GreyBox/Floor" unique_id=990573630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -20)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D36" type="CSGBox3D" parent="GreyBox/Floor" unique_id=788916971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -30)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D37" type="CSGBox3D" parent="GreyBox/Floor" unique_id=35338665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -20)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D38" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1797741875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D39" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1657883314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -10)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D40" type="CSGBox3D" parent="GreyBox/Floor" unique_id=641717088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -10)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D41" type="CSGBox3D" parent="GreyBox/Floor" unique_id=325666112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 0)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D42" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1666473785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 20)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D43" type="CSGBox3D" parent="GreyBox/Floor" unique_id=630445065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 10)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D44" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1648342133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 10)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D45" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1438529915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 30)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D46" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1820619480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 30)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D47" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1732165653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 30)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="CSGBox3D48" type="CSGBox3D" parent="GreyBox/Floor" unique_id=698122681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 30)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="CSGBox3D49" type="CSGBox3D" parent="GreyBox/Floor" unique_id=1830348913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 20)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(10, 0.001, 10)
+material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="Structures" type="Node3D" parent="GreyBox" unique_id=974289518]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="GreyBox/Structures" unique_id=440076219]
+transform = Transform3D(0.9996022, 0, 0.028200686, 0, 1, 0, -0.028200686, 0, 0.9996022, 0.6269426, 2.004318, -16.265207)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(6.3602543, 1.3796997, 6.397644)
+material = SubResource("StandardMaterial3D_yautc")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="GreyBox/Structures" unique_id=361337703]
+transform = Transform3D(0.99589384, 0, -0.09052834, 0, 1, 0, 0.09052834, 0, 0.99589384, -12.291777, 3.8076525, -5.091328)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(2.949585, 1.105957, 5.9958496)
+material = SubResource("StandardMaterial3D_yautc")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="GreyBox/Structures" unique_id=130232070]
+transform = Transform3D(0.99054277, 0, 0.13720259, 0, 1, 0, -0.13720259, 0, 0.99054277, 9.942031, 1.6966019, -16.078068)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(13.00824, 3.7687836, 8.93866)
+material = SubResource("StandardMaterial3D_v45ci")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="GreyBox/Structures" unique_id=14873194]
+transform = Transform3D(0.8410765, 0, 0.5409157, 0, 1, 0, -0.5409157, 0, 0.8410765, -11.561978, 1.8574677, -16.582487)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(13.908672, 4.090515, 5.0221863)
+material = SubResource("StandardMaterial3D_v45ci")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="GreyBox/Structures" unique_id=470888807]
+transform = Transform3D(0.90911233, 0, 0.41655052, 0, 1, 0, -0.41655052, 0, 0.90911233, -6.5039563, 3.2874565, -14.239034)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(13.876312, 7.1614685, 9.06456)
+material = SubResource("StandardMaterial3D_v45ci")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="GreyBox/Structures" unique_id=1665522021]
+transform = Transform3D(0.99054277, 0, 0.13720259, 0, 1, 0, -0.13720259, 0, 0.99054277, 11.95723, 4.1843204, -17.422474)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(5.2387543, 1.8822289, 4.89447)
+material = SubResource("StandardMaterial3D_yautc")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="GreyBox/Structures" unique_id=320152503]
+transform = Transform3D(0.88275063, 0, 0.46984136, 0, 1, 0, -0.46984136, 0, 0.88275063, 7.436856, 4.5005097, -18.52844)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(0.98821926, 2.0572033, 1.0706711)
+material = SubResource("StandardMaterial3D_yautc")
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="GreyBox/Structures" unique_id=651107968]
+transform = Transform3D(0.9985032, 0, -0.054688647, 0, 1, 0, 0.054688647, 0, 0.9985032, 5.027097, 4.5863676, -17.38267)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(0.98821926, 2.228919, 1.0706711)
+material = SubResource("StandardMaterial3D_yautc")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="GreyBox/Structures" unique_id=629103438]
+transform = Transform3D(0.99054277, 0, 0.13720259, 0, 1, 0, -0.13720259, 0, 0.99054277, 10.761971, 3.9949718, -14.55213)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(1.8091412, 1.2195807, 1.2704315)
+material = SubResource("StandardMaterial3D_yautc")
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="GreyBox/Structures" unique_id=2033195503]
+transform = Transform3D(0.99054277, 0, 0.13720259, 0, 1, 0, -0.13720259, 0, 0.99054277, 9.41807, 3.780513, -14.616691)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(1.1641994, 0.6493411, 1.6199856)
+material = SubResource("StandardMaterial3D_yautc")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="GreyBox/Structures" unique_id=92884909]
+transform = Transform3D(0.76737756, 0, 0.64119506, 0, 1, 0, -0.64119506, 0, 0.76737756, 8.804896, 1.4528184, -12.228423)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(5.434326, 3.265953, 4.8106537)
+material = SubResource("StandardMaterial3D_yautc")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="GreyBox/Structures" unique_id=81238671]
+transform = Transform3D(0.34379095, 0, -0.93904614, 0, 1, 0, 0.93904614, 0, 0.34379095, 11.7112665, 1.1123033, -11.6987095)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(2.5888672, 2.5849228, 6.6166687)
+material = SubResource("StandardMaterial3D_yautc")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="GreyBox/Structures" unique_id=2036039633]
+transform = Transform3D(-0.26550552, 0, -0.96410924, 0, 1, 0, 0.96410924, 0, -0.26550552, 14.189826, 0.68134356, -11.25854)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(5.806885, 1.7230034, 8.376823)
+material = SubResource("StandardMaterial3D_v45ci")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="GreyBox/Structures" unique_id=2012955929]
+transform = Transform3D(-0.22613809, -0.13912107, -0.9641091, -0.52398604, 0.85172725, 1.049946e-08, 0.82115805, 0.5051797, -0.26550555, 13.345235, 0.49749947, -7.480611)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(3.002, 0.6, 7.282074)
+material = SubResource("StandardMaterial3D_48ne7")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="GreyBox/Structures" unique_id=720710826]
+transform = Transform3D(-0.041814357, -0.025724366, -0.99879396, -0.52398604, 0.85172725, 1.2644694e-09, 0.8506997, 0.523354, -0.049093664, -14.90932, 1.2332406, 5.922054)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(5.839379, 0.6, 7.3867803)
+material = SubResource("StandardMaterial3D_48ne7")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="GreyBox/Structures" unique_id=1458380805]
+transform = Transform3D(0.034306288, 0, 0.9994112, 0, 1, 0, -0.9994112, 0, 0.034306288, -17.168268, 2.7701864, -1.724024)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(12.339478, 5.9159546, 8)
+material = SubResource("StandardMaterial3D_v45ci")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="GreyBox/Structures" unique_id=1833316268]
+transform = Transform3D(0.8512255, 0.52367747, -0.034306437, -0.5239859, 0.8517269, 1.6591184e-08, 0.029219687, 0.01797609, 0.9994112, -12.396856, 4.55953, -4.672898)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(2.0256348, 0.59265137, 3.4783936)
+material = SubResource("StandardMaterial3D_48ne7")
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="GreyBox/Structures" unique_id=497409759]
+transform = Transform3D(0.9448346, 0, 0.32754767, 0, 1, 0, -0.32754767, 0, 0.9448346, 0.51399, 5.4593515, -17.036764)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(3.232605, 0.7285156, 5.9958496)
+material = SubResource("StandardMaterial3D_yautc")
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="GreyBox/Structures" unique_id=72474621]
+transform = Transform3D(0.7877549, 0.48463014, 0.38023108, -0.5239859, 0.8517269, 1.5497656e-08, -0.3238531, -0.19923577, 0.92489135, -0.10114038, 6.022508, -17.819153)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(2.0256348, 0.59265137, 3.4783936)
+material = SubResource("StandardMaterial3D_48ne7")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="GreyBox/Structures" unique_id=1752438517]
+transform = Transform3D(0.034306288, 0, 0.9994112, 0, 1, 0, -0.9994112, 0, 0.034306288, -17.99971, 6.1040297, -2.2560616)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(7.7598877, 1.5014267, 4.9400635)
+material = SubResource("StandardMaterial3D_yautc")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="GreyBox/Structures" unique_id=2070388006]
+transform = Transform3D(0.034306288, 0, 0.9994112, 0, 1, 0, -0.9994112, 0, 0.034306288, -12.191734, 1.497962, 1.1713691)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(5.461914, 3.3715057, 2.7581787)
+material = SubResource("StandardMaterial3D_yautc")
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="GreyBox/Structures" unique_id=447011251]
+transform = Transform3D(0.85517406, 0, 0.5183405, 0, 1, 0, -0.5183405, 0, 0.85517406, -14.604633, 2.356502, -10.466713)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(5.6840363, 5.088585, 8.16806)
+material = SubResource("StandardMaterial3D_yautc")
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="GreyBox/Structures" unique_id=840646159]
+transform = Transform3D(0.8745434, 0, -0.48494673, 0, 1, 0, 0.48494673, 0, 0.8745434, -15.574347, 1.1447864, -9.311477)
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(5.6840363, 2.6651516, 8.16806)
+material = SubResource("StandardMaterial3D_yautc")
+
+[node name="VaultStructure" type="Node3D" parent="GreyBox" unique_id=140818290]
+
+[node name="VaultSlimDoorInteractable" parent="GreyBox/VaultStructure" unique_id=564679912 instance=ExtResource("1_5y2bn")]
+transform = Transform3D(0.8708451, 0, -0.49155748, 0, 1, 0, 0.49155748, 0, 0.8708451, 3.316928, 0, -9.552141)
+
+[node name="VaultDoorSlimTile01" parent="GreyBox/VaultStructure" unique_id=437616413 instance=ExtResource("2_kbjoq")]
+transform = Transform3D(0.8708451, 0, -0.49155748, 0, 1, 0, 0.49155748, 0, 0.8708451, 3.316928, 0, -9.552141)
+
+[node name="VaultSpotLight" parent="GreyBox/VaultStructure/VaultDoorSlimTile01" unique_id=1686224734 instance=ExtResource("3_m2xr1")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.5, 0, 0)
+
+[node name="VaultWallRTile02" parent="GreyBox/VaultStructure" unique_id=1022483355 instance=ExtResource("4_hj2pq")]
+transform = Transform3D(0.49155748, 0, 0.8708452, 0, 1, 0, -0.8708452, 0, 0.49155748, 2.4460828, 0, -10.043698)
+
+[node name="VaultWallRTile01" parent="GreyBox/VaultStructure" unique_id=1648683925 instance=ExtResource("5_04rbu")]
+transform = Transform3D(-0.870845, 0, 0.49155754, 0, 1, 0, -0.49155754, 0, -0.870845, 5.9294634, 0, -8.077468)
+
+[node name="VaultTerminal03Mesh" parent="GreyBox/VaultStructure/VaultWallRTile01" unique_id=1345517898 instance=ExtResource("6_ndqk6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1, 0, -0.75)
+
+[node name="VaultWallTile01" parent="GreyBox/VaultStructure" unique_id=690413375 instance=ExtResource("7_c5dyf")]
+transform = Transform3D(0.49155748, 0, 0.8708452, 0, 1, 0, -0.8708452, 0, 0.49155748, 6.9125786, 0, -9.819159)
+
+[node name="VaultWallTile05" parent="GreyBox/VaultStructure" unique_id=1927537379 instance=ExtResource("7_c5dyf")]
+transform = Transform3D(0.8708451, 0, -0.49155748, 0, 1, 0, 0.49155748, 0, 0.8708451, 5.0586176, 0, -8.569025)
+
+[node name="VaultWallTile09" parent="GreyBox/VaultStructure" unique_id=618269145 instance=ExtResource("7_c5dyf")]
+transform = Transform3D(0.49155748, 0, 0.8708452, 0, 1, 0, -0.8708452, 0, 0.49155748, 7.4041357, 0, -10.690003)
+
+[node name="VaultWallTile10" parent="GreyBox/VaultStructure" unique_id=1808394114 instance=ExtResource("7_c5dyf")]
+transform = Transform3D(0.49155748, 0, 0.8708452, 0, 1, 0, -0.8708452, 0, 0.49155748, 7.895694, 0, -11.560848)
+
+[node name="VaultWallTile02" parent="GreyBox/VaultStructure" unique_id=2108560489 instance=ExtResource("7_c5dyf")]
+transform = Transform3D(0.49155748, 0, 0.8708452, 0, 1, 0, -0.8708452, 0, 0.49155748, 3.4291973, 0, -11.785388)
+
+[node name="VaultWallTile12" parent="GreyBox/VaultStructure" unique_id=989258354 instance=ExtResource("7_c5dyf")]
+transform = Transform3D(0.49155748, 0, 0.8708452, 0, 1, 0, -0.8708452, 0, 0.49155748, 3.920755, 0, -12.656233)
+
+[node name="VaultWallTile03" parent="GreyBox/VaultStructure" unique_id=529715567 instance=ExtResource("8_7doj7")]
+transform = Transform3D(0.49155748, 0, 0.8708452, 0, 1, 0, -0.8708452, 0, 0.49155748, 2.9376402, 0, -10.914544)
+
+[node name="VaultVent02Mesh" parent="GreyBox/VaultStructure/VaultWallTile03" unique_id=271781976 instance=ExtResource("9_1ein0")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.5, 0, -0.05)
+
+[node name="VaultWallTile04" parent="GreyBox/VaultStructure" unique_id=473057090 instance=ExtResource("8_7doj7")]
+transform = Transform3D(-0.49155736, 0, -0.87084514, 0, 1, 0, 0.87084514, 0, -0.49155736, 6.4210205, 0, -8.948314)
+
+[node name="VaultCeilingTile01" parent="GreyBox/VaultStructure" unique_id=1532450908 instance=ExtResource("10_0qigd")]
+transform = Transform3D(0.8708451, 0, -0.49155748, 0, 1, 0, 0.49155748, 0, 0.8708451, 3.127284, 0, -10.233342)
+
+[node name="VaultCeilingTile02" parent="GreyBox/VaultStructure" unique_id=1302052655 instance=ExtResource("10_0qigd")]
+transform = Transform3D(0.8708451, 0, -0.49155748, 0, 1, 0, 0.49155748, 0, 0.8708451, 3.9981294, 0, -9.741785)
+
+[node name="VaultCeilingTile03" parent="GreyBox/VaultStructure" unique_id=938666789 instance=ExtResource("10_0qigd")]
+transform = Transform3D(0.8708451, 0, -0.49155748, 0, 1, 0, 0.49155748, 0, 0.8708451, 4.8689737, 0, -9.250227)
+
+[node name="VaultCeilingTile10" parent="GreyBox/VaultStructure" unique_id=872343044 instance=ExtResource("10_0qigd")]
+transform = Transform3D(0.8708451, 0, -0.49155748, 0, 1, 0, 0.49155748, 0, 0.8708451, 5.7398186, 0, -8.75867)
+
+[node name="VaultCeilingTile11" parent="GreyBox/VaultStructure" unique_id=795831180 instance=ExtResource("10_0qigd")]
+transform = Transform3D(0.8708451, 0, -0.49155748, 0, 1, 0, 0.49155748, 0, 0.8708451, 6.231377, 0, -9.629515)
+
+[node name="VaultCeilingTile12" parent="GreyBox/VaultStructure" unique_id=834091046 instance=ExtResource("10_0qigd")]
+transform = Transform3D(0.8708451, 0, -0.49155748, 0, 1, 0, 0.49155748, 0, 0.8708451, 6.7229347, 0, -10.500359)
+
+[node name="VaultCeilingTile13" parent="GreyBox/VaultStructure" unique_id=1541895958 instance=ExtResource("10_0qigd")]
+transform = Transform3D(0.8708451, 0, -0.49155748, 0, 1, 0, 0.49155748, 0, 0.8708451, 7.214492, 0, -11.371204)
+
+[node name="VaultCeilingTile04" parent="GreyBox/VaultStructure" unique_id=90839604 instance=ExtResource("10_0qigd")]
+transform = Transform3D(0.8708451, 0, -0.49155748, 0, 1, 0, 0.49155748, 0, 0.8708451, 3.6188416, 0, -11.104187)
+
+[node name="VaultCeilingTile05" parent="GreyBox/VaultStructure" unique_id=789995753 instance=ExtResource("10_0qigd")]
+transform = Transform3D(0.8708451, 0, -0.49155748, 0, 1, 0, 0.49155748, 0, 0.8708451, 4.4896865, 0, -10.612629)
+
+[node name="VaultCeilingTile06" parent="GreyBox/VaultStructure" unique_id=439194647 instance=ExtResource("10_0qigd")]
+transform = Transform3D(0.8708451, 0, -0.49155748, 0, 1, 0, 0.49155748, 0, 0.8708451, 5.360532, 0, -10.121073)
+
+[node name="VaultCeilingTile07" parent="GreyBox/VaultStructure" unique_id=1520997174 instance=ExtResource("10_0qigd")]
+transform = Transform3D(0.8708451, 0, -0.49155748, 0, 1, 0, 0.49155748, 0, 0.8708451, 4.1103992, 0, -11.975033)
+
+[node name="VaultCeilingTile08" parent="GreyBox/VaultStructure" unique_id=837302353 instance=ExtResource("10_0qigd")]
+transform = Transform3D(0.8708451, 0, -0.49155748, 0, 1, 0, 0.49155748, 0, 0.8708451, 4.981244, 0, -11.483475)
+
+[node name="VaultCeilingTile09" parent="GreyBox/VaultStructure" unique_id=855998517 instance=ExtResource("10_0qigd")]
+transform = Transform3D(0.8708451, 0, -0.49155748, 0, 1, 0, 0.49155748, 0, 0.8708451, 5.8520894, 0, -10.991918)
+
+[node name="Props" type="Node3D" parent="GreyBox" unique_id=226560213]
+
+[node name="LockerInteractable" parent="GreyBox/Props" unique_id=1173833707 instance=ExtResource("11_qa1vt")]
+transform = Transform3D(0.41962636, 0, 0.9076969, 0, 1, 0, -0.9076969, 0, 0.41962636, -10.036505, 0, 3.5757594)
+
+[node name="LockerInteractable3" parent="GreyBox/Props" unique_id=838929273 instance=ExtResource("11_qa1vt")]
+transform = Transform3D(0.12263152, 0, 0.99245226, 0, 1, 0, -0.99245226, 0, 0.12263152, -10.019931, 0, 2.4962037)
+
+[node name="LockerInteractable4" parent="GreyBox/Props" unique_id=163408537 instance=ExtResource("11_qa1vt")]
+transform = Transform3D(0.81643, 0, 0.57744443, 0, 1, 0, -0.57744443, 0, 0.81643, 7.773785, 0, -8.40116)
+
+[node name="LockerInteractable5" parent="GreyBox/Props" unique_id=233434103 instance=ExtResource("11_qa1vt")]
+transform = Transform3D(0.9540103, 0, 0.29977345, 0, 1, 0, -0.29977345, 0, 0.9540103, 6.988378, 0, -7.774048)
+
+[node name="LockerInteractable2" parent="GreyBox/Props" unique_id=860705817 instance=ExtResource("11_qa1vt")]
+transform = Transform3D(-1.276578e-09, 0.26781017, 0.9634718, -1, -4.7667815e-08, -9.365952e-09, 2.9774966e-08, -0.9634718, 0.26781014, -9.8331, 0.32804918, 2.0019155)
+
+[node name="VaultVent01Mesh" parent="GreyBox/Props" unique_id=1454290767 instance=ExtResource("12_q4mjk")]
+transform = Transform3D(0.031341016, 0, 0.99950874, 0, 1, 0, -0.99950874, 0, 0.031341016, -10.857094, 0, 0.37322187)
+
+[node name="VaultChair01Mesh" parent="GreyBox/Props" unique_id=1382147304 instance=ExtResource("13_ap10w")]
+transform = Transform3D(0.9975992, 0, 0.06925154, 0, 1, 0, -0.06925154, 0, 0.9975992, -7.661473, 0.0037757158, -0.14167547)
+
+[node name="VaultChair01Mesh2" parent="GreyBox/Props" unique_id=268602902 instance=ExtResource("13_ap10w")]
+transform = Transform3D(-0.2776332, 0, 0.9606871, 0, 1, 0, -0.9606871, 0, -0.2776332, -10.476731, 0, 4.679857)
+
+[node name="VaultTable01Mesh" parent="GreyBox/Props" unique_id=784652744 instance=ExtResource("14_jhad0")]
+transform = Transform3D(0.86819005, 0, -0.4962316, 0, 1, 0, 0.4962316, 0, 0.86819005, -8.167502, 0, 1.5071905)
+
+[node name="VaultTable01Mesh2" parent="GreyBox/Props" unique_id=271991376 instance=ExtResource("14_jhad0")]
+transform = Transform3D(0.28649122, 0, 0.9580828, 0, 1, 0, -0.9580828, 0, 0.28649122, -0.62648815, -2.3841858e-07, -10.752245)
+
+[node name="OfficeChair01Mesh" parent="GreyBox/Props" unique_id=551840007 instance=ExtResource("15_pd36w")]
+transform = Transform3D(0.6829423, 0, -0.73047227, 0, 1, 0, 0.73047227, 0, 0.6829423, 9.06379, 0, -8.278785)
+
+[node name="OfficeChair01Mesh2" parent="GreyBox/Props" unique_id=113377978 instance=ExtResource("15_pd36w")]
+transform = Transform3D(-0.48837414, -0.8718087, -0.03794674, 0.048456915, -0.0705118, 0.9963331, -0.8712877, 0.48474446, 0.07668142, 0.63388926, 0.41857958, -12.129121)
+
+[node name="OfficeChair01Mesh3" parent="GreyBox/Props" unique_id=31173609 instance=ExtResource("15_pd36w")]
+transform = Transform3D(0.1808255, -0.124088496, 0.9756558, 0.97916234, -0.07051178, -0.19044366, 0.09242712, 0.9897624, 0.10875219, 1.4619896, 0.43349457, -12.5982485)
+
+[node name="VaultTable01Mesh3" parent="GreyBox/Props" unique_id=1600497061 instance=ExtResource("14_jhad0")]
+transform = Transform3D(-0.5437606, 0, -0.8392404, 0, 1, 0, 0.8392404, 0, -0.5437606, -9.956067, -2.3841858e-07, -5.478223)
+
+[node name="OfficeChair01Mesh4" parent="GreyBox/Props" unique_id=174812636 instance=ExtResource("15_pd36w")]
+transform = Transform3D(-0.8450829, 0.5288365, 0.07852743, 0.048456933, -0.07051184, 0.9963335, 0.5324348, 0.84578943, 0.033962432, -9.702177, 0.41857958, -7.4083395)
+
+[node name="OfficeChair01Mesh6" parent="GreyBox/Props" unique_id=842586871 instance=ExtResource("15_pd36w")]
+transform = Transform3D(-0.5527953, 0, 0.83331704, 0, 0.99999964, 0, -0.83331704, 0, -0.5527953, -8.734403, 0, -4.458018)
+
+[node name="OfficeChair01Mesh5" parent="GreyBox/Props" unique_id=1522606596 instance=ExtResource("15_pd36w")]
+transform = Transform3D(0.17507562, 0.76829547, 0.61568654, 0.97916245, -0.0705118, -0.1904436, -0.10290368, 0.63619936, -0.7646313, -11.162502, 0.43349445, -2.7359989)
+
+[node name="VaultWallAlarmLight" parent="GreyBox/Props" unique_id=121622456 instance=ExtResource("16_61jrn")]
+transform = Transform3D(0.03966093, 0, 0.99921316, 0, 1, 0, -0.99921316, 0, 0.03966093, -10.586218, 0, 2.932015)
+script = null
+
+[node name="Label3D" type="Label3D" parent="GreyBox/Props" unique_id=1689682224]
+transform = Transform3D(0.90494597, 0, 0.42552662, 0, 1, 0, -0.42552662, 0, 0.90494597, -6.496656, 1.7909055, -9.230542)
+modulate = Color(0.44313726, 0.78039217, 0.30588236, 1)
+text = "FUCK YOU"
+font = ExtResource("17_kbtcf")
+font_size = 64
+
+[node name="VaultDoorCogTile01" parent="GreyBox/Props" unique_id=2103280922 instance=ExtResource("18_vg8fp")]
+transform = Transform3D(0.911123, 0, 0.41213465, 0, 1, 0, -0.41213465, 0, 0.911123, -6.342846, 0.23176682, -8.90344)
+
+[node name="VaultMainDoorInteractable" parent="GreyBox/Props/VaultDoorCogTile01" unique_id=1658653068 node_paths=PackedStringArray("actionPoints") instance=ExtResource("19_uu81q")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 8.742278e-08, 0, 0)
+actionPoints = [NodePath("../VaultTerminal01/ActionPointCog")]
+
+[node name="DoorAssembly" parent="GreyBox/Props/VaultDoorCogTile01/VaultMainDoorInteractable/Assemblies" parent_id_path=PackedInt32Array(1658653068, 201431813) index="0" unique_id=2033959446 node_paths=PackedStringArray("connectedLights")]
+connectedLights = [NodePath("../../../VaultWallAlarmLight")]
+
+[node name="VaultTerminal01" parent="GreyBox/Props/VaultDoorCogTile01" unique_id=193609033 instance=ExtResource("20_6wuxv")]
+transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, -1.9961765, -0.3567828, 2.2240562)
+
+[node name="ActionPointCog" parent="GreyBox/Props/VaultDoorCogTile01/VaultTerminal01" unique_id=972048041 instance=ExtResource("21_kaa6k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+priority = -1
+
+[node name="VaultWallAlarmLight" parent="GreyBox/Props/VaultDoorCogTile01" unique_id=1249733228 instance=ExtResource("16_61jrn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1516917, 0.54516864, 0.4997644)
+
+[node name="MedkitWallInteractable" parent="GreyBox/Props/VaultDoorCogTile01" unique_id=1136316784 instance=ExtResource("22_h8ll6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3579454, -0.21562803, 1.7967355)
+
+[node name="WallPanellInteractable" parent="GreyBox/Props/VaultDoorCogTile01" unique_id=324089616 instance=ExtResource("23_4b7wo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1383364, -0.21562803, 1.8549706)
+
+[node name="VaultDoorWideTile01" parent="GreyBox/Props" unique_id=1569329676 instance=ExtResource("24_x6sc1")]
+transform = Transform3D(0.11921841, 0, 0.99286807, 0, 1, 0, -0.99286807, 0, 0.11921841, -12.06501, 0.029583663, -4.6705446)
+
+[node name="VaultWallTile01" parent="GreyBox/Props/VaultDoorWideTile01" unique_id=165973383 instance=ExtResource("7_c5dyf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="VaultWallTile03" parent="GreyBox/Props/VaultDoorWideTile01" unique_id=1001985161 instance=ExtResource("7_c5dyf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, -1)
+
+[node name="VaultWallTile02" parent="GreyBox/Props/VaultDoorWideTile01" unique_id=1304490012 instance=ExtResource("7_c5dyf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="VaultWallRTile01" parent="GreyBox/Props/VaultDoorWideTile01" unique_id=1068309854 instance=ExtResource("5_04rbu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, 0)
+
+[node name="VaultWideDoorInteractable" parent="GreyBox/Props/VaultDoorWideTile01" unique_id=338172412 instance=ExtResource("25_w55l6")]
+
+[node name="VaultCeilingTile01" parent="GreyBox/Props/VaultDoorWideTile01" unique_id=1741245285 instance=ExtResource("10_0qigd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -0.5)
+
+[node name="VaultCeilingTile02" parent="GreyBox/Props/VaultDoorWideTile01" unique_id=1708490038 instance=ExtResource("10_0qigd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
+
+[node name="VaultCeilingTile03" parent="GreyBox/Props/VaultDoorWideTile01" unique_id=2049950263 instance=ExtResource("10_0qigd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
+
+[node name="VaultCeilingTile04" parent="GreyBox/Props/VaultDoorWideTile01" unique_id=227429395 instance=ExtResource("10_0qigd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -0.5)
+
+[node name="VaultCeilingTile05" parent="GreyBox/Props/VaultDoorWideTile01" unique_id=310638555 instance=ExtResource("10_0qigd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -0.5)
+
+[node name="VaultCeilingTile06" parent="GreyBox/Props/VaultDoorWideTile01" unique_id=492910291 instance=ExtResource("10_0qigd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -1.5)
+
+[node name="VaultCeilingTile07" parent="GreyBox/Props/VaultDoorWideTile01" unique_id=1310295801 instance=ExtResource("10_0qigd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -1.5)
+
+[node name="VaultCeilingTile08" parent="GreyBox/Props/VaultDoorWideTile01" unique_id=235602996 instance=ExtResource("10_0qigd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -1.5)
+
+[node name="VaultCeilingTile09" parent="GreyBox/Props/VaultDoorWideTile01" unique_id=973917324 instance=ExtResource("10_0qigd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -1.5)
+
+[node name="VaultCeilingTile10" parent="GreyBox/Props/VaultDoorWideTile01" unique_id=1967742982 instance=ExtResource("10_0qigd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -1.5)
+
+[node name="10mmPistolSpawner" type="Marker3D" parent="GreyBox" unique_id=1251302951]
+transform = Transform3D(0.92069566, 0, -0.3902812, 0, 1, 0, 0.3902812, 0, 0.92069566, -11.05453, 12, 1.7959614)
+script = ExtResource("26_6p073")
+ItemData = ExtResource("27_uwnq0")
+
+[node name="StimpakSpawner" type="Marker3D" parent="GreyBox" unique_id=1336474517]
+transform = Transform3D(0.92069566, 0, -0.3902812, 0, 1, 0, 0.3902812, 0, 0.92069566, 5.771613, 12, -8.443417)
+script = ExtResource("26_6p073")
+ItemData = ExtResource("28_f6uq2")
+
+[node name="Player" parent="." unique_id=2070181425 instance=ExtResource("29_pes0k")]
+transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81915206, 0, 0, 0)
+
+[editable path="GreyBox/Props/VaultDoorCogTile01/VaultMainDoorInteractable"]

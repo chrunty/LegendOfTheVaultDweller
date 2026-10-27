@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InventoryData" format=3 uid="uid://35ww02d8waow"]
+
+[ext_resource type="Script" uid="uid://c31iu4g1xiwd1" path="res://scripts/resources/data/ItemData.cs" id="1_crh5g"]
+[ext_resource type="Resource" uid="uid://lw6qk1iwcb2m" path="res://data/items/ammo/10mm_ap_ammo_data.tres" id="2_i3noi"]
+[ext_resource type="Script" uid="uid://7k8rat55t0wa" path="res://scripts/resources/data/InventoryData.cs" id="2_ykpbn"]
+[ext_resource type="Resource" uid="uid://57wpysadhbil" path="res://data/items/ammo/10mm_jhp_ammo_data.tres" id="3_is8a2"]
+
+[resource]
+script = ExtResource("2_ykpbn")
+InvItems = Dictionary[ExtResource("1_crh5g"), int]({
+ExtResource("2_i3noi"): 16,
+ExtResource("3_is8a2"): 32
+})
+metadata/_custom_type_script = "uid://7k8rat55t0wa"

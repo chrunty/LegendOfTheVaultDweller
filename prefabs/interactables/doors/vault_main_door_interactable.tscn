@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://m2jsffbx56h2"]
+
+[ext_resource type="Script" uid="uid://ls5am0nlnupm" path="res://scripts/interactables/BaseInteractable.cs" id="1_44fay"]
+[ext_resource type="Script" uid="uid://clsw2f1b6heii" path="res://scripts/interactables/rigs/DoorRig.cs" id="2_50svu"]
+[ext_resource type="PackedScene" uid="uid://djja0rmwutyt5" path="res://_workshop/animations/vault_main_door_animation.tscn" id="2_q5aac"]
+[ext_resource type="Script" uid="uid://b2dl4un3bygmo" path="res://scripts/shared/cogs/TimerCog.cs" id="6_2h6mn"]
+
+[node name="VaultMainDoorInteractable" type="Node3D" unique_id=564679912 node_paths=PackedStringArray("rigs")]
+script = ExtResource("1_44fay")
+InteractableName = "Main Vault Door"
+rigs = [NodePath("Assemblies/DoorAssembly")]
+
+[node name="Assemblies" type="Node3D" parent="." unique_id=201431813]
+
+[node name="DoorAssembly" type="Node3D" parent="Assemblies" unique_id=2033959446 node_paths=PackedStringArray("doorAnimation", "autoCloseTimer")]
+script = ExtResource("2_50svu")
+doorAnimation = NodePath("../../Animations/DoorAnimationCog")
+autoCloseTimer = NodePath("TimerCog")
+autoCloseTime = 12.0
+
+[node name="TimerCog" type="Node" parent="Assemblies/DoorAssembly" unique_id=1491545829]
+script = ExtResource("6_2h6mn")
+
+[node name="ActionPoints" type="Node3D" parent="." unique_id=415864691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1)
+
+[node name="Animations" type="Node3D" parent="." unique_id=438695290]
+
+[node name="DoorAnimationCog" parent="Animations" unique_id=2105981431 instance=ExtResource("2_q5aac")]

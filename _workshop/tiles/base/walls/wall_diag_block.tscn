@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://yy87bo8tmxoh"]
+
+[ext_resource type="Material" uid="uid://6madmb27sbsf" path="res://assets/Materials/Vault/vault_door.tres" id="1_n88c7"]
+
+[node name="WallDiagBlock" type="CSGCombiner3D" unique_id=1430627805]
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="." unique_id=1386233207]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -0.09999999, 0, 0.65000004)
+polygon = PackedVector2Array(0, 0, 0, 3, 1, 3, 1, 0)
+depth = 0.1
+material = ExtResource("1_n88c7")
+
+[node name="CSGPolygon3D7" type="CSGPolygon3D" parent="CSGPolygon3D" unique_id=1456928200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.049000002)
+operation = 2
+polygon = PackedVector2Array(0, 0, 0, 3, 0.21200001, 3.0000002, 0.21200001, 0)
+depth = 0.2
+material = ExtResource("1_n88c7")
+
+[node name="CSGPolygon3D8" type="CSGPolygon3D" parent="CSGPolygon3D" unique_id=1679291819]
+transform = Transform3D(-1, 0, 8.940697e-08, 0, 1, 0, -8.940697e-08, 0, -1, 1.0606602, 0, -0.1580001)
+operation = 2
+polygon = PackedVector2Array(0, 0, 0, 3, 0.21200001, 3.0000002, 0.21200001, 0)
+depth = 0.2
+material = ExtResource("1_n88c7")

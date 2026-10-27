@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MagazineTrait" format=3 uid="uid://8ijj3tkp7oyj"]
+
+[ext_resource type="Script" uid="uid://ewo5at0buskn" path="res://scripts/resources/traits/AmmoTrait.cs" id="1_ybkjn"]
+[ext_resource type="Script" uid="uid://bk74umcc56wfm" path="res://scripts/resources/traits/MagazineTrait.cs" id="2_oaebk"]
+[ext_resource type="Resource" uid="uid://duq5kqa4636ts" path="res://data/items/ammo/ammo_traits/10mm_ap_ammo_trait.tres" id="2_xyket"]
+[ext_resource type="Resource" uid="uid://ckfvybkvksm6r" path="res://data/items/ammo/ammo_traits/10mm_jhp_ammo_trait.tres" id="3_62eh5"]
+
+[resource]
+script = ExtResource("2_oaebk")
+AmmoTypes = Array[ExtResource("1_ybkjn")]([ExtResource("2_xyket"), ExtResource("3_62eh5")])
+MaxAmmo = 12
+metadata/_custom_type_script = "uid://bk74umcc56wfm"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cn7r6r8d0sbbr"]
+
+[ext_resource type="Script" uid="uid://b4ed5osjfe85e" path="res://scripts/resources/traits/ItemTrait.cs" id="1_8avam"]
+[ext_resource type="PackedScene" uid="uid://crg00p7htmida" path="res://prefabs/items/flashlight_held.tscn" id="1_8hkvc"]
+[ext_resource type="Script" uid="uid://c31iu4g1xiwd1" path="res://scripts/resources/data/ItemData.cs" id="2_8hkvc"]
+
+[resource]
+script = ExtResource("2_8hkvc")
+Id = &"flashlight"
+DisplayName = "Flashlight"
+Description = "A small handheld flashlight."
+HeldScene = ExtResource("1_8hkvc")
+metadata/_custom_type_script = "uid://c31iu4g1xiwd1"

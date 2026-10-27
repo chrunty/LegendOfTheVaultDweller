@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://57wpysadhbil"]
+
+[ext_resource type="Script" uid="uid://b4ed5osjfe85e" path="res://scripts/resources/traits/ItemTrait.cs" id="1_0ck8w"]
+[ext_resource type="Texture2D" uid="uid://c7puk2q7yk8a2" path="res://assets/icons/10mmAmmo.png" id="1_8s7rj"]
+[ext_resource type="Script" uid="uid://c31iu4g1xiwd1" path="res://scripts/resources/data/ItemData.cs" id="2_6q8qp"]
+[ext_resource type="Resource" uid="uid://ckfvybkvksm6r" path="res://data/items/ammo/ammo_traits/10mm_jhp_ammo_trait.tres" id="3_51aab"]
+
+[resource]
+script = ExtResource("2_6q8qp")
+Id = &"10mm_jhp_rounds"
+DisplayName = "10mm JHP Rounds"
+Description = "The JHP is intended to shoot low-armored targets."
+Icon = ExtResource("1_8s7rj")
+Traits = Array[ExtResource("1_0ck8w")]([ExtResource("3_51aab")])
+metadata/_custom_type_script = "uid://c31iu4g1xiwd1"

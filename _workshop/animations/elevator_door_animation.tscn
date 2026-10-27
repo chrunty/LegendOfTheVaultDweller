@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://bqe61ago80q4t"]
+
+[ext_resource type="Script" uid="uid://duu2w8yee10dm" path="res://scripts/shared/cogs/AnimationCog.cs" id="1_527tj"]
+[ext_resource type="PackedScene" uid="uid://uks141vleq4s" path="res://_workshop/props/elevator_left_door.tscn" id="2_w8qlg"]
+[ext_resource type="PackedScene" uid="uid://cvmj7hac5hok8" path="res://_workshop/props/elevator_right_door.tscn" id="3_nmvxl"]
+
+[sub_resource type="Animation" id="Animation_5a17f"]
+resource_name = "OPENED"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoorAnimationCog/ElevatorLeftDoor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.875, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoorAnimationCog/ElevatorRightDoor:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.875, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_yoahn"]
+resource_name = "Open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoorAnimationCog/ElevatorRightDoor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.875, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoorAnimationCog/ElevatorLeftDoor:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.875, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6r2vt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoorAnimationCog/ElevatorRightDoor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoorAnimationCog/ElevatorLeftDoor:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_36l34"]
+_data = {
+&"OPENED": SubResource("Animation_5a17f"),
+&"Open": SubResource("Animation_yoahn"),
+&"RESET": SubResource("Animation_6r2vt")
+}
+
+[node name="DoorAnimationCog" type="Node3D" unique_id=958204767 node_paths=PackedStringArray("animationPlayer", "toggleNodeVisiblity")]
+script = ExtResource("1_527tj")
+animationPlayer = NodePath("AnimationPlayer")
+toggleNodeVisiblity = []
+
+[node name="ElevatorLeftDoor" parent="." unique_id=865315268 instance=ExtResource("2_w8qlg")]
+
+[node name="ElevatorRightDoor" parent="." unique_id=2138157166 instance=ExtResource("3_nmvxl")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2006462508]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_36l34")

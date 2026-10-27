@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://8yg1xrdbev75"]
+
+[ext_resource type="ArrayMesh" uid="uid://8bgtkh7mwgh4" path="res://assets/equipment/10mm_pistol/10mmFrame.tres" id="1_ejw0p"]
+[ext_resource type="ArrayMesh" uid="uid://qrcxdd3wt8hr" path="res://assets/equipment/10mm_pistol/10mmCylinder.tres" id="2_i07en"]
+[ext_resource type="ArrayMesh" uid="uid://denn2fv1p4diw" path="res://assets/equipment/10mm_pistol/10mmHammer.tres" id="3_fsy4k"]
+[ext_resource type="ArrayMesh" uid="uid://tkyny5iusyde" path="res://assets/equipment/10mm_pistol/10mmTrigger.tres" id="4_7ko5o"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ejw0p"]
+size = Vector3(0.05444336, 0.12213981, 0.2768811)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i07en"]
+size = Vector3(0.056884766, 0.14545345, 0.08881843)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fsy4k"]
+height = 0.09033203
+radius = 0.048828125
+
+[node name="10mmPistolWorld" type="RigidBody3D" unique_id=465071229]
+collision_layer = 4
+collision_mask = 7
+
+[node name="Mesh" type="Node3D" parent="." unique_id=891329639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.051490694)
+
+[node name="10mmFrame" type="MeshInstance3D" parent="Mesh" unique_id=1490309482]
+mesh = ExtResource("1_ejw0p")
+
+[node name="10mmCylinder" type="MeshInstance3D" parent="Mesh" unique_id=1439882661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05545325, -0.018975139)
+mesh = ExtResource("2_i07en")
+
+[node name="10mmHammer" type="MeshInstance3D" parent="Mesh" unique_id=1940461434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.083308205, 0.03204705)
+mesh = ExtResource("3_fsy4k")
+
+[node name="10mmTrigger" type="MeshInstance3D" parent="Mesh" unique_id=1173150017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.014708005, -0.04283008)
+mesh = ExtResource("4_7ko5o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=706944942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04541558, -0.041381508)
+shape = SubResource("BoxShape3D_ejw0p")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=873759407]
+transform = Transform3D(1, 0, 0, 0, 0.9937912, 0.1112608, 0, -0.1112608, 0.9937912, 0, -0.02591316, 0.05287265)
+shape = SubResource("BoxShape3D_i07en")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=596922498]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.05545325, 0.040083915)
+shape = SubResource("CylinderShape3D_fsy4k")

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bsb02w04kco4c"]
+
+[ext_resource type="PackedScene" path="res://scenes/Meshes/Items/10_mm_ammo_mesh.tscn" id="1_dvche"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_csqtv"]
+albedo_color = Color(0, 1, 0, 1)
+
+[node name="10mmJhpAmmoIconScene" type="Node3D" unique_id=2033479187]
+
+[node name="CameraAnchor" type="Node3D" parent="." unique_id=363053040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013017163, 0, -0.03237643)
+
+[node name="Camera3D" type="Camera3D" parent="CameraAnchor" unique_id=753884585]
+transform = Transform3D(0.38775697, -0.27155787, 0.8808524, 0, 0.9556184, 0.29460746, -0.9217617, -0.1142361, 0.37054768, 0.13707821, 0.07830335, 0.0686814)
+fov = 41.0
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CameraAnchor/Camera3D" unique_id=1174195047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.313226e-10, 5.820766e-10, -0.9737007)
+material = SubResource("StandardMaterial3D_csqtv")
+
+[node name="10mmAmmo" parent="." unique_id=687204093 instance=ExtResource("1_dvche")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.017470434, 0.021836668, 0.029194955)
+
+[node name="10mmAmmo2" parent="." unique_id=1750799487 instance=ExtResource("1_dvche")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.026475154, 0.021836668, -0.024623252)
+
+[node name="10mmAmmo5" parent="." unique_id=2102633941 instance=ExtResource("1_dvche")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.013143174, 0.021836668, -0.100747816)
+
+[node name="10mmAmmo3" parent="." unique_id=327328938 instance=ExtResource("1_dvche")]
+transform = Transform3D(0.98937666, 0, 0.1453751, 0, 1, 0, -0.1453751, 0, 0.98937666, 0.014147624, 0.012539471, -0.0056949034)
+
+[node name="10mmAmmo4" parent="." unique_id=1148030653 instance=ExtResource("1_dvche")]
+transform = Transform3D(0.2024797, 0, -0.97928655, 0, 1, 0, 0.97928655, 0, 0.2024797, 0.03732358, 0.0048513655, -0.068885356)

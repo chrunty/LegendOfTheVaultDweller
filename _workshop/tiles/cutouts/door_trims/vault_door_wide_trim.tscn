@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c8jd2b78grr58"]
+
+[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/materials/vault/vault_trim.tres" id="1_xkalx"]
+[ext_resource type="PackedScene" uid="uid://dn404wbjq64ow" path="res://_workshop/tiles/cutouts/door_cutouts/vault_door_wide_cutout.tscn" id="2_a5axs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xkalx"]
+size = Vector3(2, 0.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a5axs"]
+size = Vector3(0.1, 2.2, 0.6)
+
+[node name="VaultDoorWideTrim" type="CSGCombiner3D" unique_id=1811747796]
+
+[node name="DoorTrim" type="CSGCombiner3D" parent="." unique_id=1108210002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="DoorTrim" unique_id=1319531324]
+size = Vector3(2, 2, 0.6)
+material = ExtResource("1_xkalx")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="DoorTrim" unique_id=1195776724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.075, 0)
+size = Vector3(1.7, 0.15, 0.6)
+material = ExtResource("1_xkalx")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="DoorTrim" unique_id=142467357]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.85, 1, 0)
+radius = 0.15
+height = 0.6
+material = ExtResource("1_xkalx")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="DoorTrim" unique_id=1755388714]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.85, 1, 0)
+radius = 0.15
+height = 0.6
+material = ExtResource("1_xkalx")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2008444031]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1604774151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7055225e-08, -0.049999997, 0)
+shape = SubResource("BoxShape3D_xkalx")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=1455522343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9499999, 1.0000001, 0)
+shape = SubResource("BoxShape3D_a5axs")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" unique_id=136584132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95000005, 1.0000001, 0)
+shape = SubResource("BoxShape3D_a5axs")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D" unique_id=1315114707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7055225e-08, 2.0500002, 0)
+shape = SubResource("BoxShape3D_xkalx")
+
+[node name="VaultDoorWideCutout" parent="." unique_id=590330655 instance=ExtResource("2_a5axs")]

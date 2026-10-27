@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://6f6k8tax06k7"]
+
+[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Cave/Walls/cave_diag_wall_tile_01.tscn" id="1_4ty4i"]
+[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Cave/Walls/cave_wall_r_tile_01.tscn" id="2_hxrcn"]
+[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Cave/Walls/cave_wall_cap_tile_01.tscn" id="3_ek8hd"]
+[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Cave/Walls/cave_wall_tile_01.tscn" id="3_vbfp0"]
+[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Cave/Walls/cave_diag_wall_tile_02.tscn" id="4_hxrcn"]
+[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Cave/Walls/cave_wall_tile_02.tscn" id="6_ek8hd"]
+
+[node name="CaveTileSet_Walls" type="Node3D" unique_id=1569694068]
+
+[node name="CaveWallCapTile01" parent="." unique_id=690413375 instance=ExtResource("3_ek8hd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="CaveWallRTile01" parent="." unique_id=1022483355 instance=ExtResource("2_hxrcn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="CaveWallTile01" parent="." unique_id=1145213284 instance=ExtResource("3_vbfp0")]
+
+[node name="CaveDiagWallTile01" parent="." unique_id=289647564 instance=ExtResource("4_hxrcn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+
+[node name="CaveDiagWallTile02" parent="." unique_id=496554238 instance=ExtResource("1_4ty4i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -0.5)
+
+[node name="CaveWallTile02" parent="." unique_id=1267928154 instance=ExtResource("6_ek8hd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)

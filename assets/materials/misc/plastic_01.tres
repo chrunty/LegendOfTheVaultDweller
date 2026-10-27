@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ld1fwd7timcq"]
+
+[ext_resource type="Texture2D" uid="uid://c8fxjitex2hpo" path="res://assets/materials/textures/plastic_01/palstic_01_Diffuse.png" id="1_vk5t2"]
+[ext_resource type="Texture2D" uid="uid://dqwro1qa0lcwx" path="res://assets/materials/textures/plastic_01/palstic_01_AO.png" id="2_ln0ov"]
+[ext_resource type="Texture2D" uid="uid://buo56gqapd8sv" path="res://assets/materials/textures/plastic_01/palstic_01_Specular.png" id="3_isqvp"]
+[ext_resource type="Texture2D" uid="uid://b4dw2lt2wwldi" path="res://assets/materials/textures/plastic_01/palstic_01_Normal.png" id="4_ceuqk"]
+[ext_resource type="Texture2D" uid="uid://cjt3du7j34ork" path="res://assets/materials/textures/plastic_01/palstic_01_Displacement.exr" id="5_yxfmh"]
+
+[resource]
+albedo_texture = ExtResource("1_vk5t2")
+metallic = 1.0
+metallic_texture = ExtResource("3_isqvp")
+roughness_texture = ExtResource("5_yxfmh")
+normal_enabled = true
+normal_texture = ExtResource("4_ceuqk")
+ao_enabled = true
+ao_texture = ExtResource("2_ln0ov")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+texture_filter = 2

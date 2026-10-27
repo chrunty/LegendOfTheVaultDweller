@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bvhvrb5fcuuky"]
+
+[ext_resource type="ArrayMesh" uid="uid://cl1x8m5tgcaq4" path="res://assets/equipment/stimpak/Stimpak.tres" id="1_27jmi"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_algw4"]
+radius = 0.022949219
+height = 0.1647644
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r3epq"]
+size = Vector3(0.091796875, 0.048828125, 0.021484375)
+
+[node name="StimpakWorld" type="RigidBody3D" unique_id=161160373]
+collision_layer = 4
+collision_mask = 7
+continuous_cd = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1934532630]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.867552e-09, -0.04272461)
+mesh = ExtResource("1_27jmi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=360845272]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5.956158e-10, -0.013626099)
+shape = SubResource("CapsuleShape3D_algw4")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1825604157]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -7.6569634e-10, 0.01751709)
+shape = SubResource("BoxShape3D_r3epq")

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cxm8y37f70gcr"]
+
+[ext_resource type="Script" uid="uid://dsiopt61rau1g" path="res://scripts/equipment/Projectile.cs" id="1_yql82"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f428y"]
+radius = 0.017578125
+height = 0.07973633
+
+[node name="BaseProjectile" type="Area3D" unique_id=1463591971 node_paths=PackedStringArray("meshInstance3D", "raycast")]
+collision_layer = 0
+collision_mask = 7
+monitoring = false
+script = ExtResource("1_yql82")
+meshInstance3D = NodePath("ProjectileMeshInstance")
+raycast = NodePath("RayCast3D")
+
+[node name="ProjectileMeshInstance" type="MeshInstance3D" parent="." unique_id=877335998]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=313847596]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -5.773402e-10, -0.013208004)
+shape = SubResource("CapsuleShape3D_f428y")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=146067347]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+target_position = Vector3(0, 0, -2)
+collision_mask = 7
+collide_with_areas = true

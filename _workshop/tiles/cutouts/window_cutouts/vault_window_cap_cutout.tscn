@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dbuq73oaxifet"]
+
+[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/Materials/Vault/vault_trim.tres" id="1_qrnwt"]
+
+[node name="VaultWindowCapCutout" type="CSGCombiner3D" unique_id=1925850286]
+operation = 2
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=379813316]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=41764907]
+size = Vector3(0.6, 1.25, 1)
+material = ExtResource("1_qrnwt")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=59779377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, 0)
+size = Vector3(0.8, 1.55, 1)
+material = ExtResource("1_qrnwt")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=370664583]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.15, 0.6250001, 0)
+radius = 0.15
+height = 1.0
+material = ExtResource("1_qrnwt")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=2038291971]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.15, 0.6250001, 0)
+radius = 0.15
+height = 1.0
+material = ExtResource("1_qrnwt")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=283451223]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.15, -0.625, 0)
+radius = 0.15
+height = 1.0
+material = ExtResource("1_qrnwt")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1722784173]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.15, -0.625, 0)
+radius = 0.15
+height = 1.0
+material = ExtResource("1_qrnwt")

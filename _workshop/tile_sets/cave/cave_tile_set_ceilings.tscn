@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://buf8qq5tunhgb"]
+
+[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Cave/Ceilings/cave_ceiling_diag_tile_01.tscn" id="1_xkir5"]
+[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Cave/Ceilings/cave_ceiling_tile_01.tscn" id="2_0igdk"]
+
+[node name="Vault13TileSet_Ceilings" type="Node3D" unique_id=753909264]
+
+[node name="CaveCeilingDiagTile01" parent="." unique_id=1532450908 instance=ExtResource("1_xkir5")]
+
+[node name="CaveCeilingTile01" parent="." unique_id=88773338 instance=ExtResource("2_0igdk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)

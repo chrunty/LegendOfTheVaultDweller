@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ll067eirkuw"]
+
+[ext_resource type="Script" uid="uid://ls5am0nlnupm" path="res://scripts/interactables/BaseInteractable.cs" id="1_5hfdk"]
+[ext_resource type="Script" uid="uid://clsw2f1b6heii" path="res://scripts/interactables/rigs/DoorRig.cs" id="1_xkscr"]
+[ext_resource type="PackedScene" uid="uid://b4fqvxpiopsds" path="res://_workshop/animations/vault_wide_door_animation.tscn" id="2_u07l2"]
+[ext_resource type="PackedScene" uid="uid://65dgrh2twijb" path="res://_workshop/animations/vault_door_panel_animation.tscn" id="5_wqbou"]
+[ext_resource type="PackedScene" uid="uid://blrfil2trqtcv" path="res://prefabs/interactables/action_point_cog.tscn" id="6_tann6"]
+[ext_resource type="Script" uid="uid://b2dl4un3bygmo" path="res://scripts/shared/cogs/TimerCog.cs" id="7_jv8xt"]
+
+[node name="VaultWideDoorInteractable" type="Node3D" unique_id=564679912 node_paths=PackedStringArray("actionPoints", "rigs")]
+script = ExtResource("1_5hfdk")
+InteractableName = "Vault Door"
+actionPoints = [NodePath("ActionPoints/ActionPointCog"), NodePath("ActionPoints/ActionPointCog2")]
+rigs = [NodePath("Assemblies/DoorAssembly")]
+
+[node name="Assemblies" type="Node3D" parent="." unique_id=682275686]
+
+[node name="DoorAssembly" type="Node3D" parent="Assemblies" unique_id=904101693 node_paths=PackedStringArray("doorAnimation", "handleAnimation", "autoCloseTimer")]
+script = ExtResource("1_xkscr")
+doorAnimation = NodePath("../../Animations/DoorAnimationCog")
+handleAnimation = NodePath("../../Animations/HandleAnimationCog")
+autoCloseTimer = NodePath("TimerCog")
+autoCloseTime = 6.0
+
+[node name="TimerCog" type="Node" parent="Assemblies/DoorAssembly" unique_id=748779919]
+script = ExtResource("7_jv8xt")
+
+[node name="ActionPoints" type="Node3D" parent="." unique_id=1207147321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1)
+
+[node name="ActionPointCog" parent="ActionPoints" unique_id=51983857 instance=ExtResource("6_tann6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24000001, 0, -0.29000002)
+
+[node name="ActionPointCog2" parent="ActionPoints" unique_id=2002575534 instance=ExtResource("6_tann6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.24000001, 0, -1.71)
+
+[node name="Animations" type="Node3D" parent="." unique_id=253080231]
+
+[node name="DoorAnimationCog" parent="Animations" unique_id=1981737983 instance=ExtResource("2_u07l2")]
+
+[node name="HandleAnimationCog" parent="Animations" unique_id=2037379277 instance=ExtResource("5_wqbou")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.24, 0.9, 0)

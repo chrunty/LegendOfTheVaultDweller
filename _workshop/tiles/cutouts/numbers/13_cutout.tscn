@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://n1qqpsi2krea"]
+
+[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/Materials/Vault/vault_trim.tres" id="1_lwr85"]
+
+[node name="13" type="CSGCombiner3D" unique_id=1025736192]
+
+[node name="1" type="CSGPolygon3D" parent="." unique_id=1581057182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50911725, -0.4977951, 0.05)
+polygon = PackedVector2Array(0.75, 0, 0.75, 1, 1.25, 0.75, 1.25, 0.5, 1, 0.65, 1, 0)
+depth = 0.1
+material = ExtResource("1_lwr85")
+
+[node name="3" type="CSGCombiner3D" parent="." unique_id=2081054968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2256814, -0.4977951, 0)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="3" unique_id=2038424472]
+transform = Transform3D(1.2387476, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.043412715, 0.345, 0)
+radius = 0.35
+height = 0.1
+sides = 16
+smooth_faces = false
+material = ExtResource("1_lwr85")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="3" unique_id=238494571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028515816, 0.89508057, 0)
+size = Vector3(0.6429688, 0.21, 0.1)
+material = ExtResource("1_lwr85")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="3" unique_id=1433162638]
+transform = Transform3D(0.70710677, 0.7071067, 0, -0.7071067, 0.70710677, 0, 0, 0, 1, -0.18810844, 0.7936987, 0)
+size = Vector3(0.8875488, 0.17091796, 0.1)
+material = ExtResource("1_lwr85")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="3" unique_id=150865334]
+transform = Transform3D(0.70710665, 0.7071067, 0, -0.7071067, 0.70710665, 0, 0, 0, 1, 0.24983501, 0.3516371, 0)
+operation = 2
+size = Vector3(0.40810743, 0.21, 0.2)
+material = ExtResource("1_lwr85")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="3" unique_id=1121582304]
+transform = Transform3D(1.4952847, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.043412715, 0.345, 0)
+operation = 2
+radius = 0.15
+height = 0.2
+sides = 16
+smooth_faces = false
+material = ExtResource("1_lwr85")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="3" unique_id=589816796]
+transform = Transform3D(0.70710665, 0.7071067, 0, -0.7071067, 0.70710665, 0, 0, 0, 1, 0.25162315, 0.5644142, 0)
+operation = 2
+size = Vector3(0.5018574, 0.12677978, 0.2)
+material = ExtResource("1_lwr85")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="3" unique_id=1246431659]
+transform = Transform3D(0.99999976, 5.9604645e-08, 0, -5.9604645e-08, 0.99999976, 0, 0, 0, 1, -0.08051109, 1.1031437, 0)
+operation = 2
+size = Vector3(1.0511607, 0.20606445, 0.2)
+material = ExtResource("1_lwr85")

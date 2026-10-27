@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://65dgrh2twijb"]
+
+[ext_resource type="Script" uid="uid://duu2w8yee10dm" path="res://scripts/shared/cogs/AnimationCog.cs" id="1_rtee8"]
+[ext_resource type="PackedScene" uid="uid://mvj44a7gm3vc" path="res://_workshop/props/vault_door_panel.tscn" id="2_738v1"]
+[ext_resource type="Material" uid="uid://c2wlqt8r8ug5p" path="res://assets/materials/vault/vault_wall_01.tres" id="2_rtee8"]
+[ext_resource type="Material" uid="uid://ciayrhbbjknoq" path="res://assets/materials/misc/computer_case.tres" id="3_jsn3f"]
+
+[sub_resource type="Animation" id="Animation_5xmad"]
+resource_name = "OPENED"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CSGCylinder3D3:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.78539836, 1.5707964, 1.5707964)]
+}
+
+[sub_resource type="Animation" id="Animation_nju5o"]
+resource_name = "Open"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CSGCylinder3D3:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(2, 0.5),
+"update": 0,
+"values": [Vector3(-1.0471975, 1.5707964, 1.5707963), Vector3(0.7853983, 1.5707964, 1.5707964)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CSGCylinder3D6:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(2, 0.5),
+"update": 0,
+"values": [Vector3(0.78539824, 1.5707964, 1.5707964), Vector3(-0.7853981, 1.5707963, 1.5707964)]
+}
+
+[sub_resource type="Animation" id="Animation_hpu12"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CSGCylinder3D3:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.0471975, 1.5707964, 1.5707963)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CSGCylinder3D6:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.78539824, 1.5707964, 1.5707964)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p0vdo"]
+_data = {
+&"OPENED": SubResource("Animation_5xmad"),
+&"Open": SubResource("Animation_nju5o"),
+&"RESET": SubResource("Animation_hpu12")
+}
+
+[node name="HandleAnimationCog" type="Node3D" unique_id=1054820404 node_paths=PackedStringArray("animationPlayer", "toggleNodeVisiblity")]
+script = ExtResource("1_rtee8")
+animationPlayer = NodePath("AnimationPlayer")
+toggleNodeVisiblity = []
+
+[node name="DoorPanelBlockMesh" parent="." unique_id=131567397 instance=ExtResource("2_738v1")]
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="." unique_id=544359161]
+transform = Transform3D(-0.8660255, -2.167171e-08, 0.5000001, 0.5000001, 3.7748954e-08, 0.8660255, -3.764273e-08, 1, -2.1855698e-08, 9.272586e-09, 0.14999999, 0.22500001)
+radius = 0.05
+height = 0.099999994
+material = ExtResource("2_rtee8")
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="CSGCylinder3D3" unique_id=1264973097]
+transform = Transform3D(1, 0, 0, 0, 1, 1.7763568e-15, 0, 0, 0.5, 0.049497478, 0.037, -7.450581e-09)
+radius = 0.05
+height = 0.02525
+sides = 3
+material = ExtResource("2_rtee8")
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="." unique_id=114809668]
+transform = Transform3D(0.70710677, 1.2802769e-08, 0.70710665, 0.70710665, -3.0908616e-08, -0.70710677, 1.2802767e-08, 1, -3.0908613e-08, -9.272586e-09, 0.15000002, -0.22500001)
+radius = 0.05
+height = 0.099999994
+material = ExtResource("3_jsn3f")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="CSGCylinder3D6" unique_id=720456485]
+transform = Transform3D(1, 0, 0, 0, 1, 1.7763568e-15, 0, 0, 0.5, 0.049999997, -0.037375033, 0)
+radius = 0.05
+height = 0.02525
+sides = 3
+material = ExtResource("3_jsn3f")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1297199898]
+root_node = NodePath("../DoorPanelBlockMesh")
+libraries/ = SubResource("AnimationLibrary_p0vdo")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="OnAnimationFinished"]

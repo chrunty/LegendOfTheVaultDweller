@@ -1,0 +1,25 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://6madmb27sbsf"]
+
+[ext_resource type="Texture2D" uid="uid://b7vh5lqcv23bv" path="res://assets/materials/textures/Metal02/Metal_Albedo.png" id="1_3exi8"]
+[ext_resource type="Texture2D" uid="uid://cg13okivqx2ws" path="res://assets/materials/textures/Metal02/Metal_AO.png" id="2_wbenr"]
+[ext_resource type="Texture2D" uid="uid://cei408x8n6huh" path="res://assets/materials/textures/Metal02/Metal_Displacement.exr" id="3_ggeyq"]
+[ext_resource type="Texture2D" uid="uid://ds5uv1pou6uxa" path="res://assets/materials/textures/Metal02/Metal_Metalness.png" id="4_6u57y"]
+[ext_resource type="Texture2D" uid="uid://cdukfjrhm5m61" path="res://assets/materials/textures/Metal02/Metal_Normal.png" id="5_jdrh6"]
+[ext_resource type="Texture2D" uid="uid://c2hu6sob8fq36" path="res://assets/materials/textures/Metal02/Metal_Roughness.png" id="6_to32e"]
+
+[resource]
+albedo_color = Color(0.9292516, 0.9426315, 0.9411932, 1)
+albedo_texture = ExtResource("1_3exi8")
+metallic_specular = 0.0
+metallic_texture = ExtResource("4_6u57y")
+roughness_texture = ExtResource("6_to32e")
+normal_enabled = true
+normal_texture = ExtResource("5_jdrh6")
+bent_normal_enabled = true
+bent_normal_texture = ExtResource("3_ggeyq")
+ao_enabled = true
+ao_texture = ExtResource("2_wbenr")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv2_world_triplanar = true
+texture_filter = 0

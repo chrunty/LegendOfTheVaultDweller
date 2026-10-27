@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bejmb4a4y6fpl"]
+
+[ext_resource type="Texture2D" uid="uid://dhors22eknuji" path="res://assets/materials/textures/metal_trim/metal_trim_Albedo.png" id="1_0w7ab"]
+[ext_resource type="Texture2D" uid="uid://bh80e4r7is71v" path="res://assets/materials/textures/metal_trim/metal_trim_AO.png" id="2_kjlk2"]
+[ext_resource type="Texture2D" uid="uid://cmbpeex0a2ru7" path="res://assets/materials/textures/metal_trim/metal_trim_Displacement.exr" id="3_8x8e5"]
+[ext_resource type="Texture2D" uid="uid://bv7wdeo00r7n0" path="res://assets/materials/textures/metal_trim/metal_trim_Metalness.png" id="4_mjn4n"]
+[ext_resource type="Texture2D" uid="uid://bfo0yt4x0td8b" path="res://assets/materials/textures/metal_trim/metal_trim_Normal.png" id="5_hme4b"]
+[ext_resource type="Texture2D" uid="uid://cvvs8lo6or0lw" path="res://assets/materials/textures/metal_trim/metal_trim_Roughness.png" id="6_l3nqp"]
+
+[resource]
+albedo_color = Color(0.83, 0.83, 0.83, 1)
+albedo_texture = ExtResource("1_0w7ab")
+metallic = 0.89
+metallic_specular = 1.0
+metallic_texture = ExtResource("4_mjn4n")
+roughness_texture = ExtResource("6_l3nqp")
+normal_enabled = true
+normal_texture = ExtResource("5_hme4b")
+ao_enabled = true
+ao_texture = ExtResource("2_kjlk2")
+heightmap_texture = ExtResource("3_8x8e5")
+uv1_triplanar = true
+texture_filter = 0

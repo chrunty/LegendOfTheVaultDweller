@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://0a1g2m4nugqm"]
+
+[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/Materials/Vault/vault_trim.tres" id="1_wtt4e"]
+
+[node name="VaultWindowCapTrim" type="CSGCombiner3D" unique_id=1172573253]
+
+[node name="WindowTrim" type="CSGCombiner3D" parent="." unique_id=821873205]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="WindowTrim" unique_id=1307482865]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.027804904, 0, 1.2153909e-09)
+size = Vector3(0.8, 1.45, 0.6)
+material = ExtResource("1_wtt4e")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="WindowTrim" unique_id=852737882]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.027804911, 0, 1.2153913e-09)
+size = Vector3(0.5, 1.75, 0.6)
+material = ExtResource("1_wtt4e")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="WindowTrim" unique_id=1662596628]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0.22219509, 0.725, -2.0640304e-08)
+radius = 0.15
+height = 0.6
+material = ExtResource("1_wtt4e")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="WindowTrim" unique_id=164405608]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, -0.2778049, 0.725, 2.3071085e-08)
+radius = 0.15
+height = 0.6
+material = ExtResource("1_wtt4e")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="WindowTrim" unique_id=1344042491]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0.22219509, -0.725, -2.0640304e-08)
+radius = 0.15
+height = 0.6
+material = ExtResource("1_wtt4e")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="WindowTrim" unique_id=259366584]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, -0.2778049, -0.725, 2.3071085e-08)
+radius = 0.15
+height = 0.6
+material = ExtResource("1_wtt4e")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="WindowTrim" unique_id=573039046]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.027804904, 0, 1.2153909e-09)
+size = Vector3(1.75, 0.1, 0.6)
+material = ExtResource("1_wtt4e")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="WindowTrim" unique_id=269593544]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.027804904, 0.3, 1.2153909e-09)
+size = Vector3(1.25, 0.1, 0.6)
+material = ExtResource("1_wtt4e")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="WindowTrim" unique_id=6495871]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.027804904, -0.3, 1.2153909e-09)
+size = Vector3(1.25, 0.1, 0.6)
+material = ExtResource("1_wtt4e")

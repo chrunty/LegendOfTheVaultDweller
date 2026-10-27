@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://fixj1cq4tylx"]
+
+[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Vault/Ceilings/vault_ceiling_tile_01.tscn" id="1_h1n1i"]
+
+[node name="Vault13TileSet_Ceilings" type="Node3D" unique_id=753909264]
+
+[node name="CeilingTile01" parent="." unique_id=853187890 instance=ExtResource("1_h1n1i")]

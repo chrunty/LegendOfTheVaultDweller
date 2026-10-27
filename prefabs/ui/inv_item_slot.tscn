@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://dsd1ilmyyptu7"]
+
+[ext_resource type="Script" path="res://Scripts/UI/inv_item_slot.gd" id="1_rr1ed"]
+[ext_resource type="Texture2D" uid="uid://dkxgps48t4c3c" path="res://assets/icons/10mmPistol.png" id="2_plmr0"]
+[ext_resource type="FontFile" uid="uid://8suqvsxesjo1" path="res://assets/fonts/JH_FALLOUT.TTF" id="3_ethvl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wvev3"]
+font = ExtResource("3_ethvl")
+font_size = 13
+font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wdp1s"]
+font = ExtResource("3_ethvl")
+font_size = 10
+font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rr1ed"]
+font = ExtResource("3_ethvl")
+font_size = 9
+font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[node name="InvItemSlot" type="Panel" unique_id=1585457237 node_paths=PackedStringArray("_icon", "_item_name", "_description", "_quantity", "_weight", "_value", "_separator")]
+custom_minimum_size = Vector2(471, 85.38501)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -681.0
+offset_bottom = -562.615
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rr1ed")
+_icon = NodePath("Icon")
+_item_name = NodePath("Name")
+_description = NodePath("Description")
+_quantity = NodePath("Quantity")
+_weight = NodePath("Weight")
+_value = NodePath("Value")
+_separator = NodePath("Separator")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=227932671]
+position = Vector2(3, 13)
+scale = Vector2(0.5078125, 0.5078125)
+texture = ExtResource("2_plmr0")
+centered = false
+
+[node name="Name" type="Label" parent="." unique_id=39894317]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 6.0
+offset_right = 380.0
+offset_bottom = 28.0
+text = "10mm Pistol"
+label_settings = SubResource("LabelSettings_wvev3")
+autowrap_mode = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Description" type="Label" parent="." unique_id=747829714]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 31.0
+offset_right = 382.0
+offset_bottom = 83.0
+text = "A Colt 6520 10mm autoloading pistol. Single shot only, 12 cylinder, using powerful 10mm rounds."
+label_settings = SubResource("LabelSettings_wdp1s")
+autowrap_mode = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Quantity" type="Label" parent="." unique_id=1562867984]
+layout_mode = 0
+offset_left = 386.0
+offset_top = 10.0
+offset_right = 466.0
+offset_bottom = 28.0
+text = "x 999"
+label_settings = SubResource("LabelSettings_rr1ed")
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Weight" type="Label" parent="." unique_id=1889374271]
+layout_mode = 0
+offset_left = 386.0
+offset_top = 43.0
+offset_right = 467.0
+offset_bottom = 61.0
+text = "9,999.99 lbs"
+label_settings = SubResource("LabelSettings_rr1ed")
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Value" type="Label" parent="." unique_id=24257015]
+layout_mode = 0
+offset_left = 387.0
+offset_top = 58.0
+offset_right = 466.0
+offset_bottom = 76.0
+text = "9,999 caps"
+label_settings = SubResource("LabelSettings_rr1ed")
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Separator" type="Label" parent="." unique_id=1499611913]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 12.0
+offset_right = 404.0
+offset_bottom = 35.0
+text = "___________________________"
+label_settings = SubResource("LabelSettings_wvev3")
+
+[node name="Separator" type="Label" parent="Separator" unique_id=871674256]
+layout_mode = 0
+offset_left = 296.0
+offset_top = 71.19856
+offset_right = 378.86365
+offset_bottom = 94.19856
+rotation = -1.5707964
+text = "______"
+label_settings = SubResource("LabelSettings_wvev3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Separator2" type="Label" parent="Separator" unique_id=1354695963]
+layout_mode = 0
+offset_left = -17.0
+offset_top = 71.19856
+offset_right = 65.86365
+offset_bottom = 94.19856
+rotation = -1.5707964
+text = "______"
+label_settings = SubResource("LabelSettings_wvev3")
+horizontal_alignment = 1
+vertical_alignment = 1

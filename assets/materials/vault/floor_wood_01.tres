@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://db5l00ndhlutg"]
+
+[ext_resource type="Texture2D" uid="uid://dcsjo2c0kqhcc" path="res://assets/materials/textures/floor_wood_01/floor_wood_01_Diffuse.png" id="1_cxoyt"]
+[ext_resource type="Texture2D" uid="uid://oxk3hgon6ale" path="res://assets/materials/textures/floor_wood_01/floor_wood_01_AO.png" id="2_qycnn"]
+[ext_resource type="Texture2D" uid="uid://dnx4oqvbt2m7b" path="res://assets/materials/textures/floor_wood_01/floor_wood_01_Displacement.exr" id="3_h1bg3"]
+[ext_resource type="Texture2D" uid="uid://db17o1sjun4o1" path="res://assets/materials/textures/floor_wood_01/floor_wood_01_Specular.png" id="4_eo38a"]
+[ext_resource type="Texture2D" uid="uid://byi12sprp7yrk" path="res://assets/materials/textures/floor_wood_01/floor_wood_01_Normal.png" id="5_awjas"]
+
+[resource]
+albedo_texture = ExtResource("1_cxoyt")
+metallic_specular = 0.11
+metallic_texture = ExtResource("4_eo38a")
+roughness_texture = ExtResource("3_h1bg3")
+normal_enabled = true
+normal_texture = ExtResource("5_awjas")
+ao_enabled = true
+ao_texture = ExtResource("2_qycnn")
+heightmap_texture = ExtResource("3_h1bg3")
+uv1_triplanar = true

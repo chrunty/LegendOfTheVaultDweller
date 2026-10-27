@@ -1,0 +1,120 @@
+[gd_scene format=4 uid="uid://b6y4ym4u11iw1"]
+
+[ext_resource type="Material" uid="uid://ba5h62h418g4a" path="res://assets/Materials/Vault/vault_floor_01.tres" id="1_xv1yp"]
+[ext_resource type="Material" uid="uid://ruj84odg7vef" path="res://assets/Materials/Vault/vault_groove_01.tres" id="2_g0e3w"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_j54ud"]
+_surfaces = [{
+"aabb": AABB(-0.5, -0.25, -0.5, 1, 0.25, 1),
+"attribute_data": PackedByteArray("HYVrP///fz8ihWs/Ol+/MhjXoz0AAAAA/9ajPKSjcz+mo3M/+tajPDDXozwX16M89q34MyKFaz///38/IIVrP///fz/j1qM9EEFqPGfaSz/2rfg+HvkwPyNBajwe+TA/HYVrPwAAgD8Y16M9AAAAAPLWoz0AAIA/9q34MyKFaz///38/49ajPeiiSz/z1qM9o6NzP0fhej8B16M8psVFPQHXozxI4Xo/EEFqPGfaSz/3rfg+ZtpLP/et+D4e+TA/9q34MyKFaz/ooks/89ajPQAAAAD41qM9"),
+"format": 34359738391,
+"material": ExtResource("1_xv1yp"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 27,
+"vertex_data": PackedByteArray("AAAAvx2Fa77+//8+AAAAvyGFa74AAAC/AAAAvxjXo7wAAAC/SEfnPgAAgL6QwvU+kML1vgAAgL5MR+e+j8L1vgAAgL6NwvU+/P//PiKFa74AAAA/AAAAvx2Fa77+//8+////vuTWo7wAAAA/AAAAvyGFa74AAAC/AAAAP/jWo7wAAAA/AAAAvxjXo7wAAAC/AAAAvx2Fa77+//8+AAAAvxjXo7wAAAC/////vuTWo7wAAAA//P//PiKFa74AAAA/////vuTWo7wAAAA/0UWXvvTWo7wAAAA/j8L1vgAAAABGR+e+S0fnPgAAAACQwvU+kML1vgAAAACQwvU+AAAAvyGFa74AAAC//P//PiKFa74AAAA/AAAAP/jWo7wAAAA//P//PiKFa74AAAA/0UWXvvTWo7wAAAA/AAAAP/jWo7wAAAA/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/////v/+//z////+//7//P////7//v/8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3///wAAAAD/f///AAAAAP9///8AAAAA/v//P/+//z/+//8//7//P/7//z//v/8//3//fwAA/z//f/9/AAD/P/9//38AAP8/")
+}, {
+"aabb": AABB(-0.5, -0.25, -0.5, 1, 0.25, 1),
+"attribute_data": PackedByteArray("//9/PlVVVT8AAIA+raoqPpDCdT7EF00/AACAPveteD+4HoU+ZnBwP7kehT6r+Xg9j8J1Pu9ROD6QwnU+xBdNPwAAgD6tqio+AACAPlRVVT+5HoU+7VE4PgAAgD6rqio+//8/P1RVVT/rUTg/whdNPwAAQD+sqio+//8/P/ateD8AAEA/FUHqPKRwPT9lcHA/AABAP6yqKj7rUTg/whdNP+xROD/rUTg+AABAP6uqKj6kcD0/6lE4PqRwPT/EF00/AABAP6uqKj6kcD0/xBdNPwAAQD/KJps+AACAPveteD+5HoU+q/l4PQEAgD4kQeo8AACAPlRVVT+4HoU+wxdNP7kehT7tUTg+AABAPxVB6jykcD0/n/l4PaRwPT9lcHA/AABAP8ommz6kcD0/xBdNP///Pz9VVVU/"),
+"format": 34359738391,
+"material": ExtResource("2_g0e3w"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 39,
+"vertex_data": PackedByteArray("AAAAvyGFa74AAAC/AAAAvx2Fa77+//8+kML1vgAAgL5MR+e+AAAAvyGFa74AAAC/kML1vgAAgL5MR+e+SEfnPgAAgL6QwvU+j8L1vgAAgL6NwvU+kML1vgAAgL5MR+e+AAAAvx2Fa77+//8+/P//PiKFa74AAAA/j8L1vgAAgL6NwvU+AAAAvx2Fa77+//8+AAAAvxjXo7wAAAC/j8L1vgAAAABGR+e+////vuTWo7wAAAA/AAAAvxjXo7wAAAC/AAAAP/jWo7wAAAA/j8L1vgAAAABGR+e+////vuTWo7wAAAA/j8L1vgAAAABGR+e+kML1vgAAAACQwvU+////vuTWo7wAAAA/kML1vgAAAACQwvU+S0fnPgAAAACQwvU+////vuTWo7wAAAA/S0fnPgAAAACQwvU+0UWXvvTWo7wAAAA/AAAAvyGFa74AAAC/SEfnPgAAgL6QwvU+/P//PiKFa74AAAA//P//PiKFa74AAAA/SEfnPgAAgL6QwvU+j8L1vgAAgL6NwvU+AAAAP/jWo7wAAAA/S0fnPgAAAACQwvU+j8L1vgAAAABGR+e+0UWXvvTWo7wAAAA/S0fnPgAAAACQwvU+AAAAP/jWo7wAAAA/d7D7CqkHPyhUVf8/2zbbJsxMGCGHJX0pd7D7CuFTgU/MTBghtWEJRHewfSUhS4FPqmr/P9s2ti3MTBghhyV9KVRV/z/bNtsmGZIyM4clQXyqav8/ts22fVRV/z9s29p2VFV/8xYUmqtVVX/zFhSaq/9f/79VNamqVFV/8xHuA2t3sIHa++CQZVVVf/MR7gNr/1//v1U1qapVVX/zFhSaq/9f/79VNaqq/1//v1R1VVX/X/+/VHVUVe2MI8mxg9pW/1//v1R1VVXtjCPJsYPaVv9//7//f/9fd7D7CuFTgU93sH0lIUuBTxmSMjNdJglEGZIyM4clQXx3sH0lqQcUbKpq/z+2zbZ9d7CB2vvgkGXtjCPJMPklTVVVf/MR7gNr/3//v/9//1/tjCPJsYPaVnewgdrVp9RD")
+}]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_51mbu"]
+points = PackedVector3Array(-0.5, -0.23000684, -0.5, -0.5, -0.020017624, -0.5, 0.5, -0.020017624, 0.5, 0.49990213, -0.23000684, 0.5, 0.45164448, -0.25, 0.47993344, -0.4800313, -0.25, -0.45174235, -0.5, -0.23000684, 0.49990213, -0.5, -0.020017624, 0.5, -0.4800313, 0, -0.45174235, 0.45164448, 0, 0.47993344, -0.4800313, -0.25, 0.47993344, -0.4800313, 0, 0.47993344)
+
+[node name="FloorDiagTile01" type="MeshInstance3D" unique_id=931019069]
+mesh = SubResource("ArrayMesh_j54ud")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1971084980]
+visible = false
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1337407143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+size = Vector3(1, 0.25, 1)
+material = ExtResource("1_xv1yp")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D" unique_id=1816472850]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.5, 0.605, 0)
+operation = 2
+height = 1.5
+sides = 4
+material = ExtResource("2_g0e3w")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D" unique_id=1028156391]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.5, 0.605, 0)
+operation = 2
+height = 1.5
+sides = 4
+material = ExtResource("2_g0e3w")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D" unique_id=383280002]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -2.1855694e-08, 0.605, 0.5)
+operation = 2
+height = 1.5
+sides = 4
+material = ExtResource("2_g0e3w")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D" unique_id=446992270]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 2.1855694e-08, 0.605, -0.5)
+operation = 2
+height = 1.5
+sides = 4
+material = ExtResource("2_g0e3w")
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D" unique_id=353475723]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.5, -0.605, 0)
+operation = 2
+height = 1.5
+sides = 4
+material = ExtResource("2_g0e3w")
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D" unique_id=380383123]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.5, -0.605, 0)
+operation = 2
+height = 1.5
+sides = 4
+material = ExtResource("2_g0e3w")
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D" unique_id=238167864]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -2.1855694e-08, -0.605, 0.5)
+operation = 2
+height = 1.5
+sides = 4
+material = ExtResource("2_g0e3w")
+
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D" unique_id=819880687]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 2.1855694e-08, -0.605, -0.5)
+operation = 2
+height = 1.5
+sides = 4
+material = ExtResource("2_g0e3w")
+
+[node name="CSGCylinder3D9" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D" unique_id=1347066821]
+transform = Transform3D(0.70710677, -0.70710677, -3.090862e-08, 0, -4.371139e-08, 1, -0.70710677, -0.70710677, -3.090862e-08, 0, 0.605, 0)
+operation = 2
+height = 1.5
+sides = 4
+material = ExtResource("2_g0e3w")
+
+[node name="CSGCylinder3D10" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D" unique_id=525764257]
+transform = Transform3D(0.70710677, -0.70710677, -3.090862e-08, 0, -4.371139e-08, 1, -0.70710677, -0.70710677, -3.090862e-08, 0, -0.605, 0)
+operation = 2
+height = 1.5
+sides = 4
+material = ExtResource("2_g0e3w")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="CSGCombiner3D/CSGBox3D" unique_id=1992598878]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -0.70710677, -0.51239747, -0.70710677)
+operation = 2
+polygon = PackedVector2Array(0.25, 0, 0.25, 1, 1.75, 1, 1.75, 0)
+material = ExtResource("1_xv1yp")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2068617030]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1522486278]
+shape = SubResource("ConvexPolygonShape3D_51mbu")

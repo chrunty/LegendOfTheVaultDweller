@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://mkoldno25xlg"]
+
+[ext_resource type="Texture2D" uid="uid://clio5v0e1ekp2" path="res://assets/materials/textures/Blocks/Glass_01.png" id="1_oepjd"]
+
+[resource]
+transparency = 1
+cull_mode = 1
+albedo_color = Color(1, 0.2784314, 0, 0.45490196)
+albedo_texture = ExtResource("1_oepjd")
+metallic = 1.0
+roughness = 0.34
+refraction_enabled = true
+refraction_scale = -0.01

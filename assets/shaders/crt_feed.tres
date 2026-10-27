@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c4icvw2mecnyh"]
+
+[ext_resource type="Shader" uid="uid://csi0g26y0uo55" path="res://assets/shaders/crt_feed.gdshader" id="1_iww56"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_iww56")
+shader_parameter/grain_strength = 0.15
+shader_parameter/flicker_speed = 8.0
+shader_parameter/flicker_strength = 0.08
+shader_parameter/black_and_white = true
+shader_parameter/roll_speed = 0.5
+shader_parameter/roll_band_width = 0.15
+shader_parameter/roll_displacement = 0.1
+shader_parameter/roll_brightness = 1.4
+shader_parameter/lateral_drift = 0.06
+shader_parameter/overlay_tint = Vector3(0.002, 0.009, 0.005)
+shader_parameter/overlay_strength = 0.65
+shader_parameter/screen_darkness = 0.990000047025
+shader_parameter/scanline_strength = 0.35
+shader_parameter/scanline_density = 60.0

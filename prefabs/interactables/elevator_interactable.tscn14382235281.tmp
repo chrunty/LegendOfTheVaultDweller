@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dc86yndw7v1p7"]
+
+[ext_resource type="PackedScene" uid="uid://bc0pqfyxy3akq" path="res://Assets/Meshes/Props/elevator.tscn" id="1_6nkgs"]
+[ext_resource type="Script" uid="uid://38qns6fof77x" path="res://Scripts/Interactables/elevator_interactable.gd" id="1_m8bc5"]
+[ext_resource type="PackedScene" uid="uid://blrfil2trqtcv" path="res://Scenes/Cogs/action_point_cog.tscn" id="4_xdrms"]
+[ext_resource type="PackedScene" uid="uid://dgej15r4b0ret" path="res://Assets/Interactables/elevator_door_interactable.tscn" id="5_tb0ms"]
+[ext_resource type="PackedScene" uid="uid://65dgrh2twijb" path="res://Assets/Animations/vault_door_panel_animation.tscn" id="9_tyt82"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fuyvg"]
+size = Vector3(0.35, 0.5, 0.4)
+
+[node name="ElevatorInteractable" type="Node3D" unique_id=980242975 node_paths=PackedStringArray("_action_points")]
+script = ExtResource("1_m8bc5")
+_base_state = null
+_action_points = [NodePath("ActionPointCog")]
+
+[node name="ElevatorMesh" parent="." unique_id=1004596272 instance=ExtResource("1_6nkgs")]
+unique_name_in_owner = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="ElevatorMesh" unique_id=868487478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shadow_enabled = true
+omni_range = 3.0
+
+[node name="ActionPointCog" parent="." unique_id=51983857 instance=ExtResource("4_xdrms")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15)
+
+[node name="PromptCog" parent="ActionPointCog" index="0" unique_id=1765733686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.5500001)
+
+[node name="CollisionShape3D" parent="ActionPointCog" index="1" unique_id=279366033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.65)
+shape = SubResource("BoxShape3D_fuyvg")
+
+[node name="CSGCylinder3D" parent="ActionPointCog/_DebugPromptFacingDirection" parent_id_path=PackedInt32Array(51983857, 670554960) index="0" unique_id=2066224236]
+metadata/_edit_group_ = true
+
+[node name="HandleAnimationCog" parent="." unique_id=1686890459 instance=ExtResource("9_tyt82")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99999994, -1.0000001)
+animation_name = "Open"
+
+[node name="ElevatorDoorInteractable" parent="." unique_id=2076194838 instance=ExtResource("5_tb0ms")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[editable path="ActionPointCog"]

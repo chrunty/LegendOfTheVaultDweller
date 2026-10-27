@@ -1,0 +1,42 @@
+[gd_scene format=4 uid="uid://nsldnrcdf0i"]
+
+[ext_resource type="Material" uid="uid://clt2jjyxl2wtb" path="res://assets/Materials/Cave/cave_floor_01.tres" id="1_bisbj"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_bisbj"]
+_surfaces = [{
+"aabb": AABB(-0.5, 2.875, -0.5, 1, 0.5, 1),
+"attribute_data": PackedByteArray("AACAPwAAAAAAAAAAAAAAAAAAgD8AAIA/BkFqPAONaD/4rfg+A41oPwZBajyuNxM/AAAAAAAAAAAAAAAAAACAPwAAgD8AAAAAAACAPwAAgD8AAAAAAAAAAAAAAAAAAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAIA/AACAPwAAAAAAAAAAAACAPwAAgD8AAAAAAAAAAAAAAAAAAIA/+K34Pq43Ez8GQWo8rjcTP/it+D4DjWg/"),
+"format": 34359738391,
+"material": ExtResource("1_bisbj"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAvwAAOEAAAAC/AAAAvwAAWEAAAAC/AAAAvwAAOEAAAAA/AAAAvwAAOEAAAAC/AAAAPwAAOEAAAAA/AAAAvwAAWEAAAAC/AAAAvwAAOEAAAAA/AAAAPwAAOEAAAAA/AAAAvwAAOEAAAAC/AAAAvwAAOEAAAAA/AAAAvwAAWEAAAAC/AAAAvwAAWEAAAAA/AAAAvwAAOEAAAAA/AAAAvwAAWEAAAAA/AAAAPwAAWEAAAAA/AAAAvwAAWEAAAAA/AAAAvwAAWEAAAAC/AAAAPwAAWEAAAAA/AAAAvwAAOEAAAAA/AAAAPwAAWEAAAAA/AAAAPwAAOEAAAAA/AAAAPwAAWEAAAAA/AAAAvwAAWEAAAAC/AAAAPwAAOEAAAAA/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/////v/+//z////+//7//P////7//v/8//38AAP//AAD/fwAA//8AAP9/AAD//wAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/////v/+//z////+//7//P////7//v/8/")
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7m45i"]
+size = Vector3(1, 0.5, 1)
+
+[node name="CaveCeilingDiagTile01" type="MeshInstance3D" unique_id=1532450908]
+mesh = SubResource("ArrayMesh_bisbj")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=590389643]
+visible = false
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1951811575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.125, 0)
+size = Vector3(1, 0.5, 1)
+material = ExtResource("1_bisbj")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="CSGCombiner3D/CSGBox3D" unique_id=1146220082]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -0.53033006, -0.63739747, -0.53033006)
+operation = 2
+polygon = PackedVector2Array(0, 0.25, 0, 1, 1.5, 1, 1.5, 0.25)
+depth = 0.75
+material = ExtResource("1_bisbj")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=450062901]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1851492732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.125, 0)
+shape = SubResource("BoxShape3D_7m45i")

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://drvv882kg8c2v"]
+
+[sub_resource type="Curve" id="Curve_eo4jb"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_86seb"]
+curve = SubResource("Curve_eo4jb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_eo4jb"]
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, -4.9, 0)
+scale_min = 0.25
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_86seb")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_86seb"]
+cull_mode = 2
+albedo_color = Color(0.47, 0.45966, 0.2632, 1)
+emission_enabled = true
+emission = Color(0.5, 0.44, 0.099999994, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_8xxcs"]
+material = SubResource("StandardMaterial3D_86seb")
+size = Vector2(0.02, 0.08)
+
+[node name="SparkScene" type="GPUParticles3D" unique_id=906477926]
+transparency = 0.2
+cast_shadow = 0
+emitting = false
+one_shot = true
+explosiveness = 1.0
+randomness = 0.25
+process_material = SubResource("ParticleProcessMaterial_eo4jb")
+draw_pass_1 = SubResource("QuadMesh_8xxcs")

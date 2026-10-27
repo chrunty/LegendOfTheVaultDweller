@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dhy2ort72d5p0"]
+
+[ext_resource type="Script" uid="uid://jkx8dwucb71r" path="res://Scripts/Cores/interactable_core.gd" id="1_1m1n1"]
+[ext_resource type="Script" uid="uid://d2ni1rf7n1lc0" path="res://Scripts/Assemblies/door_assembly.gd" id="1_illby"]
+[ext_resource type="PackedScene" uid="uid://mwuoy6fuoynh" path="res://Scenes/Animations/wall_panel_animation_cog.tscn" id="2_illby"]
+[ext_resource type="PackedScene" uid="uid://blrfil2trqtcv" path="res://Scenes/action_point_cog.tscn" id="3_e6puv"]
+[ext_resource type="Script" uid="uid://00scimv6hdyd" path="res://Scripts/Assemblies/inventory_assembly.gd" id="3_i6tdv"]
+
+[node name="WallPanellInteractable" type="Node3D" unique_id=1136316784 node_paths=PackedStringArray("_action_points", "_assemblies")]
+script = ExtResource("1_1m1n1")
+_interactable_name = "Locker"
+_action_points = [NodePath("ActionPoints/ActionPointCog")]
+_assemblies = [NodePath("Assemblies/DoorAssembly"), null]
+
+[node name="Assemblies" type="Node3D" parent="." unique_id=1613414766]
+
+[node name="DoorAssembly" type="Node" parent="Assemblies" unique_id=195742664 node_paths=PackedStringArray("_door_anim")]
+script = ExtResource("1_illby")
+_door_anim = NodePath("../../Animations/DoorAnimationCog")
+metadata/_custom_type_script = "uid://d2ni1rf7n1lc0"
+
+[node name="InventoryAssembly" type="Node" parent="Assemblies" unique_id=1263727175]
+script = ExtResource("3_i6tdv")
+metadata/_custom_type_script = "uid://00scimv6hdyd"
+
+[node name="ActionPoints" type="Node3D" parent="." unique_id=837069201]
+
+[node name="ActionPointCog" parent="ActionPoints" unique_id=972048041 instance=ExtResource("3_e6puv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.35)
+
+[node name="Animations" type="Node3D" parent="." unique_id=915344485]
+
+[node name="DoorAnimationCog" parent="Animations" unique_id=1020188293 instance=ExtResource("2_illby")]

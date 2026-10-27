@@ -1,0 +1,29 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c2wlqt8r8ug5p"]
+
+[ext_resource type="Texture2D" uid="uid://ch5iv30qqys4p" path="res://assets/materials/textures/vault_wall_01/vault_wall_01_Diffuse.png" id="1_i5r2x"]
+[ext_resource type="Texture2D" uid="uid://cyln627dwjhq4" path="res://assets/materials/textures/vault_wall_01/vault_wall_01_AO.png" id="2_ddk5r"]
+[ext_resource type="Texture2D" uid="uid://1vh3jx2trk6s" path="res://assets/materials/textures/vault_wall_01/vault_wall_01_Displacement.exr" id="3_2yvka"]
+[ext_resource type="Texture2D" uid="uid://dqlyvtdpkxmtn" path="res://assets/materials/textures/vault_wall_01/vault_wall_01_Specular.png" id="4_b52ji"]
+[ext_resource type="Texture2D" uid="uid://b143tn3k25kvt" path="res://assets/materials/textures/vault_wall_01/vault_wall_01_Normal.png" id="5_haw7p"]
+[ext_resource type="Texture2D" uid="uid://cyfqetmlxqvgj" path="res://assets/materials/textures/vault_wall_01/vault_wall_01_Roughness.png" id="6_xd2le"]
+
+[resource]
+albedo_color = Color(0.9118, 0.92496, 0.94, 1)
+albedo_texture = ExtResource("1_i5r2x")
+metallic = 0.4
+metallic_specular = 0.2
+metallic_texture = ExtResource("4_b52ji")
+metallic_texture_channel = 4
+roughness = 0.75
+roughness_texture = ExtResource("6_xd2le")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("5_haw7p")
+ao_enabled = true
+ao_texture = ExtResource("2_ddk5r")
+ao_texture_channel = 4
+heightmap_texture = ExtResource("3_2yvka")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_offset = Vector3(0.25, 0, 0)
+uv1_triplanar = true
+texture_filter = 0

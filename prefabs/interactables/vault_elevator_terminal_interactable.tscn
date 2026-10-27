@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://rpm4gjn8makd"]
+
+[ext_resource type="PackedScene" uid="uid://dxlsgdm6ba16m" path="res://_workshop/props/vault_elevator_terminal.tscn" id="2_j0bl0"]
+[ext_resource type="Material" uid="uid://c4icvw2mecnyh" path="res://assets/shaders/crt_feed.tres" id="3_ihpnp"]
+[ext_resource type="FontFile" uid="uid://ccjqb2ohnyio5" path="res://assets/fonts/r_fallouty.ttf" id="4_ngatx"]
+[ext_resource type="FontFile" uid="uid://8suqvsxesjo1" path="res://assets/fonts/JH_FALLOUT.TTF" id="5_vvhs0"]
+[ext_resource type="PackedScene" uid="uid://blrfil2trqtcv" path="res://prefabs/interactables/action_point_cog.tscn" id="6_j0bl0"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hjoup"]
+material = ExtResource("3_ihpnp")
+size = Vector2(0.37, 0.37)
+
+[node name="VaultElevatorTerminalInteractable" type="Node3D" unique_id=1296065735]
+
+[node name="VaultElevatorTerminal" parent="." unique_id=144886676 instance=ExtResource("2_j0bl0")]
+
+[node name="Displays" type="Node3D" parent="." unique_id=2078732891]
+
+[node name="CameraFeedDisplay" type="MeshInstance3D" parent="Displays" unique_id=415471675]
+transform = Transform3D(0.9659262, 0.25881898, 1.5832484e-07, 0.015079234, -0.056275856, -0.9983013, -0.25837952, 0.9642849, -0.05826106, -0.20367156, 1.3632647, -0.027717004)
+mesh = SubResource("PlaneMesh_hjoup")
+
+[node name="BottomLeftDisplay" type="Label3D" parent="Displays" unique_id=15056316]
+unique_name_in_owner = true
+transform = Transform3D(0.9659255, -1.0917519e-08, 0.25881907, -0.01854995, 0.99742824, 0.06922942, -0.25815338, -0.07167154, 0.9634418, -0.3570762, 1.1037569, 0.0010945499)
+pixel_size = 0.0007
+texture_filter = 1
+modulate = Color(0.44313726, 0.78039217, 0.30588236, 0.83137256)
+outline_modulate = Color(0, 0, 0, 0.59607846)
+text = "Robco Industries (TM)
+Welcome Termlink: RIT-V300
+======================
+>_ Initializing ...
+Robco Industries:
+MF Boot Agent v2.3.0
+
+>_ RETROS BIOS ...
+BIOS: 4.02.08.00-52EE5.E7.E8
+UpperMem: 64 KB
+Root (5A8)
+
+Copyright: Robco Ind. 
+(2201-2203)
+
+>_"
+font = ExtResource("4_ngatx")
+horizontal_alignment = 0
+vertical_alignment = 0
+line_spacing = -10.0
+autowrap_mode = 3
+autowrap_trim_flags = 64
+width = 475.0
+
+[node name="BottomRightDisplay" type="Label3D" parent="Displays" unique_id=437574403]
+unique_name_in_owner = true
+transform = Transform3D(0.96592546, 1.2845874e-08, -0.25881907, 0.018549949, 0.99742836, 0.06922942, 0.25815338, -0.07167155, 0.9634418, 0.04798001, 1.0978209, -0.081514545)
+visible = false
+pixel_size = 0.0007
+texture_filter = 1
+modulate = Color(0.44313726, 0.78039217, 0.30588236, 0.83137256)
+outline_modulate = Color(0, 0, 0, 0.59607846)
+text = "1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16"
+font = ExtResource("4_ngatx")
+horizontal_alignment = 0
+vertical_alignment = 0
+line_spacing = -10.0
+autowrap_mode = 3
+autowrap_trim_flags = 64
+width = 475.0
+
+[node name="TopLeftDisplay" type="Label3D" parent="Displays" unique_id=195817846]
+unique_name_in_owner = true
+transform = Transform3D(0.9659256, 1.5397075e-09, 0.25881898, 0.015079051, 0.99830127, -0.05627581, -0.25837934, 0.058260974, 0.96428496, -0.3625937, 1.5357039, 0.025002092)
+visible = false
+pixel_size = 0.0007
+texture_filter = 1
+modulate = Color(0.44313726, 0.78039217, 0.30588236, 0.83137256)
+outline_modulate = Color(0, 0, 0, 0.59607846)
+text = "Robco Industries (TM)
+Welcome Termlink: RIT-V300
+======================
+>_ Initializing ...
+Robco Industries:
+MF Boot Agent v2.3.0
+
+>_ RETROS BIOS ...
+BIOS: 4.02.08.00-52EE5.E7.E8
+UpperMem: 64 KB
+Root (5A8)
+
+Copyright: Robco Ind. 
+(2201-2203)
+
+>_"
+font = ExtResource("4_ngatx")
+horizontal_alignment = 0
+vertical_alignment = 0
+line_spacing = -10.0
+autowrap_mode = 3
+autowrap_trim_flags = 64
+width = 475.0
+
+[node name="TopRightDisplay" type="Label3D" parent="Displays" unique_id=1662641342]
+unique_name_in_owner = true
+transform = Transform3D(0.9659255, 3.2405678e-10, -0.25881898, -0.015079054, 0.9983013, -0.056275807, 0.2583793, 0.058260974, 0.964285, 0.042462423, 1.5407016, -0.06063109)
+pixel_size = 0.0007
+texture_filter = 1
+modulate = Color(0.44313726, 0.78039217, 0.30588236, 0.83137256)
+outline_modulate = Color(0, 0, 0, 0.59607846)
+text = "1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16"
+font = ExtResource("4_ngatx")
+horizontal_alignment = 0
+vertical_alignment = 0
+line_spacing = -10.0
+autowrap_mode = 3
+autowrap_trim_flags = 64
+width = 475.0
+
+[node name="TopDisplayTitle" type="Label3D" parent="Displays" unique_id=211289245]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.8660253, -0.50000006, 0, 0.49999988, 0.8660255, 0, 1.825463, 0.17704484)
+pixel_size = 0.0016
+texture_filter = 1
+modulate = Color(0.44313726, 0.78039217, 0.30588236, 0.83137256)
+outline_modulate = Color(0, 0, 0, 0.59607846)
+text = "Target
+Level:"
+font = ExtResource("5_vvhs0")
+uppercase = true
+
+[node name="TopDisplayNumber" type="Label3D" parent="Displays" unique_id=1867060039]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.8660253, -0.50000006, 0, 0.49999988, 0.8660255, 0, 1.6955593, 0.10204485)
+pixel_size = 0.0016
+texture_filter = 1
+modulate = Color(0.44313726, 0.78039217, 0.30588236, 0.83137256)
+outline_modulate = Color(0, 0, 0, 0.59607846)
+text = "0"
+font = ExtResource("5_vvhs0")
+font_size = 64
+
+[node name="ActionPointCog" parent="." unique_id=972048041 instance=ExtResource("6_j0bl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)

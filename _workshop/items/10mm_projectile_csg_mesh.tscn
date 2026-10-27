@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://mg8ho27ptunl"]
+
+[node name="10mmProjectileCSGMesh" type="Node3D" unique_id=1801711006]
+
+[node name="CSGCombiner3D2" type="CSGCombiner3D" parent="." unique_id=255839915]
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="CSGCombiner3D2" unique_id=1274431475]
+transform = Transform3D(4.3711392e-08, -8.742278e-08, 1, -1, 9.9347e-08, 4.3711392e-08, -9.934765e-08, -1, -8.742277e-08, -6.3876376e-10, 7.2997164e-10, -0.0073298505)
+radius = 0.015
+height = 0.041606445
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="CSGCombiner3D2" unique_id=1062218349]
+transform = Transform3D(4.3711392e-08, -8.742278e-08, 1, -1, 9.9347645e-08, 4.3711392e-08, -9.934765e-08, -1, -8.742277e-08, 1.257979e-09, -2.9597402e-09, 0.0143663585)
+radius = 0.013
+height = 0.012878418
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="CSGCombiner3D2" unique_id=21634930]
+transform = Transform3D(4.3711392e-08, -8.742278e-08, 1, -1, 9.934764e-08, 4.3711392e-08, -9.934765e-08, -1, -8.742277e-08, 1.7839883e-09, -4.011759e-09, 0.020383202)
+radius = 0.015
+height = 0.003
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGCombiner3D2" unique_id=1620362422]
+transform = Transform3D(0.9999999, 9.553425e-15, 2.2635844e-07, 4.090027e-15, 1, -2.2635844e-07, -1.3113414e-07, 1.3113416e-07, 1.7261591, -2.4032036e-09, 4.378882e-09, -0.027512692)
+radius = 0.013139999
+radial_segments = 8
+rings = 4

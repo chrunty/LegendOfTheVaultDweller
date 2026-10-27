@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c4mjrkmb22ptr"]
+
+[ext_resource type="Texture2D" uid="uid://dcsxik86gix4m" path="res://assets/materials/textures/fabric/fabric_AO.png" id="1_u7bej"]
+[ext_resource type="Texture2D" uid="uid://dr5ljm6sf08gw" path="res://assets/materials/textures/fabric/fabric_Specular.png" id="2_vq1vf"]
+[ext_resource type="Texture2D" uid="uid://dje00hf561xn8" path="res://assets/materials/textures/fabric/fabric_Normal.png" id="3_cc4jg"]
+[ext_resource type="Texture2D" uid="uid://c0odwbnr0nqw8" path="res://assets/materials/textures/fabric/fabric_Displacement.exr" id="4_t08iu"]
+
+[resource]
+albedo_color = Color(0.84, 0.64721996, 0.4116, 1)
+albedo_texture = ExtResource("1_u7bej")
+metallic_specular = 0.0
+metallic_texture = ExtResource("2_vq1vf")
+roughness_texture = ExtResource("4_t08iu")
+normal_enabled = true
+normal_texture = ExtResource("3_cc4jg")
+ao_enabled = true
+ao_texture = ExtResource("1_u7bej")
+uv1_triplanar = true
+texture_filter = 2

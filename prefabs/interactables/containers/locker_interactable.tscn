@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cka0563lm0vip"]
+
+[ext_resource type="PackedScene" uid="uid://blrfil2trqtcv" path="res://prefabs/interactables/action_point_cog.tscn" id="1_41cho"]
+[ext_resource type="Script" uid="uid://ls5am0nlnupm" path="res://scripts/interactables/BaseInteractable.cs" id="1_doq1v"]
+[ext_resource type="PackedScene" uid="uid://ctqavh5impioh" path="res://_workshop/animations/locker_01_animated_prop.tscn" id="2_cxhot"]
+[ext_resource type="Script" uid="uid://clsw2f1b6heii" path="res://scripts/interactables/rigs/DoorRig.cs" id="2_eppiq"]
+[ext_resource type="Script" uid="uid://cjbc7lenab7jy" path="res://scripts/shared/rigs/InventoryRig.cs" id="3_eppiq"]
+[ext_resource type="Resource" uid="uid://dwxevej4ci6f2" path="res://data/inventories/player_inventory.tres" id="4_ywid2"]
+[ext_resource type="PackedScene" uid="uid://lj2dwofll18b" path="res://prefabs/ui/container_ui.tscn" id="7_yf4lc"]
+
+[node name="LockerInteractable" type="Node3D" unique_id=1173833707 node_paths=PackedStringArray("actionPoints", "rigs")]
+script = ExtResource("1_doq1v")
+InteractableName = "Locker"
+actionPoints = [NodePath("ActionPoints/ActionPointCog")]
+rigs = [NodePath("Assemblies/DoorRig"), NodePath("Assemblies/InventoryRig")]
+
+[node name="Assemblies" type="Node3D" parent="." unique_id=930511638]
+
+[node name="DoorRig" type="Node3D" parent="Assemblies" unique_id=831343726 node_paths=PackedStringArray("doorAnimation")]
+script = ExtResource("2_eppiq")
+doorAnimation = NodePath("../../Animations/DoorAnimationCog")
+
+[node name="InventoryRig" type="Node3D" parent="Assemblies" unique_id=1700989235 node_paths=PackedStringArray("InventoryUi")]
+script = ExtResource("3_eppiq")
+InventoryData = ExtResource("4_ywid2")
+InventoryUi = NodePath("../../ContainerUi")
+
+[node name="ActionPoints" type="Node3D" parent="." unique_id=1335559932]
+
+[node name="ActionPointCog" parent="ActionPoints" unique_id=972048041 instance=ExtResource("1_41cho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
+
+[node name="Animations" type="Node3D" parent="." unique_id=826707096]
+
+[node name="DoorAnimationCog" parent="Animations" unique_id=1113305378 instance=ExtResource("2_cxhot")]
+
+[node name="ContainerUi" parent="." unique_id=702342920 instance=ExtResource("7_yf4lc")]
+visible = false

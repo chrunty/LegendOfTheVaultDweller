@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dn404wbjq64ow"]
+
+[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/Materials/Vault/vault_trim.tres" id="1_12fxe"]
+
+[node name="VaultDoorWideCutout" type="CSGCombiner3D" unique_id=590330655]
+operation = 2
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1846467353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+size = Vector3(1.8, 1.8, 1)
+material = ExtResource("1_12fxe")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1545227564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.925, 0)
+size = Vector3(1.5, 0.15, 1)
+material = ExtResource("1_12fxe")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=1112824974]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.75, 1.85, 0)
+radius = 0.15
+height = 1.0
+material = ExtResource("1_12fxe")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="." unique_id=465610024]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.75, 1.85, 0)
+radius = 0.15
+height = 1.0
+material = ExtResource("1_12fxe")

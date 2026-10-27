@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://ddamofw4bj7nm"]
+
+[ext_resource type="Material" uid="uid://b0nb7fme0g5qk" path="res://assets/materials/vault/vault_groove_02.tres" id="2_ru87a"]
+[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/materials/vault/vault_trim.tres" id="6_04rgb"]
+
+[node name="VaultDoorCutout" type="CSGCombiner3D" unique_id=1720996648]
+transform = Transform3D(-1.0000001, 0, 8.7422784e-08, 0, 1, 0, -8.7422784e-08, 0, -1.0000001, 0, 0, 0)
+operation = 2
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1704253098]
+transform = Transform3D(1, 0, -1.4210855e-14, 0, 1, 0, 1.4210855e-14, 0, 1, -1.019778e-08, 0, -0.11664902)
+
+[node name="OuterCylinder" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=138022975]
+transform = Transform3D(0.9914448, 7.1054274e-15, -0.13052617, 0.13052617, -4.371139e-08, 0.9914448, -5.705481e-09, -1, -4.3337426e-08, 1.7763568e-15, 0, -0.17499995)
+radius = 1.4
+height = 1.15
+sides = 24
+smooth_faces = false
+material = ExtResource("6_04rgb")
+
+[node name="InnerCylinder" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=939042143]
+transform = Transform3D(1, -3.3395509e-13, 1.9905274e-20, 0, -4.371139e-08, -1, 3.3395509e-13, 1, -4.371139e-08, 0, -2.7319618e-09, 0.1875)
+radius = 1.25
+height = 1.375
+sides = 30
+smooth_faces = false
+material = ExtResource("6_04rgb")
+
+[node name="CogTeeth" type="CSGCombiner3D" parent="CSGCombiner3D" unique_id=1057611110]
+transform = Transform3D(1, 0, -7.1054274e-15, 0, 1, 0, 7.1054274e-15, 0, 1, 0, 0, 0)
+
+[node name="CogTooth" type="CSGCylinder3D" parent="CSGCombiner3D/CogTeeth" unique_id=1998010564]
+transform = Transform3D(0.98234665, -5.645744e-09, -0.7893967, -0.2632185, -4.2883737e-08, -2.946074, -5.645744e-09, 1.017, -1.2860905e-07, 1.3878427e-09, 0, -0.25)
+height = 1.0
+sides = 14
+smooth_faces = false
+material = ExtResource("2_ru87a")
+
+[node name="CogTooth2" type="CSGCylinder3D" parent="CSGCombiner3D/CogTeeth" unique_id=1879673377]
+transform = Transform3D(0.9823464, 5.6457874e-09, 0.7893995, 0.26321945, -4.288389e-08, -2.9460733, 5.6457874e-09, 1.017, -1.286095e-07, -1.3878534e-09, 0, -0.25)
+height = 1.0
+sides = 14
+smooth_faces = false
+material = ExtResource("2_ru87a")
+
+[node name="CogTooth3" type="CSGCylinder3D" parent="CSGCombiner3D/CogTeeth" unique_id=1260046361]
+transform = Transform3D(0.7191274, 1.3020422e-08, 2.156676, 0.71912766, -3.143407e-08, -2.1566753, 1.3020422e-08, 1.017, -9.42713e-08, -3.200694e-09, 0, -0.25)
+height = 1.0
+sides = 14
+smooth_faces = false
+material = ExtResource("2_ru87a")
+
+[node name="CogTooth4" type="CSGCylinder3D" parent="CSGCombiner3D/CogTeeth" unique_id=128387156]
+transform = Transform3D(0.26321867, 3.2948826e-08, 2.9460738, 0.9823466, -4.293973e-08, -0.78939724, 3.2948826e-08, 1.017, -1.2877697e-07, -8.107444e-09, -2.6285643e-09, -0.25024414)
+height = 1.0004883
+sides = 14
+smooth_faces = false
+material = ExtResource("2_ru87a")
+
+[node name="CogTooth5" type="CSGCylinder3D" parent="CSGCombiner3D/CogTeeth" unique_id=1480241943]
+transform = Transform3D(-0.2632193, -6.5275685e-08, 2.9460735, 0.9823465, -4.2939728e-08, 0.7893991, 2.4581976e-08, 1.017, 2.2242237e-07, 1.6046137e-08, 0, -0.25)
+height = 1.0
+sides = 14
+smooth_faces = false
+material = ExtResource("2_ru87a")
+
+[node name="CogTooth6" type="CSGCylinder3D" parent="CSGCombiner3D/CogTeeth" unique_id=48249882]
+transform = Transform3D(-0.7191278, -4.5347285e-08, 2.1566749, 0.7191273, -3.1434055e-08, 2.1566763, -9.838158e-09, 1.017, 1.6282442e-07, 1.1147318e-08, 0, -0.25)
+height = 1.0
+sides = 14
+smooth_faces = false
+material = ExtResource("2_ru87a")
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="CSGCombiner3D" unique_id=1196428212]
+transform = Transform3D(0.9914449, 8.742272e-08, 0.13052611, 0.13052611, -4.371139e-08, -0.9914449, -8.096933e-08, 1, -5.4748384e-08, 0, 0, 0.75)
+inner_radius = 0.001
+outer_radius = 1.28
+sides = 24
+ring_sides = 18
+smooth_faces = false
+material = ExtResource("6_04rgb")

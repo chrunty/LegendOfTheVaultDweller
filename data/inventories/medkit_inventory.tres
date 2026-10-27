@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InventoryData" format=3 uid="uid://b41nnseu8pkyw"]
+
+[ext_resource type="Script" uid="uid://c31iu4g1xiwd1" path="res://scripts/resources/data/ItemData.cs" id="1_qo0io"]
+[ext_resource type="Resource" uid="uid://cktgrr4lt1n2k" path="res://data/items/consumables/stimpak_data.tres" id="2_k2230"]
+[ext_resource type="Script" uid="uid://7k8rat55t0wa" path="res://scripts/resources/data/InventoryData.cs" id="4_p5m4x"]
+
+[resource]
+script = ExtResource("4_p5m4x")
+InvItems = Dictionary[ExtResource("1_qo0io"), int]({
+ExtResource("2_k2230"): 3
+})
+metadata/_custom_type_script = "uid://7k8rat55t0wa"
