@@ -34,13 +34,13 @@ public partial class BaseInteractable : Node
 		}
 		foreach (ActionPointCog point in actionPoints)
 		{
-			point.Connect(ActionPointCog.SignalName.InteractCalled, Callable.From(TryInteract));
+			point.Connect(ActionPointCog.SignalName.InteractCalled, Callable.From(Interact));
 			point.Connect(ActionPointCog.SignalName.CharacterEnteredPoint, Callable.From<ActionPointCog>(ShowPrompt));
 			point.OverridePrompt(interactVerb, InteractableName, interactKey);
 		}
     }
 
-	private void TryInteract()
+	private void Interact()
 	{
 		if (busy)
 			return;

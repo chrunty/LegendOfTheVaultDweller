@@ -24,8 +24,8 @@ resources_spreadsheet_view/freeze_first_column=true
 [application]
 
 config/name="Legend of the Vault Dweller"
-run/main_scene="uid://bkts0rskvxeou"
-config/features=PackedStringArray("4.6", "C#", "Forward Plus")
+run/main_scene="uid://hogy6tgnh6mp"
+config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 
 [display]
 
@@ -42,12 +42,21 @@ enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg", "res://addons/
 [file_customization]
 
 folder_colors={
+"res://_exports/": "gray",
+"res://_imports/": "gray",
+"res://_workshop/": "gray",
 "res://assets/": "orange",
 "res://data/": "red",
 "res://prefabs/": "blue",
 "res://scenes/": "purple",
 "res://scripts/": "yellow"
 }
+
+[global_group]
+
+"Nav Mesh"=""
+GridMap=""
+Room=""
 
 [input]
 

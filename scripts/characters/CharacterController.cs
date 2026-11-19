@@ -3,82 +3,112 @@ using Godot;
 [GlobalClass, Icon("res://addons/at-icons/node3d/person_body.svg")]
 public partial class CharacterController : CharacterBody3D
 {
+	#region Export Variables
 	[ExportCategory("Required")]
-	[Export] public CharacterData Data { get; private set; }
-	[Export] private BrainCog brain;
-	[Export] public HealthHitBoxCog Health { get; private set; }
+	[Export] private CharacterData data;
+	[Export] private HealthHitBoxCog health;
+
+	[Export] private BaseBrain brain;
 	[Export] private MovementRig movementRig;
 	[Export] private HeadRig headRig;
 
 	[ExportCategory("Optional")]
 	[Export] private HandsRig handsRig;
-	[Export] private InteractorCog interactorCog;
 	[Export] private InventoryRig inventoryRig;
+	#endregion
 
-	public bool IsAlive => !Health.IsDead;
-	public bool Validated => Data != null && brain != null && Health != null && movementRig != null && headRig != null;
+	#region Public Getters
+	public CharacterData GetData() => data;
+	public HealthHitBoxCog GetHealthCog() => health;
+	public bool CheckIsAlive() => !health.IsDead;
+	#endregion
 
+
+	#region Ready
 	public override void _Ready()
 	{
-		if (!Validated)
-		{
-			GD.PushWarning($"{Name} is missing a required part.");
-			SetProcess(false);
-			SetPhysicsProcess(false);
-			return;
-		}
-
-		Health.SetHealth(Data.MaxHealth, Data.MaxHealth);
-		movementRig.PassDependencies(this, Data.MoveSpeed, Data.SprintMultiplier, Data.CrouchMultiplier, Data.Acceleration, Data.Deceleration);
-		movementRig.StanceChanged += headRig.SetEyeHeightOffset;
-		handsRig?.PassData(Data.HolsterTimeInSeconds);
-		brain.Init(this);
+		InitiateSystems(this, data);
 	}
+	#endregion
 
+	#region Process
 	public override void _Process(double delta)
 	{
-		brain.UpdateLook(delta);
-		Rotation = new Vector3(0f, brain.Yaw, 0f);
-		headRig.ProcessHead(brain.Pitch, delta, Data.CrouchTransitionSpeed);
+		// Updates the horizontal camera orientation.
+		if (brain != null)
+		{
+			brain.UpdateLook(delta);
+			Rotation = new Vector3(0f, brain.Yaw, 0f);
+		}
+		// Updates the HeadRig rotation and positon.
+		headRig?.ProcessHead(brain.Pitch, delta, data.CrouchTransitionSpeed);
 	}
+	#endregion
 
+	#region Physics Process
 	public override void _PhysicsProcess(double delta)
 	{
-		// Always ask, even when dead, so the player brain can still read debug/pause keys.
+		// Update CharacterIntent using the BrainCog.
 		CharacterIntent intent = brain.UpdateIntent(delta);
+		// Get current velocity from previous physics tick.
 		Vector3 velocity = Velocity;
 
+		// Apply gravity to the player.
 		if (!IsOnFloor())
-			velocity += GetGravity() * (float)delta;
-
-		if (IsAlive)
 		{
-			if (intent.ToggleCrouch)
-				movementRig.ToggleCrouch();
-			movementRig.UpdateStance();
-			velocity = movementRig.ProcessVelocity(velocity, intent.MoveDirection, intent.Sprint, delta);
+			velocity += GetGravity() * (float)delta;
+			movementRig?.StopJumpTimer();
+		}
 
-			if (intent.Jump && IsOnFloor())
-				velocity.Y = Data.JumpForce;
+		if (CheckIsAlive())
+		{
+			velocity = movementRig.UpdateCharacterSpeed(velocity, intent.MoveDirection, intent.Sprint, delta);
+			movementRig?.UpdateMovementAnimation(velocity, (float)delta);
+
+			if (intent.Crouch)
+				movementRig?.ToggleCrouch();
+
+			if (IsOnFloor() && intent.Jump)
+				movementRig?.StartJump(velocity, data.JumpForce);
+
 			if (intent.Interact)
-				interactorCog?.Interact(this);
+				handsRig?.TryInteract(this);
 
 			if (handsRig != null)
 			{
-				if (intent.Attack) handsRig.AttackMainHandWeapon();
-				if (intent.Aim) handsRig.AimMainHandWeapon();
-				if (intent.Reload) handsRig.ReloadMainHandWeapon();
-				if (intent.UseOffhand) handsRig.UseOffHandItem();
-				if (intent.Holster) handsRig.HolsterOrUnholsterMainHandWeapon();
+				if (intent.Attack) 
+					handsRig.AttackMainHandWeapon();
+				if (intent.Aim) 
+					handsRig.AimMainHandWeapon();
+				if (intent.Reload) 
+					handsRig.ReloadMainHandWeapon();
+				if (intent.UseOffhand) 
+					handsRig.UseOffHandItem();
+				if (intent.Holster) 
+					handsRig.HolsterOrUnholsterMainHandWeapon();
 			}
 		}
 		else
 		{
-			velocity.X = Velocity.X * Data.RagdollMultiplier;
-			velocity.Z = Velocity.Z * Data.RagdollMultiplier;
+			velocity.X = Velocity.X * data.RagdollMultiplier;
+			velocity.Z = Velocity.Z * data.RagdollMultiplier;
 		}
 
 		Velocity = velocity;
 		MoveAndSlide();
 	}
+	#endregion
+
+	#region Private Methods
+	private void InitiateSystems(CharacterController c, CharacterData d)
+	{
+		// Pass self to BrainCog.
+		brain?.Init(c);
+		// Setup HealthCog min and max health.
+		health?.SetHealth(d.MaxHealth, d.MaxHealth);
+		// Pass self and required data to MovementRig.
+		movementRig?.PassDependencies(this, d.MoveSpeed, d.SprintMultiplier, d.CrouchMultiplier, d.Acceleration, d.Deceleration);
+		handsRig?.PassData(d.HolsterTimeInSeconds);
+	}
+	#endregion
 }

@@ -1,7 +1,10 @@
-[gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://cd08qwyesbdmk"]
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://cd08qwyesbdmk"]
 
 [ext_resource type="Script" uid="uid://cexkswoq3of16" path="res://scripts/resources/data/CharacterData.cs" id="1_lkx0q"]
 
 [resource]
 script = ExtResource("1_lkx0q")
+MoveSpeed = 2.0
+CrouchMultiplier = 0.6
+SprintMultiplier = 2.25
 metadata/_custom_type_script = "uid://cexkswoq3of16"

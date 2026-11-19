@@ -2,7 +2,7 @@ using Godot;
 using Godot.Collections;
 
 [GlobalClass, Icon("res://addons/at-icons/node3d/push_button.svg")]
-public partial class ActionPointCog : Area3D, ICog
+public partial class ActionPointCog : Area3D, ICog, IInteractable
 {
 	[Export] private Label3D promptLabel = null; 
 

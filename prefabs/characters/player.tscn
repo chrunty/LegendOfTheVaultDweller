@@ -4,11 +4,12 @@
 [ext_resource type="Resource" uid="uid://cd08qwyesbdmk" path="res://data/characters/player_data.tres" id="2_atpat"]
 [ext_resource type="Script" uid="uid://b6s03iu0mje7k" path="res://scripts/characters/cogs/InteractorCog.cs" id="2_dyp2m"]
 [ext_resource type="Script" uid="uid://cg4kfs0n7jo21" path="res://scripts/InputSystem.cs" id="2_g2els"]
-[ext_resource type="Resource" uid="uid://b73gteueworu" path="res://data/settings/camera_settings_data.tres" id="3_jk2m4"]
+[ext_resource type="PackedScene" uid="uid://dv1dmqaf24wpc" path="res://_imports/VaultBoy.glb" id="3_gqqtv"]
 [ext_resource type="Script" uid="uid://bxa352w67038a" path="res://scripts/characters/cogs/HealthHitBoxCog.cs" id="3_qhqgy"]
 [ext_resource type="Resource" uid="uid://cnwovn6whgogv" path="res://data/items/weapons/10mm_pistol_data.tres" id="4_7vyk4"]
 [ext_resource type="Script" uid="uid://dfqdi4xd60cfl" path="res://scripts/characters/rigs/HandsRig.cs" id="4_eojnx"]
 [ext_resource type="Script" uid="uid://d2bblhygqehad" path="res://scripts/characters/cogs/HandCog.cs" id="4_kqtwu"]
+[ext_resource type="PackedScene" uid="uid://cl24707id3qc0" path="res://prefabs/items/10mm_pistol_held.tscn" id="5_ta7x3"]
 [ext_resource type="Script" uid="uid://d2k4pjnra1jqp" path="res://scripts/characters/cogs/PovCog.cs" id="7_y6xia"]
 [ext_resource type="Script" uid="uid://dl0owev44q3ag" path="res://scripts/characters/rigs/HeadRig.cs" id="9_7vyk4"]
 [ext_resource type="Script" uid="uid://26rluwavs8n7" path="res://scripts/characters/rigs/MovementRig.cs" id="10_2l4js"]
@@ -18,71 +19,160 @@
 [ext_resource type="PackedScene" uid="uid://4ie2knts76j0" path="res://prefabs/ui/player_hud.tscn" id="14_k4v7y"]
 [ext_resource type="Resource" uid="uid://dwxevej4ci6f2" path="res://data/inventories/player_inventory.tres" id="15_rpnd8"]
 [ext_resource type="PackedScene" uid="uid://lj2dwofll18b" path="res://prefabs/ui/container_ui.tscn" id="16_rpnd8"]
-[ext_resource type="Script" uid="uid://bmdo5ocbw3sx2" path="res://scripts/characters/cogs/PlayerBrainCog.cs" id="17_scg0k"]
+[ext_resource type="Script" uid="uid://bmdo5ocbw3sx2" path="res://scripts/characters/brains/PlayerBrain.cs" id="19_gqqtv"]
+[ext_resource type="Script" uid="uid://81gsl41bq8u2" path="res://scripts/resources/data/SettingsData.cs" id="19_qd4qe"]
+
+[sub_resource type="Resource" id="Resource_sho32"]
+script = ExtResource("19_qd4qe")
+metadata/_custom_type_script = "uid://81gsl41bq8u2"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dyp2m"]
 radius = 0.3
 height = 1.65
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7vyk4"]
-albedo_color = Color(1, 0.65, 0, 0.80784315)
-
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_dyp2m"]
 height = 1.65
 radius = 0.31
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_76oj4"]
-radius = 0.35986328
-height = 1.2269653
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_gqqtv"]
 
-[node name="Player" type="CharacterBody3D" unique_id=2070181425 node_paths=PackedStringArray("brain", "Health", "movementRig", "headRig", "handsRig", "interactorCog", "inventoryRig")]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m15qh"]
+animation = &"Aim"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ta7x3"]
+animation = &"Crouch"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_m15qh"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qd4qe"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_qd4qe"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sho32"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ta7x3"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_f1elx"]
+graph_offset = Vector2(-427.28198, -68.04619)
+nodes/output/position = Vector2(360, 140)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_qd4qe")
+nodes/Idle/position = Vector2(-360, -60)
+nodes/Walk/node = SubResource("AnimationNodeAnimation_sho32")
+nodes/Walk/position = Vector2(-360, 280)
+nodes/Walking/node = SubResource("AnimationNodeBlend2_ta7x3")
+nodes/Walking/position = Vector2(0, 60)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_qd4qe")
+nodes/TimeScale/position = Vector2(-180, 280)
+nodes/Crouch/node = SubResource("AnimationNodeAnimation_ta7x3")
+nodes/Crouch/position = Vector2(-360, 100)
+nodes/Crouching/node = SubResource("AnimationNodeBlend2_m15qh")
+nodes/Crouching/position = Vector2(-180, -60)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_m15qh")
+nodes/Animation/position = Vector2(0, 320)
+nodes/Aiming/node = SubResource("AnimationNodeBlend2_gqqtv")
+nodes/Aiming/position = Vector2(180, 140)
+node_connections = [&"output", 0, &"Aiming", &"Walking", 0, &"Crouching", &"Walking", 1, &"TimeScale", &"TimeScale", 0, &"Walk", &"Crouching", 0, &"Idle", &"Crouching", 1, &"Crouch", &"Aiming", 0, &"Walking", &"Aiming", 1, &"Animation"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_76oj4"]
+radius = 0.0073242188
+height = 1.1930183
+
+[node name="Player" type="CharacterBody3D" unique_id=2070181425 node_paths=PackedStringArray("health", "brain", "movementRig", "headRig", "handsRig", "inventoryRig")]
 collision_mask = 7
 script = ExtResource("1_3vyb7")
-Data = ExtResource("2_atpat")
-brain = NodePath("PlayerBrainCog")
-Health = NodePath("HealthHitBoxCog")
+data = ExtResource("2_atpat")
+health = NodePath("HealthHitBoxCog")
+brain = NodePath("PlayerBrain")
 movementRig = NodePath("MovementRig")
 headRig = NodePath("HeadRig")
 handsRig = NodePath("HeadRig/HandsRig")
-interactorCog = NodePath("HeadRig/InteractorCog")
 inventoryRig = NodePath("InventoryRig")
 
-[node name="CharacterCollisionShape" type="CollisionShape3D" parent="." unique_id=902221805]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
-shape = SubResource("CapsuleShape3D_dyp2m")
-
-[node name="CharacterMesh" type="CSGCylinder3D" parent="." unique_id=631980451]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
-radius = 0.295
-height = 1.65
-material = SubResource("StandardMaterial3D_7vyk4")
-
-[node name="MainHandHolsterMarker" type="Marker3D" parent="CharacterMesh" unique_id=1148901070]
-transform = Transform3D(1, 2.1733094e-08, 5.768542e-08, -5.7685426e-08, 0.6598443, 0.75140244, -2.1733095e-08, -0.75140244, 0.6598443, 0.34, 0, 0)
-
-[node name="OffhandHolsterMarker" type="Marker3D" parent="CharacterMesh" unique_id=1320478583]
-transform = Transform3D(1, 1.5311245e-07, -5.768541e-08, -5.768541e-08, 0.6598442, 0.75140244, 1.5311245e-07, -0.75140244, 0.6598442, -0.34, 0, 0)
-
-[node name="BackHolsterMarker" type="Marker3D" parent="CharacterMesh" unique_id=2058149243]
-transform = Transform3D(-1.1313341e-08, 0.9659258, -0.25881907, 4.222196e-08, 0.25881907, 0.9659258, 1, -3.5527137e-15, -4.371139e-08, 0, 0.275, 0.34)
-
-[node name="AntiMaterielRifleMesh" type="MeshInstance3D" parent="CharacterMesh/BackHolsterMarker" unique_id=1056414510]
-transform = Transform3D(1, 2.6645353e-15, 0, 0, 1, -3.8823512e-23, 0, 0, 1, 0, -0.06912701, 0.24448764)
-mesh = ExtResource("13_xhtjm")
-
-[node name="PlayerBrainCog" type="Node3D" parent="." unique_id=335131326 node_paths=PackedStringArray("input", "pov")]
-script = ExtResource("17_scg0k")
+[node name="PlayerBrain" type="Node" parent="." unique_id=1830330077 node_paths=PackedStringArray("input", "pov")]
+script = ExtResource("19_gqqtv")
 input = NodePath("InputSystem")
-settings = ExtResource("3_jk2m4")
+settings = SubResource("Resource_sho32")
 pov = NodePath("PovCog")
 
-[node name="InputSystem" type="Node" parent="PlayerBrainCog" unique_id=1655030955]
+[node name="InputSystem" type="Node" parent="PlayerBrain" unique_id=1655030955]
 script = ExtResource("2_g2els")
 
-[node name="PovCog" type="Node3D" parent="PlayerBrainCog" unique_id=288622634 node_paths=PackedStringArray("camera", "thirdPersonCameraMarker")]
+[node name="PovCog" type="Node3D" parent="PlayerBrain" unique_id=288622634 node_paths=PackedStringArray("camera", "thirdPersonCameraMarker")]
 script = ExtResource("7_y6xia")
-camera = NodePath("../../HeadRig/FirstPersonCamera")
+camera = NodePath("../../HeadRig/Camera3D")
 thirdPersonCameraMarker = NodePath("../../HeadRig/ThirdPersonCameraMarker")
+
+[node name="VaultBoyMesh" parent="." unique_id=1274195933 instance=ExtResource("3_gqqtv")]
+transform = Transform3D(-1, 0, 8.940697e-08, 0, 1, 0, -8.940697e-08, 0, -1, 0, 0, 0)
+
+[node name="Spine_03" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 23528976) index="1" unique_id=760005419]
+transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
+influence = 0.3
+target_node = NodePath("../../../../HeadRig/HeadBoneMarker")
+bone_name = "Spine_03"
+bone = 4
+duration = 0.2
+
+[node name="Neck" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 23528976) index="2" unique_id=1459311356]
+transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
+influence = 0.5
+target_node = NodePath("../../../../HeadRig/HeadBoneMarker")
+bone_name = "Neck"
+bone = 5
+duration = 0.2
+
+[node name="Head" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 23528976) index="3" unique_id=894742195]
+transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
+target_node = NodePath("../../../../HeadRig/HeadBoneMarker")
+bone_name = "Head"
+bone = 6
+duration = 0.2
+
+[node name="Clavicle_R" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 23528976) index="4" unique_id=597182933]
+transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
+influence = 0.2
+target_node = NodePath("../../../../HeadRig/AimBoneMarker")
+bone_name = "Clavicle_R"
+bone = 15
+forward_axis = 1
+primary_rotation_axis = 0
+duration = 0.2
+
+[node name="Upperarm_R" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 23528976) index="5" unique_id=1980143509]
+transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
+influence = 0.295
+target_node = NodePath("../../../../HeadRig/AimBoneMarker")
+bone_name = "Upperarm_R"
+bone = 16
+forward_axis = 2
+primary_rotation_axis = 0
+origin_offset = Vector3(0, -0.65, 0)
+duration = 0.2
+
+[node name="Lowerarm_R" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 23528976) index="6" unique_id=1740747663]
+transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
+target_node = NodePath("../../../../HeadRig/AimBoneMarker")
+bone_name = "Lowerarm_R"
+bone = 17
+forward_axis = 2
+primary_rotation_axis = 0
+origin_offset = Vector3(-0.155, 0.425, 0)
+duration = 0.2
+
+[node name="Hand_R" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 23528976) index="7" unique_id=325639005]
+transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
+target_node = NodePath("../../../../HeadRig/AimBoneMarker")
+bone_name = "Hand_R"
+bone = 18
+forward_axis = 5
+origin_offset = Vector3(0.11, 1.555, 0.17)
+duration = 0.2
+
+[node name="CollisionShape" type="CollisionShape3D" parent="." unique_id=902221805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+shape = SubResource("CapsuleShape3D_dyp2m")
 
 [node name="HealthHitBoxCog" type="Area3D" parent="." unique_id=269953418]
 script = ExtResource("3_qhqgy")
@@ -91,57 +181,146 @@ script = ExtResource("3_qhqgy")
 transform = Transform3D(-0.99920833, 0, -0.039782904, 0, 1, 0, 0.039782904, 0, -0.99920833, 0, 0.825, 0)
 shape = SubResource("CylinderShape3D_dyp2m")
 
-[node name="MovementRig" type="Node3D" parent="." unique_id=676155404 node_paths=PackedStringArray("playerMesh", "collisionShape", "hitBoxCollisionShape")]
+[node name="MovementRig" type="Node3D" parent="." unique_id=676155404 node_paths=PackedStringArray("collisionShape", "heightMarker", "meshAnimations", "standUpCast")]
 script = ExtResource("10_2l4js")
-playerMesh = NodePath("../CharacterMesh")
-collisionShape = NodePath("../CharacterCollisionShape")
-hitBoxCollisionShape = NodePath("../HealthHitBoxCog/HitBoxCollisionShape")
+collisionShape = NodePath("../CollisionShape")
+heightMarker = NodePath("../HeadRig/HeightMarker")
+meshAnimations = NodePath("AnimationTree")
+standUpCast = NodePath("StandUpRayCast")
 
-[node name="HeadRig" type="Marker3D" parent="." unique_id=1650040612]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.325, -0.1)
+[node name="StandUpRayCast" type="RayCast3D" parent="MovementRig" unique_id=1110851915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0940732, 0)
+target_position = Vector3(0, 0.55, 0)
+collision_mask = 4
+collide_with_areas = true
+
+[node name="AnimationTree" type="AnimationTree" parent="MovementRig" unique_id=1884106584]
+root_node = NodePath("../../VaultBoyMesh")
+tree_root = SubResource("AnimationNodeBlendTree_f1elx")
+anim_player = NodePath("../../VaultBoyMesh/AnimationPlayer")
+parameters/Walking/blend_amount = 0.0
+parameters/TimeScale/scale = 1.0
+parameters/Crouching/blend_amount = 0.0
+parameters/Aiming/blend_amount = 0.0
+
+[node name="HeadRig" type="Marker3D" parent="." unique_id=1650040612 node_paths=PackedStringArray("skeleton")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5658661, 0.02294895)
 script = ExtResource("9_7vyk4")
+skeleton = NodePath("../VaultBoyMesh/Armature/Skeleton3D")
 
-[node name="FirstPersonCamera" type="Camera3D" parent="HeadRig" unique_id=1075324405]
+[node name="Camera3D" type="Camera3D" parent="HeadRig" unique_id=1075324405]
 current = true
 fov = 65.0
+near = 0.1
 
-[node name="RayCast3D" type="RayCast3D" parent="HeadRig/FirstPersonCamera" unique_id=622291335]
+[node name="ProjectileCollisionRayCast" type="RayCast3D" parent="HeadRig/Camera3D" unique_id=622291335]
 target_position = Vector3(0, 0, -50)
 collision_mask = 6
+debug_shape_thickness = 1
+
+[node name="HeadBoneMarker" type="Marker3D" parent="HeadRig" unique_id=1596289932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35047817, -1.5653152)
+
+[node name="AimBoneMarker" type="Marker3D" parent="HeadRig" unique_id=2055111751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09776306, -1.565)
+
+[node name="ThirdPersonCameraCollisionRayCast" type="RayCast3D" parent="HeadRig" unique_id=600987890]
+target_position = Vector3(0.6, -0.027564406, 2.5)
+collision_mask = 6
+debug_shape_thickness = 1
 
 [node name="ThirdPersonCameraMarker" type="Marker3D" parent="HeadRig" unique_id=333964472]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.325, 2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.027564406, 2.5)
 
-[node name="HandsRig" type="Node3D" parent="HeadRig" unique_id=1885149577 node_paths=PackedStringArray("mainHandCog", "offhandCog", "mainHolsterMarker", "offHolsterMarker", "backHolsterMarker")]
+[node name="HeightMarker" type="Marker3D" parent="HeadRig" unique_id=325893591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10304773, 0.106911935)
+
+[node name="HandsRig" type="Node3D" parent="HeadRig" unique_id=1885149577 node_paths=PackedStringArray("mainHandCog", "offhandCog", "interactorCog", "mainHolsterMarker", "offHolsterMarker", "backHolsterMarker")]
 script = ExtResource("4_eojnx")
-mainHandCog = NodePath("MainHandCog")
-offhandCog = NodePath("OffhandCog")
-mainHolsterMarker = NodePath("../../CharacterMesh/MainHandHolsterMarker")
-offHolsterMarker = NodePath("../../CharacterMesh/OffhandHolsterMarker")
-backHolsterMarker = NodePath("../../CharacterMesh/BackHolsterMarker")
+mainHandCog = NodePath("ItemSockets/BoneAttachmentHandR/MainHandCog")
+offhandCog = NodePath("ItemSockets/BoneAttachmentHHandL/OffhandCog")
+interactorCog = NodePath("PromptShapeTrigger/InteractCog")
+mainHolsterMarker = NodePath("ItemSockets/BoneAttachmentHolsterR/MainHandHolsterMarker")
+offHolsterMarker = NodePath("ItemSockets/BoneAttachmentHolsterL/OffhandHolsterMarker")
+backHolsterMarker = NodePath("ItemSockets/BoneAttachmentHolsterB/BackHolsterMarker")
 
-[node name="MainHandCog" type="Marker3D" parent="HeadRig/HandsRig" unique_id=1018932479 node_paths=PackedStringArray("projectileRayCast", "holsterMarker")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.29999995, -0.479)
-script = ExtResource("4_kqtwu")
-projectileRayCast = NodePath("../../FirstPersonCamera/RayCast3D")
-holsterMarker = NodePath("../../../CharacterMesh/MainHandHolsterMarker")
-HeldItemData = ExtResource("4_7vyk4")
-
-[node name="OffhandCog" type="Marker3D" parent="HeadRig/HandsRig" unique_id=1049196331 node_paths=PackedStringArray("projectileRayCast", "holsterMarker")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, -0.29999995, -0.479)
-script = ExtResource("4_kqtwu")
-projectileRayCast = NodePath("../../FirstPersonCamera/RayCast3D")
-holsterMarker = NodePath("../../../CharacterMesh/OffhandHolsterMarker")
-HeldItemData = ExtResource("10_d6tgn")
-
-[node name="InteractorCog" type="Area3D" parent="HeadRig" unique_id=468757473]
+[node name="PromptShapeTrigger" type="Area3D" parent="HeadRig/HandsRig" unique_id=468757473]
 collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadRig/HandsRig/PromptShapeTrigger" unique_id=1326331308]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.6002787)
+shape = SubResource("CapsuleShape3D_76oj4")
+
+[node name="InteractCog" type="RayCast3D" parent="HeadRig/HandsRig/PromptShapeTrigger" unique_id=1565463813]
+target_position = Vector3(0, 0, -1.2)
 collision_mask = 14
+hit_from_inside = true
+collide_with_areas = true
 script = ExtResource("2_dyp2m")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadRig/InteractorCog" unique_id=1326331308]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.6703919)
-shape = SubResource("CapsuleShape3D_76oj4")
+[node name="ItemSockets" type="Node3D" parent="HeadRig/HandsRig" unique_id=207453818]
+
+[node name="BoneAttachmentHolsterB" type="BoneAttachment3D" parent="HeadRig/HandsRig/ItemSockets" unique_id=705717837]
+transform = Transform3D(-0.020875767, -0.9396925, 0.3413827, -0.057356104, 0.34202033, 0.9379402, -0.99813527, -9.891622e-08, -0.06103707, 0.05657915, -0.3032658, 0.15821591)
+bone_name = "Socket_Holster_B"
+bone_idx = 22
+use_external_skeleton = true
+external_skeleton = NodePath("../../../../VaultBoyMesh/Armature/Skeleton3D")
+
+[node name="BackHolsterMarker" type="Marker3D" parent="HeadRig/HandsRig/ItemSockets/BoneAttachmentHolsterB" unique_id=2058149243]
+
+[node name="AntiMaterielRifleMesh" type="MeshInstance3D" parent="HeadRig/HandsRig/ItemSockets/BoneAttachmentHolsterB/BackHolsterMarker" unique_id=1056414510]
+transform = Transform3D(1, 2.6645353e-15, 0, 0, 1, -3.8823512e-23, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("13_xhtjm")
+
+[node name="BoneAttachmentHolsterR" type="BoneAttachment3D" parent="HeadRig/HandsRig/ItemSockets" unique_id=358813245]
+transform = Transform3D(0.9966917, 7.450595e-09, -0.0812752, 0.0812752, -2.9802322e-08, 0.9966918, 1.6450201e-09, -1.0000001, 2.2535753e-08, 0.19557941, -0.8406343, 0.018478226)
+bone_name = "Socket_Holster_R"
+bone_idx = 32
+use_external_skeleton = true
+external_skeleton = NodePath("../../../../VaultBoyMesh/Armature/Skeleton3D")
+
+[node name="MainHandHolsterMarker" type="Marker3D" parent="HeadRig/HandsRig/ItemSockets/BoneAttachmentHolsterR" unique_id=1148901070]
+
+[node name="BoneAttachmentHolsterL" type="BoneAttachment3D" parent="HeadRig/HandsRig/ItemSockets" unique_id=5444602]
+transform = Transform3D(0.9966917, 1.5087429e-07, 0.081275165, -0.08127515, 7.4505806e-08, 0.9966919, 1.438533e-07, -1.0000004, 5.1970048e-08, -0.19557938, -0.8406342, 0.018478189)
+bone_name = "Socket_Holster_L"
+bone_idx = 27
+use_external_skeleton = true
+external_skeleton = NodePath("../../../../VaultBoyMesh/Armature/Skeleton3D")
+
+[node name="OffhandHolsterMarker" type="Marker3D" parent="HeadRig/HandsRig/ItemSockets/BoneAttachmentHolsterL" unique_id=580072970]
+
+[node name="10mmPistolHeld" parent="HeadRig/HandsRig/ItemSockets/BoneAttachmentHolsterL/OffhandHolsterMarker" unique_id=1617097208 instance=ExtResource("5_ta7x3")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.9999997, 0, 0, 0, 0.9999999, 0, 0, 0)
+
+[node name="BoneAttachmentHandR" type="BoneAttachment3D" parent="HeadRig/HandsRig/ItemSockets" unique_id=348257280]
+transform = Transform3D(0.80318904, 1.0756773e-07, -0.595724, 0.59572405, -9.080395e-08, 0.80318874, -2.2294486e-09, -0.9999997, -4.487997e-08, 0.43384525, -0.73758155, -0.023456173)
+bone_name = "Socket_Hand_R"
+bone_idx = 21
+use_external_skeleton = true
+external_skeleton = NodePath("../../../../VaultBoyMesh/Armature/Skeleton3D")
+
+[node name="MainHandCog" type="Marker3D" parent="HeadRig/HandsRig/ItemSockets/BoneAttachmentHandR" unique_id=1018932479 node_paths=PackedStringArray("projectileRayCast", "holsterMarker")]
+script = ExtResource("4_kqtwu")
+projectileRayCast = NodePath("../../../../Camera3D/ProjectileCollisionRayCast")
+holsterMarker = NodePath("../../BoneAttachmentHolsterR/MainHandHolsterMarker")
+HeldItemData = ExtResource("4_7vyk4")
+
+[node name="BoneAttachmentHHandL" type="BoneAttachment3D" parent="HeadRig/HandsRig/ItemSockets" unique_id=2033801796]
+transform = Transform3D(0.80318916, 4.936006e-08, 0.59572375, -0.5957239, -2.188608e-07, 0.803189, 2.1599108e-07, -0.9999996, -2.3731079e-07, -0.43384513, -0.73758173, -0.023456177)
+bone_name = "Socket_Hand_L"
+bone_idx = 14
+use_external_skeleton = true
+external_skeleton = NodePath("../../../../VaultBoyMesh/Armature/Skeleton3D")
+
+[node name="OffhandCog" type="Marker3D" parent="HeadRig/HandsRig/ItemSockets/BoneAttachmentHHandL" unique_id=1049196331 node_paths=PackedStringArray("projectileRayCast", "holsterMarker")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+script = ExtResource("4_kqtwu")
+projectileRayCast = NodePath("../../../../Camera3D/ProjectileCollisionRayCast")
+holsterMarker = NodePath("../../BoneAttachmentHolsterL/OffhandHolsterMarker")
+HeldItemData = ExtResource("10_d6tgn")
 
 [node name="InventoryRig" type="Node3D" parent="." unique_id=1536574299 node_paths=PackedStringArray("InventoryUi")]
 script = ExtResource("14_g66nw")
@@ -149,5 +328,9 @@ InventoryData = ExtResource("15_rpnd8")
 InventoryUi = NodePath("../InventoryUi")
 
 [node name="PlayerHud" parent="." unique_id=458957083 instance=ExtResource("14_k4v7y")]
+metadata/_edit_use_anchors_ = true
 
 [node name="InventoryUi" parent="." unique_id=702342920 instance=ExtResource("16_rpnd8")]
+metadata/_edit_use_anchors_ = true
+
+[editable path="VaultBoyMesh"]

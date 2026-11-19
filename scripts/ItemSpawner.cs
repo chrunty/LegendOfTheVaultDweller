@@ -5,6 +5,7 @@ public partial class ItemSpawner : Node3D
 {
 	[Export] public ItemData ItemData { get; private set; } = null;
 	[Export] public float SpawnInterval { get; private set; } = 0.5f;
+	[Export] private bool active = true;
 
 
 	public override void _Ready()
@@ -14,7 +15,7 @@ public partial class ItemSpawner : Node3D
 
 	private async void StartSpawning()
 	{
-		while (true)
+		while (active)
 		{
 			await ToSignal(GetTree().CreateTimer(SpawnInterval), "timeout");
 			SpawnItem();

@@ -1,33 +1,41 @@
 using Godot;
 
 [GlobalClass]
-public partial class PlayerBrainCog : BrainCog
+public partial class PlayerBrain : BaseBrain
 {
+	#region Export Variables
 	[Export] private InputSystem input;
 	[Export] private SettingsData settings;
 	[Export] private PovCog pov;
+	#endregion
 
-	private bool mouseLocked;
-	private bool MouseLocked
+	#region Mouse Lock Variables
+	private bool isMouseLocked;
+	private bool IsMouseLocked
 	{
-		get => mouseLocked;
+		get => isMouseLocked;
 		set
 		{
-			mouseLocked = value;
+			isMouseLocked = value;
 			Input.MouseMode = value ? Input.MouseModeEnum.Captured : Input.MouseModeEnum.Visible;
 		}
 	}
+	#endregion
 
+
+	#region Public Init Methods
 	public override void Init(CharacterController body)
 	{
 		base.Init(body);
-		MouseLocked = true;
+		IsMouseLocked = true;
 	}
+	#endregion
 
+	#region Public Update Methods
 	public override void UpdateLook(double delta)
 	{
-		Vector2 motion = input.MouseMotion(); // Consume it even when unlocked, so yaw doesn't jump on relock.
-		if (!MouseLocked)
+		Vector2 motion = input.MouseMotion();
+		if (!IsMouseLocked)
 			return;
 
 		Yaw = Mathf.Wrap(Yaw - motion.X * settings.MouseSensitivity, -Mathf.Pi, Mathf.Pi);
@@ -42,24 +50,18 @@ public partial class PlayerBrainCog : BrainCog
 		if (input.ChangePovPressed)
 			pov.TogglePov();
 		if (input.DebugMouseLockTogglePressed)
-			MouseLocked = !MouseLocked;
-		if (input.DebugKillPressed)
-		{
-			if (Body.IsAlive) Body.Health.Damage(Body.Health.MaxHealth);
-			else Body.Health.ResetHealth();
-		}
+			IsMouseLocked = !IsMouseLocked;
 
-		if (!MouseLocked)
+		if (!IsMouseLocked)
 			return default;
 
-		// Camera-relative movement lives here now, not in the camera.
 		Vector3 local = new Vector3(input.MoveDirection.X, 0f, input.MoveDirection.Y);
 		return new CharacterIntent
 		{
 			MoveDirection = local.Rotated(Vector3.Up, Yaw).LimitLength(1f),
 			Sprint = input.SprintHeld,
 			Jump = input.JumpPressed,
-			ToggleCrouch = input.CrouchToggled,
+			Crouch = input.CrouchToggled,
 			Interact = input.InteractPressed,
 			Attack = input.AttackPressed,
 			Aim = input.AimPressed,
@@ -68,4 +70,9 @@ public partial class PlayerBrainCog : BrainCog
 			UseOffhand = input.UseOffhandItemPressed,
 		};
 	}
+	#endregion
+
+	#region Private Mouse Lock Methods
+	
+	#endregion
 }

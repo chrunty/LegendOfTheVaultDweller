@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://hogy6tgnh6mp"]
 
-[ext_resource type="Texture2D" uid="uid://bdr60aygf8h1l" path="res://assets/materials/sky/gradient/Gradient_Sky-Sunset_02-1024x512.png" id="1_e8f5n"]
 [ext_resource type="MeshLibrary" uid="uid://b2s1nmy26r6dk" path="res://data/tile_sets/vault/Vault_Walls.meshlib" id="1_obalb"]
 [ext_resource type="MeshLibrary" uid="uid://d0qi77np47wgg" path="res://data/tile_sets/vault/Vault_Floors.meshlib" id="2_hwpmp"]
 [ext_resource type="MeshLibrary" uid="uid://b3tcgvihxbwyw" path="res://data/tile_sets/vault/Vault_Ceilings.meshlib" id="3_uuy6r"]
@@ -41,20 +40,11 @@
 [ext_resource type="PackedScene" uid="uid://cen1lg62vog4p" path="res://_workshop/props/vault_overseer_desk_mesh.tscn" id="38_11chu"]
 [ext_resource type="PackedScene" uid="uid://dc86yndw7v1p7" path="res://prefabs/interactables/elevator_interactable.tscn" id="39_tyhsk"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vptxo"]
-sky_top_color = Color(0.49005544, 0.56407666, 0.6628767, 1)
-sky_horizon_color = Color(0.78817564, 0.6328238, 0.5364249, 1)
-sky_cover = ExtResource("1_e8f5n")
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_0nxvq"]
-sky_material = SubResource("ProceduralSkyMaterial_vptxo")
-
 [sub_resource type="Environment" id="Environment_o3174"]
 background_mode = 2
-sky = SubResource("Sky_0nxvq")
 ambient_light_source = 3
 ambient_light_energy = 0.6
+reflected_light_source = 2
 tonemap_mode = 4
 tonemap_exposure = 1.12
 tonemap_agx_contrast = 1.32
@@ -64,12 +54,11 @@ ssao_intensity = 2.4
 ssil_enabled = true
 ssil_radius = 6.0
 sdfgi_enabled = true
+sdfgi_read_sky_light = false
 sdfgi_energy = 1.3
-fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.7882353, 0.6313726, 0.5372549, 1)
 fog_density = 0.16
-fog_aerial_perspective = 0.8
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xl5fj"]
 size = Vector3(4, 4, 8)
@@ -482,7 +471,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14, 0)
 [node name="Player" parent="Stage/VaultLevel02" unique_id=158114870 instance=ExtResource("28_bvqrr")]
 transform = Transform3D(0.99727327, 0, -0.07379505, 0, 1, 0, 0.07379505, 0, 0.99727327, 4.252, 0, 5.072648)
 collision_mask = 19
-metadata/_edit_group_ = true
 
 [node name="CeilingGridMap" type="GridMap" parent="Stage/VaultLevel02" unique_id=1856450826 groups=["GridMap", "Nav Mesh"]]
 mesh_library = ExtResource("3_uuy6r")

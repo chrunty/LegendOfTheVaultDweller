@@ -3,7 +3,7 @@ using Godot;
 // The player's camera: first/third person switching and FOV. Player scene only.
 // The camera and the third person marker should both be direct children of HeadRig,
 // so their positions are in the same space.
-[GlobalClass, Icon("res://addons/at-icons/node3d/security_camera.svg")]
+[GlobalClass, Icon("res://addons/at-icons/node/security_camera.svg")]
 public partial class PovCog : BaseCog
 {
 	[ExportCategory("Required Camera Nodes")]

@@ -5,7 +5,7 @@ public struct CharacterIntent
 	public Vector3 MoveDirection; // World space, length 0..1.
 	public bool Sprint;
 	public bool Jump;
-	public bool ToggleCrouch;
+	public bool Crouch;
 	public bool Interact;
 	public bool Attack;
 	public bool Aim;

@@ -1,10 +1,19 @@
 [gd_scene format=4 uid="uid://0sh01qm5jlvc"]
 
 [ext_resource type="Script" uid="uid://0t10ycpx03lv" path="res://scripts/characters/CharacterController.cs" id="1_om75y"]
-[ext_resource type="Script" uid="uid://cixop3mkcgbxg" path="res://scripts/characters/cogs/AiBrainCog.cs" id="2_7ipix"]
+[ext_resource type="Script" uid="uid://cixop3mkcgbxg" path="res://scripts/characters/brains/AiBrain.cs" id="2_7ipix"]
+[ext_resource type="Script" uid="uid://cexkswoq3of16" path="res://scripts/resources/data/CharacterData.cs" id="2_oxnlu"]
 [ext_resource type="Script" uid="uid://bxa352w67038a" path="res://scripts/characters/cogs/HealthHitBoxCog.cs" id="3_oxnlu"]
 [ext_resource type="Script" uid="uid://26rluwavs8n7" path="res://scripts/characters/rigs/MovementRig.cs" id="4_q3e12"]
 [ext_resource type="Script" uid="uid://dl0owev44q3ag" path="res://scripts/characters/rigs/HeadRig.cs" id="5_se780"]
+
+[sub_resource type="Resource" id="Resource_gqqtv"]
+script = ExtResource("2_oxnlu")
+metadata/_custom_type_script = "uid://cexkswoq3of16"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c7v42"]
+radius = 0.2
+height = 0.95000005
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dlne5"]
 albedo_color = Color(0, 0, 0, 1)
@@ -96,29 +105,32 @@ _surfaces = [{
 "vertex_data": PackedByteArray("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")
 }]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c7v42"]
-radius = 0.2
-height = 0.95000005
-
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ig8vv"]
 points = PackedVector3Array(0, 0, 0, 0.8, 0.4, 0.8, -0.8, 0.4, 0.8, 0.8, -0.4, 0.8, -0.8, -0.4, 0.8, 0.6, 0.2, 1, 0.6, -0.2, 1, -0.6, 0.2, 1, -0.6, -0.2, 1)
 
 [sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_koduw"]
 length = 0.22500001
 
-[node name="Rat" type="CharacterBody3D" unique_id=480872758 node_paths=PackedStringArray("brain", "Health", "movementRig", "headRig")]
+[node name="Rat" type="CharacterBody3D" unique_id=480872758 node_paths=PackedStringArray("health", "brain", "movementRig", "headRig")]
+collision_mask = 7
 script = ExtResource("1_om75y")
+data = SubResource("Resource_gqqtv")
+health = NodePath("HealthHitBoxCog")
 brain = NodePath("AiBrainCog")
-Health = NodePath("HealthHitBoxCog")
 movementRig = NodePath("MovementRig")
 headRig = NodePath("HeadRig")
+
+[node name="CapsuleCollider" type="CollisionShape3D" parent="." unique_id=1464513520]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.19999997, -0.124999985)
+shape = SubResource("CapsuleShape3D_c7v42")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=583379729]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("ArrayMesh_wwgi8")
 
-[node name="AiBrainCog" type="Node" parent="." unique_id=1681849882]
+[node name="AiBrainCog" type="Node" parent="." unique_id=1681849882 node_paths=PackedStringArray("navAgent")]
 script = ExtResource("2_7ipix")
+navAgent = NodePath("../NavigationAgent3D")
 
 [node name="HealthHitBoxCog" type="Area3D" parent="." unique_id=43005250]
 script = ExtResource("3_oxnlu")
@@ -127,8 +139,9 @@ script = ExtResource("3_oxnlu")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.19999997, -0.124999985)
 shape = SubResource("CapsuleShape3D_c7v42")
 
-[node name="MovementRig" type="Node3D" parent="." unique_id=1799703970]
+[node name="MovementRig" type="Node3D" parent="." unique_id=1799703970 node_paths=PackedStringArray("collisionShape")]
 script = ExtResource("4_q3e12")
+collisionShape = NodePath("../CapsuleCollider")
 
 [node name="HeadRig" type="Node3D" parent="." unique_id=2033405314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4969112e-08, 0.2669286, -0.41807717)
@@ -138,7 +151,6 @@ script = ExtResource("5_se780")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.41807717)
 collision_layer = 0
-collision_mask = 16
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HeadRig/VisionCone" unique_id=497209990]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0, 0)

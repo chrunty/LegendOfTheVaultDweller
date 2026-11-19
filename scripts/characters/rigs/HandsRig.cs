@@ -3,9 +3,10 @@ using Godot;
 [GlobalClass, Icon("res://addons/at-icons/node3d/voxels.svg")]
 public partial class HandsRig : BaseRig
 {
-	[ExportCategory("Hand Cogs")]
+	[ExportCategory("Main Cogs")]
 	[Export] private HandCog mainHandCog;
 	[Export] private HandCog offhandCog;
+	[Export] private InteractorCog interactorCog;
 
 	[ExportCategory("Holster Markers")]
 	[Export] private Marker3D mainHolsterMarker;
@@ -43,6 +44,11 @@ public partial class HandsRig : BaseRig
 	{
 		mainHandCog.PassHolsterTime(holsterTime);
 		offhandCog.PassHolsterTime(holsterTime);
+	}
+
+	public void TryInteract(CharacterController character)
+	{
+		interactorCog.Interact(character);
 	}
 
 	// TODO: Finish building the items / weapons system.
