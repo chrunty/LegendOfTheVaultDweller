@@ -62,7 +62,7 @@ public partial class CharacterController : CharacterBody3D
 
 		if (CheckIsAlive())
 		{
-			velocity = movementRig.UpdateCharacterSpeed(velocity, intent.MoveDirection, intent.Sprint, delta);
+			velocity = movementRig.UpdateCharacterSpeed(velocity, intent.MoveDirection, intent.Sprint, (float)delta);
 			movementRig?.UpdateMovementAnimation(velocity, (float)delta);
 
 			if (intent.Crouch)

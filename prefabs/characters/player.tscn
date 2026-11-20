@@ -49,8 +49,6 @@ animation = &"CrouchWalk"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qd4qe"]
 animation = &"Idle"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m15qh"]
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sho32"]
 animation = &"Walk"
 
@@ -59,8 +57,8 @@ animation = &"Walk"
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ta7x3"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_f1elx"]
-graph_offset = Vector2(-578.7133, -449.71332)
-nodes/output/position = Vector2(540, 180)
+graph_offset = Vector2(-494.88184, -52.80005)
+nodes/output/position = Vector2(400, 120)
 nodes/Idle/node = SubResource("AnimationNodeAnimation_qd4qe")
 nodes/Idle/position = Vector2(-340, -40)
 nodes/Walk/node = SubResource("AnimationNodeAnimation_sho32")
@@ -79,8 +77,6 @@ nodes/CrouchWalkSpeed/node = SubResource("AnimationNodeTimeScale_sho32")
 nodes/CrouchWalkSpeed/position = Vector2(0, 280)
 nodes/CrouchWalk/node = SubResource("AnimationNodeAnimation_gqqtv")
 nodes/CrouchWalk/position = Vector2(-160, 420)
-nodes/Jump/node = SubResource("AnimationNodeAnimation_m15qh")
-nodes/Jump/position = Vector2(220, 340)
 node_connections = [&"output", 0, &"CrouchWalking", &"Walking", 0, &"Idle", &"Walking", 1, &"WalkSpeed", &"WalkSpeed", 0, &"Walk", &"Crouching", 0, &"Walking", &"Crouching", 1, &"Crouch", &"CrouchWalking", 0, &"Crouching", &"CrouchWalking", 1, &"CrouchWalkSpeed", &"CrouchWalkSpeed", 0, &"CrouchWalk"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_76oj4"]
