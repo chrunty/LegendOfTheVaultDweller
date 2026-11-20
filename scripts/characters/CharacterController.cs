@@ -73,19 +73,20 @@ public partial class CharacterController : CharacterBody3D
 
 			if (intent.Interact)
 				handsRig?.TryInteract(this);
-
+			
 			if (handsRig != null)
 			{
 				if (intent.Attack) 
 					handsRig.AttackMainHandWeapon();
-				if (intent.Aim) 
-					handsRig.AimMainHandWeapon();
 				if (intent.Reload) 
 					handsRig.ReloadMainHandWeapon();
 				if (intent.UseOffhand) 
 					handsRig.UseOffHandItem();
-				if (intent.Holster) 
+				if (intent.Holster)
+				{
 					handsRig.HolsterOrUnholsterMainHandWeapon();
+					movementRig?.Aim();
+				}
 			}
 		}
 		else

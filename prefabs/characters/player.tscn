@@ -34,46 +34,54 @@ height = 1.65
 height = 1.65
 radius = 0.31
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_gqqtv"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m15qh"]
-animation = &"Aim"
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ta7x3"]
 animation = &"Crouch"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gqqtv"]
+animation = &"CrouchWalk"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_sho32"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_aca0o"]
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_m15qh"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qd4qe"]
 animation = &"Idle"
 
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_qd4qe"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m15qh"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sho32"]
 animation = &"Walk"
 
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_qd4qe"]
+
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ta7x3"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_f1elx"]
-graph_offset = Vector2(-427.28198, -68.04619)
-nodes/output/position = Vector2(360, 140)
+graph_offset = Vector2(-578.7133, -449.71332)
+nodes/output/position = Vector2(540, 180)
 nodes/Idle/node = SubResource("AnimationNodeAnimation_qd4qe")
-nodes/Idle/position = Vector2(-360, -60)
+nodes/Idle/position = Vector2(-340, -40)
 nodes/Walk/node = SubResource("AnimationNodeAnimation_sho32")
-nodes/Walk/position = Vector2(-360, 280)
+nodes/Walk/position = Vector2(-520, 120)
 nodes/Walking/node = SubResource("AnimationNodeBlend2_ta7x3")
-nodes/Walking/position = Vector2(0, 60)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_qd4qe")
-nodes/TimeScale/position = Vector2(-180, 280)
+nodes/Walking/position = Vector2(-160, 0)
+nodes/WalkSpeed/node = SubResource("AnimationNodeTimeScale_qd4qe")
+nodes/WalkSpeed/position = Vector2(-340, 120)
 nodes/Crouch/node = SubResource("AnimationNodeAnimation_ta7x3")
-nodes/Crouch/position = Vector2(-360, 100)
+nodes/Crouch/position = Vector2(-160, 240)
 nodes/Crouching/node = SubResource("AnimationNodeBlend2_m15qh")
-nodes/Crouching/position = Vector2(-180, -60)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_m15qh")
-nodes/Animation/position = Vector2(0, 320)
-nodes/Aiming/node = SubResource("AnimationNodeBlend2_gqqtv")
-nodes/Aiming/position = Vector2(180, 140)
-node_connections = [&"output", 0, &"Aiming", &"Walking", 0, &"Crouching", &"Walking", 1, &"TimeScale", &"TimeScale", 0, &"Walk", &"Crouching", 0, &"Idle", &"Crouching", 1, &"Crouch", &"Aiming", 0, &"Walking", &"Aiming", 1, &"Animation"]
+nodes/Crouching/position = Vector2(20, 40)
+nodes/CrouchWalking/node = SubResource("AnimationNodeBlend2_aca0o")
+nodes/CrouchWalking/position = Vector2(200, 80)
+nodes/CrouchWalkSpeed/node = SubResource("AnimationNodeTimeScale_sho32")
+nodes/CrouchWalkSpeed/position = Vector2(0, 280)
+nodes/CrouchWalk/node = SubResource("AnimationNodeAnimation_gqqtv")
+nodes/CrouchWalk/position = Vector2(-160, 420)
+nodes/Jump/node = SubResource("AnimationNodeAnimation_m15qh")
+nodes/Jump/position = Vector2(220, 340)
+node_connections = [&"output", 0, &"CrouchWalking", &"Walking", 0, &"Idle", &"Walking", 1, &"WalkSpeed", &"WalkSpeed", 0, &"Walk", &"Crouching", 0, &"Walking", &"Crouching", 1, &"Crouch", &"CrouchWalking", 0, &"Crouching", &"CrouchWalking", 1, &"CrouchWalkSpeed", &"CrouchWalkSpeed", 0, &"CrouchWalk"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_76oj4"]
 radius = 0.0073242188
@@ -107,7 +115,7 @@ thirdPersonCameraMarker = NodePath("../../HeadRig/ThirdPersonCameraMarker")
 [node name="VaultBoyMesh" parent="." unique_id=1274195933 instance=ExtResource("3_gqqtv")]
 transform = Transform3D(-1, 0, 8.940697e-08, 0, 1, 0, -8.940697e-08, 0, -1, 0, 0, 0)
 
-[node name="Spine_03" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 23528976) index="1" unique_id=760005419]
+[node name="Spine_03" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 2029989559) index="1" unique_id=760005419]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 influence = 0.3
 target_node = NodePath("../../../../HeadRig/HeadBoneMarker")
@@ -115,7 +123,7 @@ bone_name = "Spine_03"
 bone = 4
 duration = 0.2
 
-[node name="Neck" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 23528976) index="2" unique_id=1459311356]
+[node name="Neck" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 2029989559) index="2" unique_id=1459311356]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 influence = 0.5
 target_node = NodePath("../../../../HeadRig/HeadBoneMarker")
@@ -123,51 +131,57 @@ bone_name = "Neck"
 bone = 5
 duration = 0.2
 
-[node name="Head" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 23528976) index="3" unique_id=894742195]
+[node name="Head" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 2029989559) index="3" unique_id=894742195]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 target_node = NodePath("../../../../HeadRig/HeadBoneMarker")
 bone_name = "Head"
 bone = 6
 duration = 0.2
 
-[node name="Clavicle_R" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 23528976) index="4" unique_id=597182933]
+[node name="Clavicle_R" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 2029989559) index="4" unique_id=597182933]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
-influence = 0.2
+active = false
+influence = 0.08
 target_node = NodePath("../../../../HeadRig/AimBoneMarker")
 bone_name = "Clavicle_R"
 bone = 15
 forward_axis = 1
-primary_rotation_axis = 0
+origin_offset = Vector3(1.71, 0, 0.985)
 duration = 0.2
 
-[node name="Upperarm_R" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 23528976) index="5" unique_id=1980143509]
+[node name="Upperarm_R" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 2029989559) index="5" unique_id=1980143509]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
-influence = 0.295
+active = false
+influence = 0.629
 target_node = NodePath("../../../../HeadRig/AimBoneMarker")
 bone_name = "Upperarm_R"
 bone = 16
 forward_axis = 2
 primary_rotation_axis = 0
-origin_offset = Vector3(0, -0.65, 0)
+origin_offset = Vector3(1.325, -1.445, 0)
 duration = 0.2
 
-[node name="Lowerarm_R" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 23528976) index="6" unique_id=1740747663]
+[node name="Lowerarm_R" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 2029989559) index="6" unique_id=1740747663]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
+active = false
+influence = 0.927
 target_node = NodePath("../../../../HeadRig/AimBoneMarker")
 bone_name = "Lowerarm_R"
 bone = 17
 forward_axis = 2
-primary_rotation_axis = 0
-origin_offset = Vector3(-0.155, 0.425, 0)
+primary_rotation_axis = 2
+origin_offset = Vector3(0.14, 0, 0)
 duration = 0.2
 
-[node name="Hand_R" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 23528976) index="7" unique_id=325639005]
+[node name="Hand_R" type="LookAtModifier3D" parent="VaultBoyMesh/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 2029989559) index="7" unique_id=325639005]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
+active = false
 target_node = NodePath("../../../../HeadRig/AimBoneMarker")
 bone_name = "Hand_R"
 bone = 18
-forward_axis = 5
-origin_offset = Vector3(0.11, 1.555, 0.17)
+forward_axis = 2
+primary_rotation_axis = 2
+origin_offset = Vector3(-0.125, 0, 0.265)
 duration = 0.2
 
 [node name="CollisionShape" type="CollisionShape3D" parent="." unique_id=902221805]
@@ -181,11 +195,15 @@ script = ExtResource("3_qhqgy")
 transform = Transform3D(-0.99920833, 0, -0.039782904, 0, 1, 0, 0.039782904, 0, -0.99920833, 0, 0.825, 0)
 shape = SubResource("CylinderShape3D_dyp2m")
 
-[node name="MovementRig" type="Node3D" parent="." unique_id=676155404 node_paths=PackedStringArray("collisionShape", "heightMarker", "meshAnimations", "standUpCast")]
+[node name="MovementRig" type="Node3D" parent="." unique_id=676155404 node_paths=PackedStringArray("collisionShape", "meshAnimations", "clavicle", "upperarm", "lowerarm", "hand", "heightMarker", "standUpCast")]
 script = ExtResource("10_2l4js")
 collisionShape = NodePath("../CollisionShape")
-heightMarker = NodePath("../HeadRig/HeightMarker")
 meshAnimations = NodePath("AnimationTree")
+clavicle = NodePath("../VaultBoyMesh/Armature/Skeleton3D/Clavicle_R")
+upperarm = NodePath("../VaultBoyMesh/Armature/Skeleton3D/Upperarm_R")
+lowerarm = NodePath("../VaultBoyMesh/Armature/Skeleton3D/Lowerarm_R")
+hand = NodePath("../VaultBoyMesh/Armature/Skeleton3D/Hand_R")
+heightMarker = NodePath("../HeadRig/HeightMarker")
 standUpCast = NodePath("StandUpRayCast")
 
 [node name="StandUpRayCast" type="RayCast3D" parent="MovementRig" unique_id=1110851915]
@@ -199,9 +217,10 @@ root_node = NodePath("../../VaultBoyMesh")
 tree_root = SubResource("AnimationNodeBlendTree_f1elx")
 anim_player = NodePath("../../VaultBoyMesh/AnimationPlayer")
 parameters/Walking/blend_amount = 0.0
-parameters/TimeScale/scale = 1.0
+parameters/WalkSpeed/scale = 1.0
 parameters/Crouching/blend_amount = 0.0
-parameters/Aiming/blend_amount = 0.0
+parameters/CrouchWalking/blend_amount = 0.0
+parameters/CrouchWalkSpeed/scale = 1.0
 
 [node name="HeadRig" type="Marker3D" parent="." unique_id=1650040612 node_paths=PackedStringArray("skeleton")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5658661, 0.02294895)
@@ -211,7 +230,7 @@ skeleton = NodePath("../VaultBoyMesh/Armature/Skeleton3D")
 [node name="Camera3D" type="Camera3D" parent="HeadRig" unique_id=1075324405]
 current = true
 fov = 65.0
-near = 0.1
+near = 0.2
 
 [node name="ProjectileCollisionRayCast" type="RayCast3D" parent="HeadRig/Camera3D" unique_id=622291335]
 target_position = Vector3(0, 0, -50)
