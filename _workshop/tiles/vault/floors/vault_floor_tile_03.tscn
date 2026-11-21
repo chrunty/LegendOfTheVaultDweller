@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://clxhpbajs3gd7"]
 
-[ext_resource type="Material" uid="uid://db5l00ndhlutg" path="res://assets/Materials/Vault/floor_wood_01.tres" id="1_v0gts"]
+[ext_resource type="Material" uid="uid://db5l00ndhlutg" path="res://assets/materials/vault/floor_wood_01.tres" id="1_v0gts"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_v0gts"]
 _surfaces = [{
@@ -14,10 +14,7 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAvwAAgL4AAAA/AAAAvwAAgL4AAAC/AAAAvwAAAAAAAAC/AAAAPwAAgL4AAAC/AAAAvwAAgL4AAAC/AAAAvwAAgL4AAAA/AAAAvwAAAAAAAAC/AAAAvwAAgL4AAAC/AAAAPwAAgL4AAAC/AAAAvwAAAAAAAAC/AAAAvwAAAAAAAAA/AAAAvwAAgL4AAAA/AAAAvwAAgL4AAAA/AAAAvwAAAAAAAAA/AAAAPwAAAAAAAAA/AAAAPwAAAAAAAAA/AAAAvwAAAAAAAAA/AAAAvwAAAAAAAAC/AAAAvwAAgL4AAAA/AAAAPwAAgL4AAAA/AAAAPwAAgL4AAAC/AAAAPwAAAAAAAAA/AAAAPwAAgL4AAAA/AAAAvwAAgL4AAAA/AAAAPwAAgL4AAAC/AAAAPwAAgL4AAAA/AAAAPwAAAAAAAAA/AAAAPwAAgL4AAAC/AAAAPwAAAAAAAAC/AAAAvwAAAAAAAAC/AAAAvwAAAAAAAAC/AAAAPwAAAAAAAAC/AAAAPwAAAAAAAAA/AAAAPwAAAAAAAAA/AAAAPwAAAAAAAAC/AAAAPwAAgL4AAAC/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//38AAP//AAD/fwAA//8AAP9/AAD//wAA/////wAA/z//////AAD/P/////8AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/////f/9//n////9//3/+f////3//f/5//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5/")
 }]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_bvg70"]
-size = Vector3(1, 0.25, 1)
-
-[node name="FloorTile03" type="MeshInstance3D" unique_id=931019069]
+[node name="VaultFloorTile03" type="MeshInstance3D" unique_id=931019069]
 mesh = SubResource("ArrayMesh_v0gts")
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=827401454]
@@ -27,9 +24,3 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
 size = Vector3(1, 0.25, 1)
 material = ExtResource("1_v0gts")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=501298741]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1401432708]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
-shape = SubResource("BoxShape3D_bvg70")

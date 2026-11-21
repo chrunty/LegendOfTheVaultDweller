@@ -1,0 +1,55 @@
+[gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://bkkh5fxg4tch"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ta7x3"]
+animation = &"IdleCrouch"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_aca0o"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_sho32"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ta7x3"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_qd4qe"]
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_tb5s1"]
+xfade_time = 0.2
+input_0/name = "Standing"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "Crouching"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qd4qe"]
+animation = &"IdleStand"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gqqtv"]
+animation = &"WalkCrouch"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sho32"]
+animation = &"WalkStand"
+
+[resource]
+graph_offset = Vector2(-410.17807, -96.39865)
+nodes/output/position = Vector2(400, 100)
+nodes/Stand/node = SubResource("AnimationNodeAnimation_qd4qe")
+nodes/Stand/position = Vector2(-140, -160)
+nodes/WalkStand/node = SubResource("AnimationNodeAnimation_sho32")
+nodes/WalkStand/position = Vector2(-320, 20)
+nodes/MoveStand/node = SubResource("AnimationNodeBlend2_ta7x3")
+nodes/MoveStand/position = Vector2(40, -40)
+nodes/MoveStandSpeed/node = SubResource("AnimationNodeTimeScale_qd4qe")
+nodes/MoveStandSpeed/position = Vector2(-140, 20)
+nodes/Crouch/node = SubResource("AnimationNodeAnimation_ta7x3")
+nodes/Crouch/position = Vector2(-140, 200)
+nodes/Stance/node = SubResource("AnimationNodeTransition_tb5s1")
+nodes/Stance/position = Vector2(220, 80)
+nodes/MoveCrouch/node = SubResource("AnimationNodeBlend2_aca0o")
+nodes/MoveCrouch/position = Vector2(40, 200)
+nodes/MoveCrouchSpeed/node = SubResource("AnimationNodeTimeScale_sho32")
+nodes/MoveCrouchSpeed/position = Vector2(-160, 380)
+nodes/WalkCrouch/node = SubResource("AnimationNodeAnimation_gqqtv")
+nodes/WalkCrouch/position = Vector2(-340, 380)
+node_connections = [&"output", 0, &"Stance", &"MoveStand", 0, &"Stand", &"MoveStand", 1, &"MoveStandSpeed", &"MoveStandSpeed", 0, &"WalkStand", &"Stance", 0, &"MoveStand", &"Stance", 1, &"MoveCrouch", &"MoveCrouch", 0, &"Crouch", &"MoveCrouch", 1, &"MoveCrouchSpeed", &"MoveCrouchSpeed", 0, &"WalkCrouch"]

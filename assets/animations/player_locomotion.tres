@@ -1,0 +1,65 @@
+[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://uk4fblrnvyda"]
+
+[ext_resource type="AnimationNodeBlendTree" uid="uid://bkkh5fxg4tch" path="res://assets/animations/player_ground_blend.tres" id="1_br020"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_br020"]
+animation = &"Fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tvf57"]
+animation = &"JumpRise"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_qd4qe"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_br020")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"Fall"
+blend_point_1/node = SubResource("AnimationNodeAnimation_tvf57")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"JumpRise"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sho32"]
+animation = &"JumpStart"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ta7x3"]
+animation = &"Land"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_br020"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tvf57"]
+xfade_time = 0.05
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3din5"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "not is_on_floor() and velocity.y < -1.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0klam"]
+xfade_time = 0.1
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0bh2k"]
+xfade_time = 0.05
+advance_mode = 2
+advance_expression = "is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_d7twk"]
+xfade_time = 0.15
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5lm86"]
+xfade_time = 0.05
+
+[resource]
+states/Air/node = SubResource("AnimationNodeBlendSpace1D_qd4qe")
+states/Air/position = Vector2(557.5, 204.5)
+states/End/position = Vector2(731, 100)
+states/Ground/node = ExtResource("1_br020")
+states/Ground/position = Vector2(401.5, 100)
+states/JumpStart/node = SubResource("AnimationNodeAnimation_sho32")
+states/JumpStart/position = Vector2(546.5, 100)
+states/Land/node = SubResource("AnimationNodeAnimation_ta7x3")
+states/Land/position = Vector2(385.5, 204.5)
+transitions = ["Start", "Ground", SubResource("AnimationNodeStateMachineTransition_br020"), "Ground", "JumpStart", SubResource("AnimationNodeStateMachineTransition_tvf57"), "Ground", "Air", SubResource("AnimationNodeStateMachineTransition_3din5"), "JumpStart", "Air", SubResource("AnimationNodeStateMachineTransition_0klam"), "Air", "Land", SubResource("AnimationNodeStateMachineTransition_0bh2k"), "Land", "Ground", SubResource("AnimationNodeStateMachineTransition_d7twk"), "Land", "JumpStart", SubResource("AnimationNodeStateMachineTransition_5lm86")]
+graph_offset = Vector2(-89, -225)

@@ -34,7 +34,9 @@ public partial class HandCog : Marker3D
 	public override void _Ready()
 	{
 		if (HeldItemData != null)
+		{
 			InstantiateHeldItem();
+			HolsterItem();		}
 	}
 
 	public void PassHolsterTime(float time) => holsterTime = time;

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://0t10ycpx03lv" path="res://scripts/characters/CharacterController.cs" id="1_om75y"]
 [ext_resource type="Script" uid="uid://cixop3mkcgbxg" path="res://scripts/characters/brains/AiBrain.cs" id="2_7ipix"]
 [ext_resource type="Script" uid="uid://cexkswoq3of16" path="res://scripts/resources/data/CharacterData.cs" id="2_oxnlu"]
-[ext_resource type="Script" uid="uid://bxa352w67038a" path="res://scripts/characters/cogs/HealthHitBoxCog.cs" id="3_oxnlu"]
+[ext_resource type="Script" uid="uid://bxa352w67038a" path="res://scripts/characters/rigs/HealthHitBoxRig.cs" id="3_oxnlu"]
 [ext_resource type="Script" uid="uid://26rluwavs8n7" path="res://scripts/characters/rigs/MovementRig.cs" id="4_q3e12"]
 [ext_resource type="Script" uid="uid://dl0owev44q3ag" path="res://scripts/characters/rigs/HeadRig.cs" id="5_se780"]
 

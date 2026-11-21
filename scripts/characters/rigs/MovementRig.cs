@@ -1,7 +1,5 @@
-using System.Reflection.Metadata;
 using Godot;
 
-// FIXME: Crouching: my mesh adjustments work but not my collision shape adjustments.
 [GlobalClass, Icon("res://addons/at-icons/node3d/arrow_cross.svg")]
 public partial class MovementRig : BaseRig
 {
@@ -9,13 +7,23 @@ public partial class MovementRig : BaseRig
 	private enum CurrentAnimationState { Idle, Walking, Jumping }
 	#endregion
 
-	#region Export Vars
-	// How far the body's height moved from standing: 0 when standing, negative when crouched.
-	[Signal] public delegate void StanceChangedEventHandler(float heightOffset);
+	#region AnimationTree Paths
+	private static readonly StringName MoveStandBlendParam = "parameters/Locomotion/Ground/MoveStand/blend_amount";
+	private static readonly StringName MoveCrouchBlendParam = "parameters/Locomotion/Ground/MoveCrouch/blend_amount";
+	private static readonly StringName MoveStandSpeedParam = "parameters/Locomotion/Ground/MoveStandSpeed/scale";
+	private static readonly StringName MoveCrouchSpeedParam = "parameters/Locomotion/Ground/MoveCrouchSpeed/scale";
 
+	private static readonly StringName StanceParam = "parameters/Locomotion/Ground/Stance/transition_request";
+	private static readonly StringName AirBlendParam = "parameters/Locomotion/Air/blend_position";
+
+	private static readonly StringName PlaybackParam = "parameters/Locomotion/playback";
+	private static readonly StringName JumpStartState = "JumpStart";
+	#endregion
+
+	#region Export Vars
 	[ExportCategory("Required Movement Nodes")]
 	[Export] private CollisionShape3D collisionShape = null;
-	[Export] private AnimationTree meshAnimations = null;
+	[Export] private AnimationTree playerAnimationTree = null;
 	[Export] private LookAtModifier3D clavicle, upperarm, lowerarm, hand;
 	[Export] private Marker3D heightMarker = null;
 	[Export] private RayCast3D standUpCast = null;
@@ -23,47 +31,43 @@ public partial class MovementRig : BaseRig
 	[ExportGroup("Animation Settings")]
 	[Export] private float animationBlendSpeed = 15f;
 
+	[ExportGroup("Jump Settings")]
+	[Export(PropertyHint.Range, "0.02, 0.5, 0.01")] private float jumpWindup = 0.1f; 
+
 	[ExportGroup("Aim Settings")]
 	[Export] private float aimSpeed = 4.75f;
 	#endregion
 
 	#region Animation Vars
-	private CurrentAnimationState currentAnimationState = CurrentAnimationState.Idle;
+	private AnimationNodeStateMachinePlayback playback;
 	private float walkVal = 0f;
-	private float crouchVal = 0f;
 	#endregion
 
 	private CharacterBody3D characterBody;
 	private CapsuleShape3D capsuleShape;
 
 	#region Character Data
-	private float moveSpeed, sprintMultiplier, crouchMultiplier, acceleration, deceleration;
+	private float moveSpeed, sprintMultiplier, crouchMultiplier, acceleration, deceleration, jumpForce;
 	#endregion
 
 	#region Walk Vars
 	const float slideDistance = 0.9f;
 	const float slideFrames = 16f;
 	const float blenderFps = 24f;
-	const float amimWalkSpeed = slideDistance / (slideFrames / blenderFps);
+	private float animWalkSpeed = slideDistance / (slideFrames / blenderFps);
 	#endregion
 
 	#region Crouch Vars
 	private bool isCrouching = false;
-	private float crouchWalkVal = 0f;
 	#endregion
 
 	#region Jump Vars
 	private Timer jumpTimer = new();
-	private float waitTime = 0.25f;
-	private bool autoStart = false;
-	private bool oneShot = true;
-	private Vector3 jumpVelocity;
-	private float jumpForce;
 	#endregion
 
 	#region Aim Vars
 	private float clavicleInfluence, upperarmInfluence, lowerarmInfluence, handInfluence;
-	private bool isAiming = true;
+	private bool isAiming = false;
 	#endregion
 
 
@@ -71,16 +75,21 @@ public partial class MovementRig : BaseRig
 	public override void _Ready()
 	{
 		capsuleShape = collisionShape.Shape as CapsuleShape3D;
-		standUpCast.AddException(characterBody);
 
-		BuildJumpTimer(waitTime, autoStart, oneShot);
+		if (playerAnimationTree != null)
+		{
+			playerAnimationTree.Active = true;
+			playback = playerAnimationTree.Get(PlaybackParam).As<AnimationNodeStateMachinePlayback>();
+		}
+
+		BuildJumpTimer();
 		SetupAimBones();
 	}
 	#endregion
 
 
 	#region Initialization
-	public void PassDependencies(CharacterBody3D characterBody, float moveSpeed, float sprintMultiplier, float crouchMultiplier, float acceleration, float deceleration)
+	public void PassDependencies(CharacterBody3D characterBody, float moveSpeed, float sprintMultiplier, float crouchMultiplier, float acceleration, float deceleration, float jumpForce)
 	{
 		this.characterBody = characterBody;
 		this.moveSpeed = moveSpeed;
@@ -88,6 +97,12 @@ public partial class MovementRig : BaseRig
 		this.crouchMultiplier = crouchMultiplier;
 		this.acceleration = acceleration;
 		this.deceleration = deceleration;
+		this.jumpForce = jumpForce;
+		
+		standUpCast.AddException(characterBody);
+
+		if (playerAnimationTree != null)
+			playerAnimationTree.AdvanceExpressionBaseNode = playerAnimationTree.GetPathTo(characterBody);
 	}
 	#endregion
 
@@ -112,16 +127,19 @@ public partial class MovementRig : BaseRig
 
 	public void UpdateMovementAnimation(Vector3 velocity, float delta)
 	{
-		if (meshAnimations == null)
+		if (playerAnimationTree == null)
 			return;
 
-		UpdateAnimationState(velocity);
 		UpdateAnimationTree(velocity, delta);
-
-		HandleCrouching(delta);
 		HandleAiming(delta);
 
 		UpdateCapsuleShape(delta);
+	}
+
+	public void Interact()
+	{
+		if (!playerAnimationTree.Get("parameters/Interact/active").AsBool())
+			playerAnimationTree.Set("parameters/Interact/request", (int)AnimationNodeOneShot.OneShotRequest.Fire);
 	}
 
 	public void ToggleCrouch()
@@ -130,74 +148,44 @@ public partial class MovementRig : BaseRig
 			return;
 
 		isCrouching = !isCrouching;
+
+		playerAnimationTree?.Set(StanceParam, isCrouching ? "Crouching" : "Standing");
 	}
 
 	public void Aim() => isAiming = !isAiming;
 	
 	public void StartJump(Vector3 currentVelocity, float jumpForce)
 	{
-		jumpVelocity = currentVelocity;
-		this.jumpForce = jumpForce;
+		if (!jumpTimer.IsStopped())
+			return;
+
 		jumpTimer.Start();
+		playback?.Travel(JumpStartState);
 	}
 	public void StopJumpTimer() => jumpTimer?.Stop();
 	#endregion
 
 	#region AnimationTree
-	private void UpdateAnimationState(Vector3 velocity)
-	{
-		if ((velocity.X != 0f || velocity.Z != 0f) && characterBody.IsOnFloor())
-			currentAnimationState = CurrentAnimationState.Walking;
-		else
-			currentAnimationState = CurrentAnimationState.Idle;
-		
-		if (!characterBody.IsOnFloor() && currentAnimationState != CurrentAnimationState.Jumping)
-		{
-			currentAnimationState = CurrentAnimationState.Jumping;
-		}
-	}
-
 	private void UpdateAnimationTree(Vector3 velocity, float delta)
 	{
-
-		switch (currentAnimationState)
-		{
-			case CurrentAnimationState.Idle:
-				walkVal = Mathf.Lerp(walkVal, 0f, animationBlendSpeed * delta);
-				break;
-			case CurrentAnimationState.Walking:
-				walkVal = Mathf.Lerp(walkVal, 1f, animationBlendSpeed * delta);
-				break;
-			case CurrentAnimationState.Jumping:
-				walkVal = Mathf.Lerp(walkVal, 0f, animationBlendSpeed * delta);
-				break;
-		}
-
 		float flatSpeed = new Vector2(velocity.X, velocity.Z).Length();
 
-		meshAnimations?.Set("parameters/Walking/blend_amount", walkVal);
-		meshAnimations?.Set("parameters/Crouching/blend_amount", crouchVal);
-		meshAnimations?.Set("parameters/CrouchWalking/blend_amount", crouchWalkVal);
+		float walkTarget = flatSpeed > 0.05f ? 1f : 0f;
+		walkVal = Mathf.Lerp(walkVal, walkTarget, animationBlendSpeed * delta);
 
-		meshAnimations?.Set("parameters/WalkSpeed/scale", Mathf.Max(flatSpeed / amimWalkSpeed, 0.1f));
-		meshAnimations?.Set("parameters/CrouchWalkSpeed/scale", Mathf.Max(flatSpeed / amimWalkSpeed, 0.1f));
+		playerAnimationTree.Set(MoveStandBlendParam, walkVal);
+		playerAnimationTree.Set(MoveCrouchBlendParam, walkVal);
+
+		float walkScale = Mathf.Max(flatSpeed / animWalkSpeed, 0.1f);
+		playerAnimationTree.Set(MoveStandSpeedParam, walkScale);
+		playerAnimationTree.Set(MoveCrouchSpeedParam, walkScale);
+
+		float airBlend = jumpForce > 0f ? Mathf.Clamp(velocity.Y / jumpForce, 1f, 1f) : 0f;
+		playerAnimationTree.Set(AirBlendParam, airBlend);
 	}
 	#endregion
 
 	#region Crouching
-	private void HandleCrouching(float delta)
-	{
-		if (isCrouching)
-			crouchVal = Mathf.Lerp(crouchVal, 1f, animationBlendSpeed * delta);
-		else
-			crouchVal = Mathf.Lerp(crouchVal, 0f, animationBlendSpeed * delta);
-
-		if (isCrouching && currentAnimationState == CurrentAnimationState.Walking)
-			crouchWalkVal = Mathf.Lerp(crouchWalkVal, 1f, animationBlendSpeed * delta);
-		else if (!isCrouching || currentAnimationState != CurrentAnimationState.Walking)
-			crouchWalkVal = Mathf.Lerp(crouchWalkVal, 0f, animationBlendSpeed * delta);
-	}
-
 	private bool CanStandUp() => !standUpCast.IsColliding();
 
 	private void UpdateCapsuleShape(float delta)
@@ -208,18 +196,23 @@ public partial class MovementRig : BaseRig
 	#endregion
 
 	#region Jumping
-	private void BuildJumpTimer(float waitTime, bool autoStart, bool oneShot)
+	private void BuildJumpTimer()
 	{
-		jumpTimer.WaitTime = 0.25f;
+		jumpTimer.WaitTime = jumpWindup;
 		jumpTimer.Autostart = false;
 		jumpTimer.OneShot = true;
-		jumpTimer.Timeout += OnJumpTimerTimeout;
+		jumpTimer.ProcessCallback = Timer.TimerProcessCallback.Physics;
+		jumpTimer.Timeout += ApplyJump;
 		AddChild(jumpTimer);
 	}
 
 
-	private Vector3 ApplyJumpForce(Vector3 currentVelocity, float jumpForce) => currentVelocity += new Vector3(1, jumpForce, 1);
-	private void OnJumpTimerTimeout() => characterBody.Velocity = ApplyJumpForce(jumpVelocity, jumpForce);
+	private void ApplyJump()
+	{
+		Vector3 velocity = characterBody.Velocity;
+		velocity.Y = jumpForce;
+		characterBody.Velocity = velocity;
+	}
 	#endregion
 
 	#region Aiming

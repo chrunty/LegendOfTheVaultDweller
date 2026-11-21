@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://fixj1cq4tylx"]
 
-[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Vault/Ceilings/vault_ceiling_tile_01.tscn" id="1_h1n1i"]
+[ext_resource type="PackedScene" uid="uid://csj02y7w665x7" path="res://assets/tiles/ceilings/vault/vault_ceiling_tile_01.tscn" id="1_wfc6p"]
+[ext_resource type="PackedScene" uid="uid://v4havx6271c2" path="res://assets/tiles/ceilings/vault/vault_ceiling_diag_tile_01.tscn" id="2_rk5c1"]
 
 [node name="Vault13TileSet_Ceilings" type="Node3D" unique_id=753909264]
 
-[node name="CeilingTile01" parent="." unique_id=853187890 instance=ExtResource("1_h1n1i")]
+[node name="VaultCeilingTile01" parent="." unique_id=935422535 instance=ExtResource("1_wfc6p")]
+
+[node name="VaultCeilingDiagTile01" parent="." unique_id=1532450908 instance=ExtResource("2_rk5c1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)

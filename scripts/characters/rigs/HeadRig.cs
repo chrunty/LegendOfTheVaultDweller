@@ -74,10 +74,7 @@ public partial class HeadRig : BaseRig
 
 	// Connected to MovementRig.StanceChanged. The offset is how far the body's height moved from standing.
 	// Ignored in bone-follow mode: the crouch animation moves the head instead.
-	public void SetEyeHeightOffset(float heightOffset)
-	{
-		targetPosition = startingPosition + Vector3.Up * heightOffset;
-	}
+	public void SetEyeHeightOffset(float heightOffset) => targetPosition = startingPosition + Vector3.Up * heightOffset;
 
 	// Called from CharacterController._Process with the brain's pitch.
 	public void ProcessHead(float pitch, double delta, float transitionSpeed)

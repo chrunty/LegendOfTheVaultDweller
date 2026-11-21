@@ -1,9 +1,9 @@
 using Godot;
 
 [GlobalClass, Icon("res://addons/at-icons/node3d/heart.svg")]
-public partial class HealthHitBoxCog : Area3D
+public partial class HealthHitBoxRig : BaseRig
 {
-	[ExportCategory("Needs to be Area3D")]
+	[Export] private Area3D[] bodyParts = [];
 	public float MaxHealth { get; private set; } = 100;
 	public float CurrentHealth
 	{
@@ -21,6 +21,11 @@ public partial class HealthHitBoxCog : Area3D
 
 	private float _currentHealth = 100f;
 
+
+    public override void _Ready()
+	{
+		
+	}
 
 	public void SetHealth(float maxHealth, float currentHealth)
 	{

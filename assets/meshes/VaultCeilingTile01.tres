@@ -1,0 +1,94 @@
+[gd_resource type="ArrayMesh" format=4 uid="uid://cnsvayrnuho1k"]
+
+[ext_resource type="Texture2D" uid="uid://cs60qddsgncst" path="res://_imports/tiles/VaultCeilingTile01_vault_floor_01_Diffuse.png" id="1_c6e4b"]
+[ext_resource type="Texture2D" uid="uid://cm2ssjcuhpkcb" path="res://_imports/tiles/VaultCeilingTile01_vault_floor_01_orm.png" id="2_bj1kw"]
+[ext_resource type="Texture2D" uid="uid://1t2pslaousiq" path="res://_imports/tiles/VaultCeilingTile01_vault_floor_01_Normal.png" id="3_3olut"]
+[ext_resource type="Texture2D" uid="uid://dv78cyixnrbh4" path="res://_imports/tiles/VaultCeilingTile01_Groove_Albedo.png" id="4_3los2"]
+[ext_resource type="Texture2D" uid="uid://c6al5prbpn1i1" path="res://_imports/tiles/VaultCeilingTile01_vault_groove_01_orm.png" id="5_hrdbn"]
+[ext_resource type="Texture2D" uid="uid://de6fobhen61sc" path="res://_imports/tiles/VaultCeilingTile01_Groove_Normal.png" id="6_vsqv4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_43jxn"]
+resource_name = "vault_floor_01.004"
+albedo_color = Color(0.86, 0.93, 1, 1)
+albedo_texture = ExtResource("1_c6e4b")
+metallic_texture = ExtResource("2_bj1kw")
+metallic_texture_channel = 2
+roughness = 0.75
+roughness_texture = ExtResource("2_bj1kw")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_3olut")
+ao_enabled = true
+ao_texture = ExtResource("2_bj1kw")
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6x2ny"]
+resource_name = "vault_groove_01.004"
+albedo_color = Color(0.64929515, 0.6607751, 0.6656869, 1)
+albedo_texture = ExtResource("4_3los2")
+metallic_texture = ExtResource("5_hrdbn")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("5_hrdbn")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("6_vsqv4")
+ao_enabled = true
+ao_texture = ExtResource("5_hrdbn")
+uv1_scale = Vector3(0.25, 0.25, 1)
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_x35md"]
+_surfaces = [{
+"aabb": AABB(-0.5, 2.9991944, -0.5, 1, 0.3603089, 1),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEAAwABAAUAAAAGAAQAAwAFAAYAAAAHAAYAAwAGAAcACAAJAAoACAALAAkADAANAA4ADAAPAA0A"),
+"name": "vault_floor_01.004",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("/v8BQv//AAD//2veAAAAAP//AUIAAAAAAAABQgAAAAD//2ve//8AAAAAa94AAAAAAABr3v//AAAAAAFC//8AAMgXAADIFwAANugAADboAAA26AAAyBcAAMgXAAA26AAAGQz//xkMAADl8///5fMAABkM///l8wAA5fP+/xkMAAA=")
+}, {
+"aabb": AABB(-0.5, 2.9991944, -0.5, 1, 0.3603089, 1),
+"format": 34896613377,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAABAAAABQADAAIABAAGAAEABQACAAcABAAHAAYABAAFAAcACAAJAAoACAAKAAsADAAJAAgACgANAAsADAAOAAkACgAPAA0ADwAOAAwADwAMAA0A"),
+"name": "vault_groove_01.004",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("//8BQgAAAAA26AAAyBcAADboAAA26AAA/v8BQv//AAAAAAFCAAAAAAAAAUL//wAAyBcAAMgXAADIFwAANugAAOXz///l8wAA//9r3v//AAAAAGve//8AABkM///l8wAA5fP+/xkMAAAZDP//GQwAAP//a94AAAAAAABr3gAAAAA=")
+}]
+blend_shape_mode = 0
+
+[resource]
+resource_name = "VaultCeilingTile01_Mesh_0_001"
+_surfaces = [{
+"aabb": AABB(-0.5, 2.9991944, -0.5, 1, 0.3603089, 1),
+"attribute_data": PackedByteArray("/b0AAJMh///9vf7/kyEAAAAA/b3+/5MhAACTIf7//b39vQAAkyEAAJMh///9vf////8BQgAAa97+/2veAAABQjboyBfIFzboNug26MgXyBfl8+XzGQwZDBkM5fPl8xkM"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAAKAAsADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_43jxn"),
+"name": "vault_floor_01.004",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/v8BQv//qir//2veAACqKv//AUIAAKoq//9r3v//qir+/wFC//8AAAAAa97//wAA//9r3v//AAAAAAFC//8AAAAAAUIAAKoqAABr3gAAqioAAGve//+qKgAAAUL//6oqAAABQgAAAAD//2veAAAAAAAAa94AAAAA//8BQgAAAADIFwAAyBeqKjboAAA26KoqNugAAMgXqirIFwAANuiqKhkM//8ZDKoq5fP//+XzqioZDP//5fOqKuXz/v8ZDKoqqqpUVamqVFWpqlRVqqpVVf9//3//f/9//3//f/9//39UVaqqVFWqqlRVqqpUVaqq/3////9//v//f////3/+/1RVVFVUVVRVVFVVVVRVVFVU1aoqVNWqKlTVqipU1aoq")
+}, {
+"aabb": AABB(-0.5, 2.9991944, -0.5, 1, 0.3603089, 1),
+"attribute_data": PackedByteArray("/z9U1eNLecXjS4U6/z+qKv8/qiobNHnFGzSFOv8/VNUbNIU6GzR5xf8/qirjS3nF40uFOv8/VNXyuUPN/79U1f+/qiryubsy/79U1dmtQ83Zrbsy/7+qKtmtQ83Zrbsy/79U1fK5Q83/v6oq8rm7Mg=="),
+"format": 34896613399,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAAABAAGAAUABwAIAAkABwAKAAgACgALAAwACgANAAsADgAPABAADgAQABEAEAASABMAEAATABQAFQAWABcAFQAYABYAGQAYABoAGQAaABsA"),
+"material": SubResource("StandardMaterial3D_6x2ny"),
+"name": "vault_groove_01.004",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 28,
+"vertex_data": PackedByteArray("//8BQgAAQAc26AAAyBefAzboAAA26GEU/v8BQv//YRQAAAFCAABZEzboAADIF3ImyBcAAMgXXQ0AAAFCAAA4AcgXAAA26LoUyBcAAMgXDA0AAAFC//96LDboAAA26IQ3yBcAADbobDP+/wFC//+EN+Xz///l8wUy//9r3v//5C8AAGve//+d6xkM///l84Q3AABr3gAAxf4ZDP//GQzx8hkM///l853rAABr3gAApuzl8/7/GQyH3BkM//8ZDKLy//9r3gAAxjLl8/7/GQwJKf//a97//81L5fP//+XzHE/5k0k/LpQaPfiH30/4h99PD053UttMDEeuUghZvLuE68bRjv4pw8zrv0iDcEdr6UycVuhoR2vpTA6svZU1sI2TBngfsLeUFbOEa0HEzWvUvAZ4H7B30u8xvcdKMwjZUC3y0nVkHuHcYqzO9nLx0ON4")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_x35md")

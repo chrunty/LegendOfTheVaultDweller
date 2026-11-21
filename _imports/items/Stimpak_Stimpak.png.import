@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2xvwrvl30xsp"
-path.s3tc="res://.godot/imported/VaultBoy_characterTexture.png-aed912c60a6daef0c18ff6ddaebfce99.s3tc.ctex"
+uid="uid://gvwjxupe5xgj"
+path.s3tc="res://.godot/imported/Stimpak_Stimpak.png-439e8587c254e33dcc1bf983715a9751.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "373083d060669f59997a81e485d70524"
+"md5": "7ee3ae91c179eec23b629d0b8591b6f1"
 }
 
 [deps]
 
-source_file="res://_imports/VaultBoy_characterTexture.png"
-dest_files=["res://.godot/imported/VaultBoy_characterTexture.png-aed912c60a6daef0c18ff6ddaebfce99.s3tc.ctex"]
+source_file="res://_imports/items/Stimpak_Stimpak.png"
+dest_files=["res://.godot/imported/Stimpak_Stimpak.png-439e8587c254e33dcc1bf983715a9751.s3tc.ctex"]
 
 [params]
 

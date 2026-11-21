@@ -3,19 +3,21 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dw2qd6k67laoe"
-path="res://.godot/imported/10mmPistol.glb-06c99181902ce60b51e745debe992389.scn"
+uid="uid://dwt2mywiomhe8"
+path="res://.godot/imported/10mmProjectile.glb-7d60aa2c45fb109f58d1909b3bad6591.scn"
 
 [deps]
 
-source_file="res://_imports/10mmPistol.glb"
-dest_files=["res://.godot/imported/10mmPistol.glb-06c99181902ce60b51e745debe992389.scn"]
+source_file="res://_imports/items/10mmProjectile.glb"
+dest_files=["res://.godot/imported/10mmProjectile.glb-7d60aa2c45fb109f58d1909b3bad6591.scn"]
 
 [params]
 
 nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
@@ -40,3 +42,4 @@ materials/extract_path=""
 _subresources={}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
+gltf/texture_map_mode=0

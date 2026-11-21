@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://dxkx3eu14bwmf"]
 
-[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Vault/Floors/vault_floor_tile_01.tscn" id="1_2qhg7"]
-[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Vault/Floors/vault_floor_tile_02.tscn" id="2_gjp85"]
-[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Vault/Floors/vault_floor_tile_03.tscn" id="3_gy1rs"]
-[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Vault/Floors/vault_floor_tile_04.tscn" id="4_hsp46"]
+[ext_resource type="PackedScene" uid="uid://dcpj4gv3vtoer" path="res://assets/tiles/floors/vault/vault_floor_tile_01.tscn" id="1_kisom"]
+[ext_resource type="PackedScene" uid="uid://dejcr4gqt5kj4" path="res://assets/tiles/floors/vault/vault_floor_tile_02.tscn" id="2_vsvoj"]
+[ext_resource type="PackedScene" uid="uid://bh7yyn8hjp21u" path="res://assets/tiles/floors/vault/vault_floor_tile_03.tscn" id="3_c24en"]
+[ext_resource type="PackedScene" uid="uid://dnb2gudmfrfoc" path="res://assets/tiles/floors/vault/vault_floor_tile_04.tscn" id="4_na76g"]
 
 [node name="Vault13TileSet_Floors" type="Node3D" unique_id=168642767]
 
-[node name="FloorTile01" parent="." unique_id=47713201 instance=ExtResource("1_2qhg7")]
+[node name="VaultFloorTile01" parent="." unique_id=931019069 instance=ExtResource("1_kisom")]
 
-[node name="FloorTile02" parent="." unique_id=931019069 instance=ExtResource("2_gjp85")]
+[node name="VaultFloorTile02" parent="." unique_id=1124912375 instance=ExtResource("2_vsvoj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
 
-[node name="FloorTile03" parent="." unique_id=1576204865 instance=ExtResource("3_gy1rs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+[node name="VaultFloorTile03" parent="." unique_id=300122859 instance=ExtResource("3_c24en")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
 
-[node name="FloorTile04" parent="." unique_id=629407154 instance=ExtResource("4_hsp46")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000001)
+[node name="VaultFloorTile04" parent="." unique_id=181587964 instance=ExtResource("4_na76g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)

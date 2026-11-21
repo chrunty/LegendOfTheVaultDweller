@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://csj02y7w665x7"]
+
+[ext_resource type="ArrayMesh" uid="uid://cnsvayrnuho1k" path="res://assets/meshes/VaultCeilingTile01.tres" id="1_avh5n"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hl5o4"]
+size = Vector3(1, 0.36047363, 1)
+
+[node name="VaultCeilingTile01" type="MeshInstance3D" unique_id=1532450908]
+mesh = ExtResource("1_avh5n")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1272164999]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=311650174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.18031, 0)
+shape = SubResource("BoxShape3D_hl5o4")
