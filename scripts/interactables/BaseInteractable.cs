@@ -27,10 +27,7 @@ public partial class BaseInteractable : Node
 				doorRig.Connect(DoorRig.SignalName.DoorOpened, Callable.From(OnInteractFinished));
 			}
 			if (rig is InventoryRig inventoryRig)
-			{
-				inventoryRig.InventoryName = InteractableName;
-				inventoryRig.Init();
-			}
+				inventoryRig.Init(InteractableName);
 		}
 		foreach (ActionPointCog point in actionPoints)
 		{

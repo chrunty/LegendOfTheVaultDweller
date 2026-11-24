@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://bkkyhk33r7yuj"]
+
+[ext_resource type="FontFile" uid="uid://8suqvsxesjo1" path="res://assets/fonts/JH_FALLOUT.TTF" id="1_osud6"]
+
+[resource]
+font = ExtResource("1_osud6")
+font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)

@@ -1,0 +1,30 @@
+[gd_resource type="Environment" format=3 uid="uid://bapowmeloi4vl"]
+
+[ext_resource type="Texture2D" uid="uid://dyqg3nkdhi54n" path="res://assets/materials/sky/wispy/Wispy_Sky-Sunset_04-1024x512.png" id="1_borqj"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vptxo"]
+sky_top_color = Color(0.49005544, 0.56407666, 0.6628767, 1)
+sky_horizon_color = Color(0.78817564, 0.6328238, 0.5364249, 1)
+sky_energy_multiplier = 0.9
+sky_cover = ExtResource("1_borqj")
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0nxvq"]
+sky_material = SubResource("ProceduralSkyMaterial_vptxo")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_0nxvq")
+ambient_light_source = 3
+ambient_light_energy = 0.6
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.12
+tonemap_agx_contrast = 1.32
+ssao_radius = 1.4
+ssao_intensity = 2.4
+ssil_radius = 6.0
+sdfgi_energy = 1.3
+fog_mode = 1
+fog_light_color = Color(0.7882353, 0.6313726, 0.5372549, 1)
+fog_density = 0.16

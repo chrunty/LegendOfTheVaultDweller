@@ -28,7 +28,7 @@ public partial class RangedWeaponRig : BaseRig, IWeapon
 		
 		saveData ??= new()
 		{
-			CurrentCondition = conditionTrait.MaxCondition,
+			CurrentCondition = (int)conditionTrait.MaxCondition,
 			CurrentLoadedAmmoType = magazineTrait.AmmoTypes[0],
 			CurrentAmmoInChamber = magazineTrait.MaxAmmo
 		};

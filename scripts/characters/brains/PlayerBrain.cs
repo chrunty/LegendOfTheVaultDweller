@@ -11,7 +11,7 @@ public partial class PlayerBrain : BaseBrain
 
 	#region Mouse Lock Variables
 	private bool isMouseLocked;
-	private bool IsMouseLocked
+	public bool IsMouseLocked
 	{
 		get => isMouseLocked;
 		set
@@ -68,11 +68,8 @@ public partial class PlayerBrain : BaseBrain
 			Reload = input.ReloadPressed,
 			Holster = input.HolsterPressed,
 			UseOffhand = input.UseOffhandItemPressed,
+			Inventory = input.InventoryMenuPressed,
 		};
 	}
-	#endregion
-
-	#region Private Mouse Lock Methods
-	
 	#endregion
 }

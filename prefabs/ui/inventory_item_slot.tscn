@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://dsd1ilmyyptu7"]
+
+[ext_resource type="Script" uid="uid://dbyr3ci3rhfql" path="res://scripts/ui/InventoryUiItemSlot.cs" id="1_yqjmv"]
+[ext_resource type="Texture2D" uid="uid://dkxgps48t4c3c" path="res://assets/icons/10mmPistol.png" id="2_plmr0"]
+[ext_resource type="LabelSettings" uid="uid://bgb7vijirxbba" path="res://assets/labels/InvUiSlotTitle.tres" id="2_u3fno"]
+[ext_resource type="LabelSettings" uid="uid://v3prqdhddgxb" path="res://assets/labels/InvUiSlotDescription.tres" id="3_w6wfj"]
+[ext_resource type="LabelSettings" uid="uid://2j3j3a7xxg1t" path="res://assets/labels/InvUiSlotStats.tres" id="4_uy7is"]
+
+[node name="InventoryItemSlot" type="PanelContainer" unique_id=1231023 node_paths=PackedStringArray("icon", "name", "description", "qty", "weight", "value")]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 85.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 2
+script = ExtResource("1_yqjmv")
+icon = NodePath("MarginContainer/HBoxContainer/TextureRect")
+name = NodePath("MarginContainer/HBoxContainer/VBoxContainer/Name")
+description = NodePath("MarginContainer/HBoxContainer/VBoxContainer/Description")
+qty = NodePath("MarginContainer/HBoxContainer/VBoxContainer2/Quantity")
+weight = NodePath("MarginContainer/HBoxContainer/VBoxContainer2/Weight")
+value = NodePath("MarginContainer/HBoxContainer/VBoxContainer2/Value")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=466939642]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=562675406]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1203244729]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_plmr0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1983272017]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=39894317]
+layout_mode = 2
+text = "10mm Pistol"
+label_settings = ExtResource("2_u3fno")
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Description" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=747829714]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 3
+text = "A Colt 6520 10mm autoloading pistol. Single shot only, 12 cylinder, using powerful 10mm rounds."
+label_settings = ExtResource("3_w6wfj")
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+max_lines_visible = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1126053012]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Quantity" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1562867984]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "x 999"
+label_settings = ExtResource("4_uy7is")
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Weight" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1889374271]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 3
+text = "999.99 lbs"
+label_settings = ExtResource("4_uy7is")
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Value" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=24257015]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "99,999 caps"
+label_settings = ExtResource("4_uy7is")
+horizontal_alignment = 2
+vertical_alignment = 2

@@ -5,12 +5,14 @@
 [ext_resource type="Resource" uid="uid://57wpysadhbil" path="res://data/items/ammo/10mm_jhp_ammo_data.tres" id="3_wl4s5"]
 [ext_resource type="Script" uid="uid://7k8rat55t0wa" path="res://scripts/resources/data/InventoryData.cs" id="4_4kqcc"]
 [ext_resource type="Resource" uid="uid://cktgrr4lt1n2k" path="res://data/items/consumables/stimpak_data.tres" id="4_p6wbn"]
+[ext_resource type="Resource" uid="uid://lw6qk1iwcb2m" path="res://data/items/ammo/10mm_ap_ammo_data.tres" id="5_p6wbn"]
 
 [resource]
 script = ExtResource("4_4kqcc")
-InvItems = Dictionary[ExtResource("1_j6a3r"), int]({
+DefaultItemList = Dictionary[ExtResource("1_j6a3r"), int]({
 ExtResource("2_wl4s5"): 1,
-ExtResource("3_wl4s5"): 32,
-ExtResource("4_p6wbn"): 3
+ExtResource("3_wl4s5"): 64,
+ExtResource("4_p6wbn"): 3,
+ExtResource("5_p6wbn"): 16
 })
 metadata/_custom_type_script = "uid://7k8rat55t0wa"

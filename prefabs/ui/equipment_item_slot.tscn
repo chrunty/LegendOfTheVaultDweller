@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://br6hre00gvrgs"]
+
+[ext_resource type="Texture2D" uid="uid://dkxgps48t4c3c" path="res://assets/icons/10mmPistol.png" id="1_tiquq"]
+[ext_resource type="Script" uid="uid://dbc6eh60mmvna" path="res://scripts/ui/EquipmentUiItemSlot.cs" id="1_y8i5q"]
+[ext_resource type="LabelSettings" uid="uid://bgb7vijirxbba" path="res://assets/labels/InvUiSlotTitle.tres" id="2_y8i5q"]
+[ext_resource type="LabelSettings" uid="uid://v3prqdhddgxb" path="res://assets/labels/InvUiSlotDescription.tres" id="3_2gfqm"]
+[ext_resource type="FontFile" uid="uid://ccjqb2ohnyio5" path="res://assets/fonts/r_fallouty.ttf" id="3_tiquq"]
+
+[node name="EquipmentItemSlot" type="PanelContainer" unique_id=1231023 node_paths=PackedStringArray("icon", "name", "firstStatTitle", "firstStat", "secondStatTitle", "secondStat", "thirdStatTitle", "thirdStat")]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 85.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 2
+script = ExtResource("1_y8i5q")
+icon = NodePath("MarginContainer/HBoxContainer/TextureRect")
+name = NodePath("MarginContainer/HBoxContainer/VBoxContainer/Name")
+firstStatTitle = NodePath("MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/Damage")
+firstStat = NodePath("MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/DmgAmount")
+secondStatTitle = NodePath("MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/FireRate")
+secondStat = NodePath("MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/FireRateAmount")
+thirdStatTitle = NodePath("MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/Ammo")
+thirdStat = NodePath("MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/AmmoType")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=466939642]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=562675406]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1203244729]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("1_tiquq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1983272017]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=39894317]
+layout_mode = 2
+text = "10mm Pistol"
+label_settings = ExtResource("2_y8i5q")
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1712196882]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=2094910505]
+layout_mode = 2
+
+[node name="Damage" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=287057629]
+custom_minimum_size = Vector2(65, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_tiquq")
+theme_override_font_sizes/font_size = 32
+text = "Dmg"
+label_settings = ExtResource("3_2gfqm")
+
+[node name="FireRate" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=916735975]
+custom_minimum_size = Vector2(65, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_tiquq")
+theme_override_font_sizes/font_size = 32
+text = "Fire Rate"
+label_settings = ExtResource("3_2gfqm")
+
+[node name="Ammo" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=900369835]
+custom_minimum_size = Vector2(65, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_tiquq")
+theme_override_font_sizes/font_size = 32
+text = "Ammo"
+label_settings = ExtResource("3_2gfqm")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=868528881]
+layout_mode = 2
+
+[node name="DmgAmount" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=360209233]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_tiquq")
+theme_override_font_sizes/font_size = 32
+text = "5-12"
+label_settings = ExtResource("3_2gfqm")
+horizontal_alignment = 2
+
+[node name="FireRateAmount" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=114045986]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_tiquq")
+theme_override_font_sizes/font_size = 32
+text = "1 / sec"
+label_settings = ExtResource("3_2gfqm")
+horizontal_alignment = 2
+
+[node name="AmmoType" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1642900722]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_tiquq")
+theme_override_font_sizes/font_size = 32
+text = "10mm"
+label_settings = ExtResource("3_2gfqm")
+horizontal_alignment = 2

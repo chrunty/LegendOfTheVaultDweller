@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://blrfil2trqtcv" path="res://prefabs/interactables/action_point_cog.tscn" id="3_e6puv"]
 [ext_resource type="Script" uid="uid://cjbc7lenab7jy" path="res://scripts/shared/rigs/InventoryRig.cs" id="3_i6tdv"]
 [ext_resource type="Resource" uid="uid://35ww02d8waow" path="res://data/inventories/wall_panel_inventory.tres" id="4_6vtlq"]
-[ext_resource type="PackedScene" uid="uid://lj2dwofll18b" path="res://prefabs/ui/container_ui.tscn" id="6_i6tdv"]
+[ext_resource type="PackedScene" uid="uid://b607bd7t3vk5u" path="res://prefabs/ui/player_equipment_ui.tscn" id="6_i6tdv"]
 
 [node name="WallPanellInteractable" type="Node3D" unique_id=1136316784 node_paths=PackedStringArray("actionPoints", "rigs")]
 script = ExtResource("1_1m1n1")

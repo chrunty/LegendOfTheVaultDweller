@@ -16,7 +16,7 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 corner_detail = 20
 
-[node name="PlayerHUD" type="Control" unique_id=458957083 node_paths=PackedStringArray("healthLabel", "ammoLabel", "itemIcon")]
+[node name="PlayerHud" type="Control" unique_id=458957083 node_paths=PackedStringArray("healthLabel", "ammoLabel", "itemIcon")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -46,7 +46,6 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("1_pi8qp")
-expand_mode = 3
 
 [node name="HealthPanel" type="Panel" parent="." unique_id=449496489]
 layout_mode = 1
@@ -64,15 +63,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_y31ga")
 
 [node name="HealthLabel" type="Label" parent="HealthPanel" unique_id=1450910013]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -42.0
-offset_top = -21.5
-offset_right = 42.0
-offset_bottom = 21.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -101,15 +94,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_y31ga")
 
 [node name="AmmoLabel" type="Label" parent="AmmoPanel" unique_id=1505021302]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -35.0
-offset_top = -21.5
-offset_right = 35.0
-offset_bottom = 21.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)

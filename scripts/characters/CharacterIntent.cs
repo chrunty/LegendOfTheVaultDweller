@@ -12,4 +12,5 @@ public struct CharacterIntent
 	public bool Reload;
 	public bool Holster;
 	public bool UseOffhand;
+	public bool Inventory;
 }

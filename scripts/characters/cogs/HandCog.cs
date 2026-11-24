@@ -31,12 +31,13 @@ public partial class HandCog : Marker3D
 	private float holsterTime;
 
 
-	public override void _Ready()
+	public void Init()
 	{
 		if (HeldItemData != null)
 		{
 			InstantiateHeldItem();
-			HolsterItem();		}
+			HolsterItem();		
+		}
 	}
 
 	public void PassHolsterTime(float time) => holsterTime = time;
@@ -173,6 +174,7 @@ public partial class HandCog : Marker3D
 		AddChild(heldItemNode);
 		initialHeldItemTransform = heldItemNode.Transform;
 	}
+
 	private Vector3 GetTarget()
 	{
 		Vector3 target;

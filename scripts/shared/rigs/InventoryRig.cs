@@ -1,5 +1,4 @@
 using Godot;
-using Godot.Collections;
 
 [GlobalClass, Icon("res://addons/at-icons/node3d/chest.svg")]
 public partial class InventoryRig : BaseRig
@@ -10,56 +9,35 @@ public partial class InventoryRig : BaseRig
 
 	public bool IsOpen { get; private set; } = false;
 	public string InventoryName = "Container";
-	private Dictionary<ItemData, int> InventoryItems;
 
 	
-	public void Init()
+	public void Init(string name)
 	{
-		InventoryItems = InventoryData.InvItems.Duplicate();
+		InventoryData.InitInstance();
 		
 		if (InventoryUi == null)
 			return;
+
+		if (name != "")
+			InventoryName = name;
 		
-		InventoryUi.BuildInventoryUi(InventoryName, InventoryItems);
+		InventoryUi.RefreshInventoryUi("Inventory", InventoryData);
 	}
 
-	public void OpenInventory()
+	public void OpenInventory(bool isPlayer = false)
 	{
-		GD.Print("Inventory Opened");
 		IsOpen = true;
-		InventoryUi.BuildInventoryUi(InventoryName, InventoryItems);
+		InventoryUi.RefreshInventoryUi(InventoryName, InventoryData, isPlayer);
 		InventoryUi.ChangeDisplayVisibility(true);
+
+		UiLayerHelper.SetLayersVisibleForEquipmentUi(Owner, (1 << 0) | (1 << 1));
 	}
 	
 	public void CloseInventory()
 	{
-		GD.Print("Inventory Closed");
 		InventoryUi.ChangeDisplayVisibility(false);
 		IsOpen = false;
+
+		UiLayerHelper.SetLayersVisibleForEquipmentUi(Owner, 1 << 0);
 	}
 }
-
-// func has_item(item: ItemResource, _qty: int = 1) -> bool:
-// 	if _inventory.has(item) and _inventory.get(item) >= _qty:
-// 		return true
-// 	else:
-// 		return false
-
-
-// func add_item(item: ItemResource, qty: int) -> void:
-// 	if get_item_qty(item) > 0:
-// 		_inventory.set(item, get_item_qty(item) + qty)
-// 	else:
-// 		_inventory[item] = qty
-	
-// func remove_item(item: ItemResource, qty: int) -> void:
-// 	if get_item_qty(item) > qty:
-// 		_inventory.set(item, get_item_qty(item) - qty)
-// 	elif get_item_qty(item) == qty:
-// 		_inventory.erase(item)
-
-// func get_item_qty(item: ItemResource) -> int:
-// 	if has_item(item):
-// 		return _inventory.get(item)
-// 	else:
-// 		return 0

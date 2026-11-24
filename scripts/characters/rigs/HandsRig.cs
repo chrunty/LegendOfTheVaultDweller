@@ -17,6 +17,7 @@ public partial class HandsRig : BaseRig
 	public bool HolstersChecked => mainHolsterMarker != null && offHolsterMarker != null && backHolsterMarker != null;
 	public bool Validated => HandsChecked && HolstersChecked;
 
+
 	private CharacterController owner = null;
 
 	private void PrintMissingDependencies()
@@ -27,10 +28,12 @@ public partial class HandsRig : BaseRig
 			GD.Print($"{this.Name} missing a Holster Marker.");
 	}
 
-    public override void _Ready()
+    public void Init()
     {
         PrintMissingDependencies();
-		owner = GetOwner<CharacterController>();
+
+		mainHandCog?.Init();
+		offhandCog?.Init();
     }
 	
 	public T GetHeldItemData<T>(bool mainHand) where T : ItemData
@@ -40,8 +43,9 @@ public partial class HandsRig : BaseRig
 		return (T)offhandCog.HeldItemData;
 	}
 
-	public void PassData(float holsterTime)
+	public void PassData(CharacterController owner, float holsterTime)
 	{
+		this.owner = owner;
 		mainHandCog.PassHolsterTime(holsterTime);
 		offhandCog.PassHolsterTime(holsterTime);
 	}

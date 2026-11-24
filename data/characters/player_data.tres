@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_lkx0q")
+Name = "Player"
 MoveSpeed = 2.0
 CrouchMultiplier = 0.6
 SprintMultiplier = 2.25

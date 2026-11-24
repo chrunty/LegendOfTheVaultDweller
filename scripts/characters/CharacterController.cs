@@ -21,6 +21,9 @@ public partial class CharacterController : CharacterBody3D
 	public HealthHitBoxRig GetHealthCog() => health;
 	public bool CheckIsAlive() => !health.IsDead;
 	#endregion
+	
+	private bool isFrozen = false;
+	private bool isPlayer => brain is PlayerBrain;
 
 
 	#region Ready
@@ -59,7 +62,7 @@ public partial class CharacterController : CharacterBody3D
 			movementRig?.StopJumpTimer();
 		}
 
-		if (CheckIsAlive())
+		if (CheckIsAlive() && !isFrozen)
 		{
 			velocity = movementRig.UpdateCharacterSpeed(velocity, intent.MoveDirection, intent.Sprint, (float)delta);
 			movementRig?.UpdateMovementAnimation(velocity, (float)delta);
@@ -74,6 +77,14 @@ public partial class CharacterController : CharacterBody3D
 			{
 				handsRig?.TryInteract(this);
 				movementRig.Interact();
+			}
+
+			if (intent.Inventory && inventoryRig != null)
+			{
+				if (inventoryRig.IsOpen)
+					inventoryRig.CloseInventory();
+				else
+					inventoryRig.OpenInventory(isPlayer);
 			}
 			
 			if (handsRig != null)
@@ -111,7 +122,12 @@ public partial class CharacterController : CharacterBody3D
 		health?.SetHealth(d.MaxHealth, d.MaxHealth);
 		// Pass self and required data to MovementRig.
 		movementRig?.PassDependencies(this, d.MoveSpeed, d.SprintMultiplier, d.CrouchMultiplier, d.Acceleration, d.Deceleration, d.JumpForce);
-		handsRig?.PassData(d.HolsterTimeInSeconds);
+		movementRig?.Init();
+
+		handsRig?.Init();
+		handsRig?.PassData(this, d.HolsterTimeInSeconds);
+
+		inventoryRig?.Init(data.Name);
 	}
 	#endregion
 }

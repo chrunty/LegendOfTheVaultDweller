@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://cjbc7lenab7jy" path="res://scripts/shared/rigs/InventoryRig.cs" id="3_hiav2"]
 [ext_resource type="PackedScene" uid="uid://blrfil2trqtcv" path="res://prefabs/interactables/action_point_cog.tscn" id="3_ywncg"]
 [ext_resource type="Resource" uid="uid://b41nnseu8pkyw" path="res://data/inventories/medkit_inventory.tres" id="4_hiav2"]
-[ext_resource type="PackedScene" uid="uid://lj2dwofll18b" path="res://prefabs/ui/container_ui.tscn" id="6_5oppx"]
+[ext_resource type="PackedScene" uid="uid://b607bd7t3vk5u" path="res://prefabs/ui/player_equipment_ui.tscn" id="6_5oppx"]
 
 [node name="MedkitWallInteractable" type="Node3D" unique_id=1136316784 node_paths=PackedStringArray("actionPoints", "rigs")]
 script = ExtResource("1_pw4hq")

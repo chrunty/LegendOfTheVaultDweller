@@ -14,6 +14,8 @@ public partial class ItemData : Resource
 	[Export] public PackedScene HeldScene { get; private set; } = null;
 	[Export] public Array<ItemTrait> Traits { get; private set; } = [];
 	[Export] public int MaxStack { get; private set; } = 1;
+	[Export] public float Weight { get; private set; } = 1f;
+	[Export] public float Value { get; private set; } = 10f;
 
 
 	public T GetTrait<T>() where T : ItemTrait

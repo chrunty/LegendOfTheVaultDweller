@@ -111,14 +111,14 @@ points = PackedVector3Array(0, 0, 0, 0.8, 0.4, 0.8, -0.8, 0.4, 0.8, 0.8, -0.4, 0
 [sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_koduw"]
 length = 0.22500001
 
-[node name="Rat" type="CharacterBody3D" unique_id=480872758 node_paths=PackedStringArray("health", "brain", "movementRig", "headRig")]
+[node name="Rat" type="CharacterBody3D" unique_id=480872758 node_paths=PackedStringArray("brain", "health", "headRig", "movementRig")]
 collision_mask = 7
 script = ExtResource("1_om75y")
+brain = NodePath("AiBrainCog")
 data = SubResource("Resource_gqqtv")
 health = NodePath("HealthHitBoxCog")
-brain = NodePath("AiBrainCog")
-movementRig = NodePath("MovementRig")
 headRig = NodePath("HeadRig")
+movementRig = NodePath("MovementRig")
 
 [node name="CapsuleCollider" type="CollisionShape3D" parent="." unique_id=1464513520]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.19999997, -0.124999985)

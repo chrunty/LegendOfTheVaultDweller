@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://clsw2f1b6heii" path="res://scripts/interactables/rigs/DoorRig.cs" id="2_eppiq"]
 [ext_resource type="Script" uid="uid://cjbc7lenab7jy" path="res://scripts/shared/rigs/InventoryRig.cs" id="3_eppiq"]
 [ext_resource type="Resource" uid="uid://dwxevej4ci6f2" path="res://data/inventories/player_inventory.tres" id="4_ywid2"]
-[ext_resource type="PackedScene" uid="uid://lj2dwofll18b" path="res://prefabs/ui/container_ui.tscn" id="7_yf4lc"]
+[ext_resource type="PackedScene" uid="uid://b607bd7t3vk5u" path="res://prefabs/ui/player_equipment_ui.tscn" id="7_yf4lc"]
 
 [node name="LockerInteractable" type="Node3D" unique_id=1173833707 node_paths=PackedStringArray("actionPoints", "rigs")]
 script = ExtResource("1_doq1v")

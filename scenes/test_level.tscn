@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bkts0rskvxeou"]
 
 [ext_resource type="PackedScene" uid="uid://dvtecss6g6gmh" path="res://prefabs/interactables/doors/vault_slim_door_interactable.tscn" id="1_5y2bn"]
-[ext_resource type="Texture2D" uid="uid://bdr60aygf8h1l" path="res://assets/materials/sky/gradient/Gradient_Sky-Sunset_02-1024x512.png" id="1_o82sj"]
+[ext_resource type="Environment" uid="uid://wibx8loiqpv1" path="res://assets/environments/DefaultExterior.tres" id="1_dlpwt"]
 [ext_resource type="PackedScene" uid="uid://ch6ackg0k3rqt" path="res://_workshop/tiles/vault/doors/vault_door_slim_tile_01.tscn" id="2_kbjoq"]
 [ext_resource type="PackedScene" uid="uid://dx252u4624r51" path="res://_workshop/props/vault_light_spot_01_mesh.tscn" id="3_m2xr1"]
 [ext_resource type="PackedScene" uid="uid://c8w73bcxh3kmb" path="res://_workshop/tiles/vault/walls/vault_wall_r_tile_02.tscn" id="4_hj2pq"]
@@ -31,36 +31,6 @@
 [ext_resource type="Resource" uid="uid://cktgrr4lt1n2k" path="res://data/items/consumables/stimpak_data.tres" id="28_f6uq2"]
 [ext_resource type="PackedScene" uid="uid://ip8lpmbnui1d" path="res://prefabs/characters/player.tscn" id="29_pes0k"]
 [ext_resource type="PackedScene" uid="uid://0sh01qm5jlvc" path="res://prefabs/characters/rat.tscn" id="31_dlpwt"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vptxo"]
-sky_top_color = Color(0.49005544, 0.56407666, 0.6628767, 1)
-sky_horizon_color = Color(0.78817564, 0.6328238, 0.5364249, 1)
-sky_cover = ExtResource("1_o82sj")
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_0nxvq"]
-sky_material = SubResource("ProceduralSkyMaterial_vptxo")
-
-[sub_resource type="Environment" id="Environment_1u7m5"]
-background_mode = 2
-sky = SubResource("Sky_0nxvq")
-ambient_light_source = 3
-ambient_light_energy = 0.6
-tonemap_mode = 4
-tonemap_exposure = 1.12
-tonemap_agx_contrast = 1.32
-ssao_enabled = true
-ssao_radius = 1.4
-ssao_intensity = 2.4
-ssil_enabled = true
-ssil_radius = 6.0
-sdfgi_enabled = true
-sdfgi_energy = 1.3
-fog_enabled = true
-fog_mode = 1
-fog_light_color = Color(0.7882353, 0.6313726, 0.5372549, 1)
-fog_density = 0.16
-fog_aerial_perspective = 0.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2venv"]
 albedo_color = Color(0.28368288, 0.31108743, 0.45488608, 1)
@@ -100,7 +70,7 @@ shadow_enabled = true
 directional_shadow_max_distance = 70.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2058156557]
-environment = SubResource("Environment_1u7m5")
+environment = ExtResource("1_dlpwt")
 
 [node name="Player" parent="." unique_id=2070181425 instance=ExtResource("29_pes0k")]
 transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81915206, 0, 0, 0)

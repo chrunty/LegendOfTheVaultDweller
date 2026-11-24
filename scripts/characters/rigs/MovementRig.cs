@@ -71,8 +71,8 @@ public partial class MovementRig : BaseRig
 	#endregion
 
 
-	#region Ready
-	public override void _Ready()
+	#region Initialization
+	public void Init()
 	{
 		capsuleShape = collisionShape.Shape as CapsuleShape3D;
 
@@ -85,10 +85,7 @@ public partial class MovementRig : BaseRig
 		BuildJumpTimer();
 		SetupAimBones();
 	}
-	#endregion
 
-
-	#region Initialization
 	public void PassDependencies(CharacterBody3D characterBody, float moveSpeed, float sprintMultiplier, float crouchMultiplier, float acceleration, float deceleration, float jumpForce)
 	{
 		this.characterBody = characterBody;
@@ -99,7 +96,7 @@ public partial class MovementRig : BaseRig
 		this.deceleration = deceleration;
 		this.jumpForce = jumpForce;
 		
-		standUpCast.AddException(characterBody);
+		standUpCast?.AddException(characterBody);
 
 		if (playerAnimationTree != null)
 			playerAnimationTree.AdvanceExpressionBaseNode = playerAnimationTree.GetPathTo(characterBody);
@@ -190,6 +187,9 @@ public partial class MovementRig : BaseRig
 
 	private void UpdateCapsuleShape(float delta)
 	{
+		if (collisionShape == null || capsuleShape == null)
+			return;
+
 		collisionShape.Position = new Vector3(0f, capsuleShape.Height / 2, 0f);
 		capsuleShape.Height = Mathf.Lerp(capsuleShape.Height,heightMarker.GlobalPosition.Y - characterBody.GlobalPosition.Y, animationBlendSpeed * delta);
 	}
@@ -218,15 +218,27 @@ public partial class MovementRig : BaseRig
 	#region Aiming
 	private void SetupAimBones()
 	{
-		clavicle.Active = true;
-		upperarm.Active = true;
-		lowerarm.Active = true;
-		hand.Active = true;
 
-		clavicleInfluence = clavicle.Influence;
-		upperarmInfluence = upperarm.Influence;
-		lowerarmInfluence = lowerarm.Influence;
-		handInfluence = hand.Influence;
+		if (clavicle != null)
+		{
+			clavicle.Active = true;
+			clavicleInfluence = clavicle.Influence;
+		}
+		if (upperarm != null)
+		{
+			upperarm.Active = true;
+			upperarmInfluence = upperarm.Influence;
+		}
+		if (lowerarm != null)
+		{
+			lowerarm.Active = true;
+			lowerarmInfluence = lowerarm.Influence;
+		}
+		if (hand != null)
+		{
+			handInfluence = hand.Influence;
+			hand.Active = true;
+		}
 	}
 
 	private void HandleAiming(float delta)
