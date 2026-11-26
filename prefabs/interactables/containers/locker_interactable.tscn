@@ -5,8 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ctqavh5impioh" path="res://_workshop/animations/locker_01_animated_prop.tscn" id="2_cxhot"]
 [ext_resource type="Script" uid="uid://clsw2f1b6heii" path="res://scripts/interactables/rigs/DoorRig.cs" id="2_eppiq"]
 [ext_resource type="Script" uid="uid://cjbc7lenab7jy" path="res://scripts/shared/rigs/InventoryRig.cs" id="3_eppiq"]
-[ext_resource type="Resource" uid="uid://dwxevej4ci6f2" path="res://data/inventories/player_inventory.tres" id="4_ywid2"]
-[ext_resource type="PackedScene" uid="uid://b607bd7t3vk5u" path="res://prefabs/ui/player_equipment_ui.tscn" id="7_yf4lc"]
+[ext_resource type="Resource" uid="uid://d1lgd45wvt0oa" path="res://data/inventories/locker_inventory.tres" id="4_8h2am"]
 
 [node name="LockerInteractable" type="Node3D" unique_id=1173833707 node_paths=PackedStringArray("actionPoints", "rigs")]
 script = ExtResource("1_doq1v")
@@ -20,10 +19,9 @@ rigs = [NodePath("Assemblies/DoorRig"), NodePath("Assemblies/InventoryRig")]
 script = ExtResource("2_eppiq")
 doorAnimation = NodePath("../../Animations/DoorAnimationCog")
 
-[node name="InventoryRig" type="Node3D" parent="Assemblies" unique_id=1700989235 node_paths=PackedStringArray("InventoryUi")]
+[node name="InventoryRig" type="Node3D" parent="Assemblies" unique_id=1700989235]
 script = ExtResource("3_eppiq")
-InventoryData = ExtResource("4_ywid2")
-InventoryUi = NodePath("../../ContainerUi")
+DefaultData = ExtResource("4_8h2am")
 
 [node name="ActionPoints" type="Node3D" parent="." unique_id=1335559932]
 
@@ -33,6 +31,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
 [node name="Animations" type="Node3D" parent="." unique_id=826707096]
 
 [node name="DoorAnimationCog" parent="Animations" unique_id=1113305378 instance=ExtResource("2_cxhot")]
-
-[node name="ContainerUi" parent="." unique_id=702342920 instance=ExtResource("7_yf4lc")]
-visible = false

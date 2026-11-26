@@ -3,6 +3,9 @@ shader_type spatial;
 render_mode unshaded;
 
 uniform sampler2D feed_texture : source_color;
+// Multiplies the picture. White = unchanged. With no feed assigned the
+// picture is plain white, so this becomes the screen's base colour.
+uniform vec3  screen_color : source_color                    = vec3(1.0);
 uniform float grain_strength      : hint_range(0.0, 1.0)    = 0.12;
 uniform float flicker_speed       : hint_range(0.0, 20.0)   = 6.0;
 uniform float flicker_strength    : hint_range(0.0, 1.0)    = 0.07;
@@ -11,7 +14,7 @@ uniform float roll_speed          : hint_range(0.0, 5.0)    = 0.5;
 uniform float roll_band_width     : hint_range(0.0, 0.5)    = 0.15;
 uniform float roll_displacement   : hint_range(0.0, 0.3)    = 0.06;
 uniform float roll_brightness     : hint_range(0.0, 2.0)    = 1.4;
-uniform float lateral_drift       : hint_range(0.0, 0.05)   = 0.012;
+uniform float lateral_drift       : hint_range(0.0, 0.1)    = 0.012;
 uniform vec3  overlay_tint                                   = vec3(0.002, 0.024, 0.005);
 uniform float overlay_strength    : hint_range(0.0, 1.0)    = 0.45;
 uniform float screen_darkness     : hint_range(0.0, 1.0)    = 0.15;
@@ -82,6 +85,10 @@ void fragment() {
         float luma = dot(color.rgb, vec3(0.299, 0.587, 0.114));
         color.rgb  = vec3(luma);
     }
+
+    // Screen colour — applied after black and white so a mono feed
+    // becomes a tinted phosphor picture
+    color.rgb *= screen_color;
 
     // Scanlines — dark gaps fall between lines, not on top of them.
     // scanline near 1.0 = bright line centre, near 0.0 = dark gap

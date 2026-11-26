@@ -51,6 +51,8 @@ public partial class PlayerBrain : BaseBrain
 			pov.TogglePov();
 		if (input.DebugMouseLockTogglePressed)
 			IsMouseLocked = !IsMouseLocked;
+		if (input.CloseUiPressed)
+			EventBus.Instance.EmitSignal(EventBus.SignalName.PlayerClosedUi);
 
 		if (!IsMouseLocked)
 			return default;

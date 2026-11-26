@@ -9,10 +9,11 @@
 
 [resource]
 script = ExtResource("4_4kqcc")
-DefaultItemList = Dictionary[ExtResource("1_j6a3r"), int]({
+MaxCarryWeight = 100.0
+StartingItems = Dictionary[ExtResource("1_j6a3r"), int]({
 ExtResource("2_wl4s5"): 1,
-ExtResource("3_wl4s5"): 64,
-ExtResource("4_p6wbn"): 3,
-ExtResource("5_p6wbn"): 16
+ExtResource("4_p6wbn"): 4,
+ExtResource("3_wl4s5"): 72,
+ExtResource("5_p6wbn"): 24
 })
 metadata/_custom_type_script = "uid://7k8rat55t0wa"

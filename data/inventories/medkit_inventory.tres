@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("4_p5m4x")
-InvItems = Dictionary[ExtResource("1_qo0io"), int]({
-ExtResource("2_k2230"): 3
+StartingItems = Dictionary[ExtResource("1_qo0io"), int]({
+ExtResource("2_k2230"): 4
 })
 metadata/_custom_type_script = "uid://7k8rat55t0wa"

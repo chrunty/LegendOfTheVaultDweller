@@ -1,5 +1,4 @@
 using Godot;
-using Godot.Collections;
 
 public partial class EquipmentUi : Control
 {
@@ -20,25 +19,30 @@ public partial class EquipmentUi : Control
 	[Export] private Label luckLabel;
 
 	[Export] private EquipmentUiItemSlot armourSlot;
-	[Export] private EquipmentUiItemSlot beltSLot;
+	[Export] private EquipmentUiItemSlot beltSlot;
 	[Export] private EquipmentUiItemSlot leftHandSlot;
 	[Export] private EquipmentUiItemSlot rightHandSlot;
 
 
-	public void RefreshEquipmentUi(string containerName, InventoryData data)
+    public override void _Ready()
+    {
+        this.Visible = false;
+    }
+	
+	public void Display(CharacterData player, InventoryRig inventory)
 	{
-		nameLabel.Text = containerName;
+		nameLabel.Text = player.Name;
+		
+		float carryMax = inventory.Contents.MaxCarryWeight;
+		float currentWeight = inventory.Contents.TotalWeight();
 
-		float carryMax = data.MaxCarryWeight;
-		float currentWeight = data.CalculateTotalWeight();
-
-		WeightLabel.Text = currentWeight + "/" + carryMax;
+		WeightLabel.Text = currentWeight + "/" + carryMax; 
 	}
 
 	private void ClearSlots()
 	{
 		armourSlot.ClearSlot();
-		beltSLot.ClearSlot();
+		beltSlot.ClearSlot();
 		leftHandSlot.ClearSlot();
 		rightHandSlot.ClearSlot();
 	}

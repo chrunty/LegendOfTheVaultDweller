@@ -1,11 +1,11 @@
 [gd_resource type="ArrayMesh" format=4 uid="uid://cnsvayrnuho1k"]
 
-[ext_resource type="Texture2D" uid="uid://cs60qddsgncst" path="res://_imports/tiles/VaultCeilingTile01_vault_floor_01_Diffuse.png" id="1_c6e4b"]
-[ext_resource type="Texture2D" uid="uid://cm2ssjcuhpkcb" path="res://_imports/tiles/VaultCeilingTile01_vault_floor_01_orm.png" id="2_bj1kw"]
-[ext_resource type="Texture2D" uid="uid://1t2pslaousiq" path="res://_imports/tiles/VaultCeilingTile01_vault_floor_01_Normal.png" id="3_3olut"]
-[ext_resource type="Texture2D" uid="uid://dv78cyixnrbh4" path="res://_imports/tiles/VaultCeilingTile01_Groove_Albedo.png" id="4_3los2"]
-[ext_resource type="Texture2D" uid="uid://c6al5prbpn1i1" path="res://_imports/tiles/VaultCeilingTile01_vault_groove_01_orm.png" id="5_hrdbn"]
-[ext_resource type="Texture2D" uid="uid://de6fobhen61sc" path="res://_imports/tiles/VaultCeilingTile01_Groove_Normal.png" id="6_vsqv4"]
+[ext_resource type="Texture2D" uid="uid://ba5h62h418g4a" path="res://assets/materials/vault/vault_floor_01.tres" id="1_c6e4b"]
+[ext_resource type="Texture2D" uid="uid://dye6h4ll4u18u" path="res://assets/materials/textures/vault_floor_01/vault_floor_01_Normal.png" id="2_bj1kw"]
+[ext_resource type="Texture2D" path="res://_imports/tiles/VaultCeilingTile01_vault_floor_01_Normal.png" id="3_3olut"]
+[ext_resource type="Texture2D" path="res://_imports/tiles/VaultCeilingTile01_Groove_Albedo.png" id="4_3los2"]
+[ext_resource type="Texture2D" path="res://_imports/tiles/VaultCeilingTile01_vault_groove_01_orm.png" id="5_hrdbn"]
+[ext_resource type="Texture2D" path="res://_imports/tiles/VaultCeilingTile01_Groove_Normal.png" id="6_vsqv4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_43jxn"]
 resource_name = "vault_floor_01.004"

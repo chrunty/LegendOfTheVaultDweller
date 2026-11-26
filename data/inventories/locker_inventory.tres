@@ -8,8 +8,8 @@
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_serab")
-InvItems = Dictionary[ExtResource("1_crlsh"), int]({
-ExtResource("2_obimh"): 32,
-ExtResource("3_uuv13"): 1
+StartingItems = Dictionary[ExtResource("1_crlsh"), int]({
+ExtResource("3_uuv13"): 1,
+ExtResource("2_obimh"): 24
 })
 metadata/_custom_type_script = "uid://7k8rat55t0wa"

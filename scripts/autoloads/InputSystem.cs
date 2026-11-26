@@ -17,6 +17,8 @@ public partial class InputSystem : Node
 	public bool LightToggled { get; private set; } = false;
 	public bool InventoryMenuPressed { get; private set; } = false;
 	public bool PauseMenuPressed { get; private set; } = false;
+	public bool CloseUiPressed { get; private set; } = false;
+
 	public bool DebugMouseLockTogglePressed { get; private set; } = false; // HACK: Debug mouse lock toggle input for testing the mouse lock system.
 	public bool DebugKillPressed { get; private set; } = false; // HACK: Debug kill input for testing the health system.
 	
@@ -63,6 +65,8 @@ public partial class InputSystem : Node
 
 		InventoryMenuPressed = Input.IsActionJustPressed("inventory_menu");
 		PauseMenuPressed = Input.IsActionJustPressed("pause_menu");
+
+		CloseUiPressed = Input.IsActionJustPressed("exit_ui");
 
 		DebugMouseLockTogglePressed = Input.IsActionJustPressed("debug_mouse_lock_toggle");
 		DebugKillPressed = Input.IsActionJustPressed("debug_kill");

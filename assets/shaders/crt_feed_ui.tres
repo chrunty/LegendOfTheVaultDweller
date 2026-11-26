@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b5qbhcm8ljvny"]
+
+[ext_resource type="Shader" uid="uid://d157om38rf0wh" path="res://assets/shaders/crt_feed_ui.gdshader" id="1_ogvat"]
+
+[resource]
+shader = ExtResource("1_ogvat")
+shader_parameter/source_mode = 2
+shader_parameter/match_3d_color = true
+shader_parameter/opacity = 1.0
+shader_parameter/use_node_alpha = false
+shader_parameter/variation = 0.3
+shader_parameter/curvature = 0.15
+shader_parameter/corner_radius_px = 20.0
+shader_parameter/edge_softness_px = 3.0
+shader_parameter/vignette_strength = 0.2
+shader_parameter/grain_strength = 0.002000000095
+shader_parameter/flicker_speed = 0.102000004845
+shader_parameter/flicker_strength = 0.0130000006175
+shader_parameter/black_and_white = false
+shader_parameter/roll_speed = 0.0230000010925
+shader_parameter/roll_band_width = 0.478000022705
+shader_parameter/roll_displacement_px = 0.6
+shader_parameter/roll_brightness = 1.2670000601825
+shader_parameter/lateral_drift_px = 1.0
+shader_parameter/glitch_offset_px = 10.0
+shader_parameter/overlay_tint = Vector3(0.002, 0.009, 0.005)
+shader_parameter/overlay_strength = 1.0
+shader_parameter/screen_darkness = 0.0230000010925
+shader_parameter/scanline_strength = 0.2530000120175
+shader_parameter/scanline_spacing_px = 5.8

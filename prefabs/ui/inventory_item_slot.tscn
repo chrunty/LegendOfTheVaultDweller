@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://dkxgps48t4c3c" path="res://assets/icons/10mmPistol.png" id="2_plmr0"]
 [ext_resource type="LabelSettings" uid="uid://bgb7vijirxbba" path="res://assets/labels/InvUiSlotTitle.tres" id="2_u3fno"]
 [ext_resource type="LabelSettings" uid="uid://v3prqdhddgxb" path="res://assets/labels/InvUiSlotDescription.tres" id="3_w6wfj"]
-[ext_resource type="LabelSettings" uid="uid://2j3j3a7xxg1t" path="res://assets/labels/InvUiSlotStats.tres" id="4_uy7is"]
 
 [node name="InventoryItemSlot" type="PanelContainer" unique_id=1231023 node_paths=PackedStringArray("icon", "name", "description", "qty", "weight", "value")]
 anchors_preset = 10
@@ -77,7 +76,7 @@ size_flags_horizontal = 8
 layout_mode = 2
 size_flags_horizontal = 8
 text = "x 999"
-label_settings = ExtResource("4_uy7is")
+label_settings = ExtResource("2_u3fno")
 horizontal_alignment = 2
 vertical_alignment = 2
 
@@ -86,7 +85,7 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 3
 text = "999.99 lbs"
-label_settings = ExtResource("4_uy7is")
+label_settings = ExtResource("3_w6wfj")
 horizontal_alignment = 2
 vertical_alignment = 2
 
@@ -94,6 +93,6 @@ vertical_alignment = 2
 layout_mode = 2
 size_flags_horizontal = 8
 text = "99,999 caps"
-label_settings = ExtResource("4_uy7is")
+label_settings = ExtResource("3_w6wfj")
 horizontal_alignment = 2
 vertical_alignment = 2

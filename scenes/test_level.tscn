@@ -26,7 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://dhy2ort72d5p0" path="res://prefabs/interactables/containers/wall_panel_interactable.tscn" id="23_4b7wo"]
 [ext_resource type="PackedScene" uid="uid://dtsgfxqm1rd65" path="res://_workshop/tiles/vault/doors/vault_door_wide_tile_01.tscn" id="24_x6sc1"]
 [ext_resource type="PackedScene" uid="uid://ll067eirkuw" path="res://prefabs/interactables/doors/vault_wide_door_interactable.tscn" id="25_w55l6"]
-[ext_resource type="Script" uid="uid://cubvfbr6336b8" path="res://scripts/ItemSpawner.cs" id="26_6p073"]
+[ext_resource type="Script" uid="uid://cubvfbr6336b8" path="res://scripts/scene_tools/ItemSpawner.cs" id="26_6p073"]
 [ext_resource type="Resource" uid="uid://cnwovn6whgogv" path="res://data/items/weapons/10mm_pistol_data.tres" id="27_uwnq0"]
 [ext_resource type="Resource" uid="uid://cktgrr4lt1n2k" path="res://data/items/consumables/stimpak_data.tres" id="28_f6uq2"]
 [ext_resource type="PackedScene" uid="uid://ip8lpmbnui1d" path="res://prefabs/characters/player.tscn" id="29_pes0k"]

@@ -4,40 +4,57 @@ using Godot;
 public partial class InventoryRig : BaseRig
 {
 	[ExportCategory("Required Inventory Assembly Components")]
-	[Export] public InventoryData InventoryData { get; private set; }
-	[Export] public InventoryUi InventoryUi { get; private set; }
+	[Export] public InventoryData DefaultData { get; private set; }
+	public Inventory Contents { get; private set; }
 
-	public bool IsOpen { get; private set; } = false;
 	public string InventoryName = "Container";
+	public bool IsOpen { get; private set; } = false;
 
-	
-	public void Init(string name)
+
+	public override void _Ready()
 	{
-		InventoryData.InitInstance();
-		
-		if (InventoryUi == null)
-			return;
+		base._Ready();
 
-		if (name != "")
-			InventoryName = name;
-		
-		InventoryUi.RefreshInventoryUi("Inventory", InventoryData);
+		Contents = new Inventory(DefaultData);
 	}
 
-	public void OpenInventory(bool isPlayer = false)
+	public override void _EnterTree()
 	{
-		IsOpen = true;
-		InventoryUi.RefreshInventoryUi(InventoryName, InventoryData, isPlayer);
-		InventoryUi.ChangeDisplayVisibility(true);
+		base._EnterTree();
 
-		UiLayerHelper.SetLayersVisibleForEquipmentUi(Owner, (1 << 0) | (1 << 1));
+		EventBus.Instance.PlayerOpenedContainer += OnPlayerOpenedContainer;
+		EventBus.Instance.PlayerOpenedInventory += OnOtherUiShown;
+		EventBus.Instance.PlayerClosedUi += OnOtherUiShown;
+	}
+
+	public override void _ExitTree()
+	{
+		base._ExitTree();
+
+		EventBus.Instance.PlayerOpenedContainer -= OnPlayerOpenedContainer;
+		EventBus.Instance.PlayerOpenedInventory -= OnOtherUiShown;
+		EventBus.Instance.PlayerClosedUi -= OnOtherUiShown;
+	}
+
+	public void Init(string name = "")
+	{
+		if (name != "")
+			InventoryName = name;
+	}
+
+	public void OpenInventory()
+	{
+		
+		EventBus.Instance.EmitSignal(EventBus.SignalName.PlayerOpenedContainer, this);
 	}
 	
 	public void CloseInventory()
 	{
-		InventoryUi.ChangeDisplayVisibility(false);
-		IsOpen = false;
+		EventBus.Instance.EmitSignal(EventBus.SignalName.PlayerClosedUi);
 
-		UiLayerHelper.SetLayersVisibleForEquipmentUi(Owner, 1 << 0);
+		IsOpen = false;
 	}
+
+	private void OnPlayerOpenedContainer(InventoryRig container) => IsOpen = container == this;
+	private void OnOtherUiShown() => IsOpen = false;
 }

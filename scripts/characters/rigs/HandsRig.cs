@@ -36,12 +36,7 @@ public partial class HandsRig : BaseRig
 		offhandCog?.Init();
     }
 	
-	public T GetHeldItemData<T>(bool mainHand) where T : ItemData
-	{
-		if (mainHand)
-			return (T)mainHandCog.HeldItemData;
-		return (T)offhandCog.HeldItemData;
-	}
+	public ItemData GetHeldItemData() => mainHandCog.IsHoldingItem ? mainHandCog.HeldItemData : null;
 
 	public void PassData(CharacterController owner, float holsterTime)
 	{

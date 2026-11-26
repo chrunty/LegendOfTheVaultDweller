@@ -8,15 +8,13 @@ public partial class InventoryUi : Control
 	[Export] private VBoxContainer itemSlotContainer;
 	[Export] private PackedScene itemUiSlot;
 
-	[Export] private EquipmentUi equipmentUi;
-
 
     public override void _Ready()
     {
         this.Visible = false;
     }
 
-	public void RefreshInventoryUi(string containerName, InventoryData data, bool IsPlayer = false)
+	public void Display(InventoryRig inventory)
 	{
 		foreach (Node slot in itemSlotContainer.GetChildren())
 		{
@@ -24,24 +22,17 @@ public partial class InventoryUi : Control
 			slot.QueueFree();
 		}
 
-		nameLabel.Text = containerName;
+		nameLabel.Text = inventory.InventoryName;
 
 		if (itemUiSlot == null)
 			return;
 
-		foreach (ItemData item in data.ItemList.Keys)
+		foreach (ItemData item in inventory.Contents.Items.Keys)
 		{
 			InventoryUiItemSlot slot = itemUiSlot.Instantiate<InventoryUiItemSlot>();
 			itemSlotContainer.AddChild(slot);
-			slot.UpdateDisplay(item, data.ItemList[item]);
+			slot.UpdateDisplay(item, inventory.Contents.Items[item]);
 		}
-
-		equipmentUi.RefreshEquipmentUi(containerName + "'s Inventory", data);
-
-		if (IsPlayer)
-			equipmentUi.Visible = true;
-		else
-			equipmentUi.Visible = false;
 	}
 
 	public void ChangeDisplayVisibility(bool visible) => this.Visible = visible;

@@ -18,7 +18,9 @@ public partial class CharacterController : CharacterBody3D
 
 	#region Public Getters
 	public CharacterData GetData() => data;
+	public InventoryRig GetInventory() => inventoryRig;
 	public HealthHitBoxRig GetHealthCog() => health;
+	public ItemData GetHeldItem() => handsRig.GetHeldItemData();
 	public bool CheckIsAlive() => !health.IsDead;
 	#endregion
 	
@@ -79,12 +81,9 @@ public partial class CharacterController : CharacterBody3D
 				movementRig.Interact();
 			}
 
-			if (intent.Inventory && inventoryRig != null)
+			if (intent.Inventory)
 			{
-				if (inventoryRig.IsOpen)
-					inventoryRig.CloseInventory();
-				else
-					inventoryRig.OpenInventory(isPlayer);
+				EventBus.Instance.EmitSignal(EventBus.SignalName.PlayerOpenedInventory);
 			}
 			
 			if (handsRig != null)
@@ -108,6 +107,9 @@ public partial class CharacterController : CharacterBody3D
 			velocity.Z = Velocity.Z * data.RagdollMultiplier;
 		}
 
+		if (intent.CloseUi)
+			EventBus.Instance.EmitSignal(EventBus.SignalName.PlayerClosedUi);
+
 		Velocity = velocity;
 		MoveAndSlide();
 	}
@@ -127,7 +129,10 @@ public partial class CharacterController : CharacterBody3D
 		handsRig?.Init();
 		handsRig?.PassData(this, d.HolsterTimeInSeconds);
 
-		inventoryRig?.Init(data.Name);
+		inventoryRig?.Init("Inventory");
+
+		if (isPlayer)
+			EventBus.Instance.EmitSignal(EventBus.SignalName.ConnectPlayerToSystems, this);
 	}
 	#endregion
 }

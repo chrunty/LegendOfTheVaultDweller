@@ -1,7 +1,7 @@
 using Godot;
 using System.Collections;
 
-public partial class EquipmentData : Node
+public partial class EquipmentData : Resource
 {
 	public ItemData mainHand;	// 0
 	public ItemData offHand;	// 1

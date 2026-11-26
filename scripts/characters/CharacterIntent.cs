@@ -13,4 +13,5 @@ public struct CharacterIntent
 	public bool Holster;
 	public bool UseOffhand;
 	public bool Inventory;
+	public bool CloseUi;
 }

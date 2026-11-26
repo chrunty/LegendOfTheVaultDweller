@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b607bd7t3vk5u"]
 
+[ext_resource type="PackedScene" uid="uid://4ie2knts76j0" path="res://prefabs/ui/player_hud.tscn" id="1_nbvkb"]
 [ext_resource type="Script" uid="uid://cw4gyiagr2moq" path="res://scripts/ui/EquipmentUi.cs" id="1_nu6nk"]
 [ext_resource type="Script" uid="uid://dl3t7ftymt6i6" path="res://scripts/ui/InventoryUi.cs" id="1_yqkom"]
 [ext_resource type="PackedScene" uid="uid://dsd1ilmyyptu7" path="res://prefabs/ui/inventory_item_slot.tscn" id="2_nu6nk"]
@@ -11,21 +12,20 @@
 [ext_resource type="LabelSettings" uid="uid://bkkyhk33r7yuj" path="res://assets/labels/InvUiStats.tres" id="7_mobid"]
 [ext_resource type="PackedScene" uid="uid://br6hre00gvrgs" path="res://prefabs/ui/equipment_item_slot.tscn" id="8_yobds"]
 
-[node name="PlayerInventoryUi" type="Control" unique_id=702342920 node_paths=PackedStringArray("nameLabel", "WeightLabel", "itemSlotContainer", "equipmentUi")]
+[node name="HudUiController" type="CanvasLayer" unique_id=1635665075]
+
+[node name="PlayerHud" parent="." unique_id=458957083 instance=ExtResource("1_nbvkb")]
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayerInventoryUi" type="Control" parent="." unique_id=702342920]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_yqkom")
-nameLabel = NodePath("MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/HBoxContainer/Inventory")
-WeightLabel = NodePath("MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/HBoxContainer/WeightLabel")
-itemSlotContainer = NodePath("MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/ScrollContainer/InventoryContainer")
-itemUiSlot = ExtResource("2_nu6nk")
-equipmentUi = NodePath("MarginContainer/HBoxContainer/Player")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1511456301]
+[node name="MarginContainer" type="MarginContainer" parent="PlayerInventoryUi" unique_id=1511456301]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,17 +38,16 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 10
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=205323908]
+[node name="HBoxContainer" type="HBoxContainer" parent="PlayerInventoryUi/MarginContainer" unique_id=205323908]
 layout_mode = 2
 mouse_filter = 0
 theme_override_constants/separation = 20
 
-[node name="Player" type="Panel" parent="MarginContainer/HBoxContainer" unique_id=1793573316 node_paths=PackedStringArray("nameLabel", "WeightLabel", "levelLabel", "healthLabel", "actionPointsLabel", "armourClassLabel", "strengthLabel", "perceptionLabel", "enduranceLabel", "charismaLabel", "intelligenceLabel", "agilityLabel", "luckLabel", "armourSlot", "beltSLot", "leftHandSlot", "rightHandSlot")]
+[node name="Equipment" type="Panel" parent="PlayerInventoryUi/MarginContainer/HBoxContainer" unique_id=1793573316 node_paths=PackedStringArray("nameLabel", "levelLabel", "healthLabel", "actionPointsLabel", "armourClassLabel", "strengthLabel", "perceptionLabel", "enduranceLabel", "charismaLabel", "intelligenceLabel", "agilityLabel", "luckLabel", "armourSlot", "beltSLot", "leftHandSlot", "rightHandSlot")]
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("1_nu6nk")
 nameLabel = NodePath("MarginContainer/VBoxContainer/PlayerName")
-WeightLabel = NodePath("../Inventory/MarginContainer/VBoxContainer/HBoxContainer/WeightLabel")
 levelLabel = NodePath("MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/LevelLabel")
 healthLabel = NodePath("MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HealthLabel")
 actionPointsLabel = NodePath("MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/ActionPointsLabel")
@@ -65,7 +64,7 @@ beltSLot = NodePath("MarginContainer/VBoxContainer/MarginContainer/VBoxContainer
 leftHandSlot = NodePath("MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/LeftHandSlot")
 rightHandSlot = NodePath("MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/RightHandSlot")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer/HBoxContainer/Player" unique_id=163146958]
+[node name="NinePatchRect" type="NinePatchRect" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment" unique_id=163146958]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -78,7 +77,7 @@ patch_margin_top = 2
 patch_margin_right = 4
 patch_margin_bottom = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/Player" unique_id=1652860423]
+[node name="MarginContainer" type="MarginContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment" unique_id=1652860423]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -90,10 +89,10 @@ theme_override_constants/margin_top = 44
 theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 19
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer" unique_id=382433862]
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer" unique_id=382433862]
 layout_mode = 2
 
-[node name="PlayerName" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer" unique_id=2099350040]
+[node name="PlayerName" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer" unique_id=2099350040]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
@@ -107,15 +106,15 @@ label_settings = ExtResource("4_nbvkb")
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer" unique_id=1714877746]
+[node name="HBoxContainer" type="HBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer" unique_id=1714877746]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Panel" type="Panel" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer" unique_id=213880070]
+[node name="Panel" type="Panel" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer" unique_id=213880070]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/Panel" unique_id=1600905206]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/Panel" unique_id=1600905206]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -125,34 +124,34 @@ grow_vertical = 2
 size_flags_horizontal = 6
 mouse_filter = 0
 
-[node name="SubViewport" type="SubViewport" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/Panel/SubViewportContainer" unique_id=986600107]
+[node name="SubViewport" type="SubViewport" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/Panel/SubViewportContainer" unique_id=986600107]
 transparent_bg = true
 handle_input_locally = false
 msaa_3d = 2
 size = Vector2i(320, 371)
 render_target_update_mode = 4
 
-[node name="Camera3D" type="Camera3D" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/Panel/SubViewportContainer/SubViewport" unique_id=1068981060]
+[node name="Camera3D" type="Camera3D" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/Panel/SubViewportContainer/SubViewport" unique_id=1068981060]
 cull_mask = 2
 environment = ExtResource("5_5sqrl")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer" unique_id=436169285]
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer" unique_id=436169285]
 custom_minimum_size = Vector2(0, 305.56)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=18503456]
+[node name="MarginContainer" type="MarginContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=18503456]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="Panel" type="Panel" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer" unique_id=683964353]
+[node name="Panel" type="Panel" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer" unique_id=683964353]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel" unique_id=1130273298]
+[node name="MarginContainer" type="MarginContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel" unique_id=1130273298]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -164,20 +163,20 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" unique_id=906148750]
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" unique_id=906148750]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer" unique_id=26498544]
+[node name="HBoxContainer" type="HBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer" unique_id=26498544]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=446849967]
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=446849967]
 layout_mode = 2
 
-[node name="Lvl" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=344947298]
+[node name="Lvl" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=344947298]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 1
@@ -189,7 +188,7 @@ theme_override_font_sizes/font_size = 32
 text = "Lvl"
 label_settings = ExtResource("6_h62xf")
 
-[node name="Hp" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=557586067]
+[node name="Hp" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=557586067]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 1
@@ -201,7 +200,7 @@ theme_override_font_sizes/font_size = 32
 text = "HP"
 label_settings = ExtResource("6_h62xf")
 
-[node name="Ap" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1789093257]
+[node name="Ap" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1789093257]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 1
@@ -213,7 +212,7 @@ theme_override_font_sizes/font_size = 32
 text = "AP"
 label_settings = ExtResource("6_h62xf")
 
-[node name="Ac" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=2007916290]
+[node name="Ac" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=2007916290]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 1
@@ -225,11 +224,11 @@ theme_override_font_sizes/font_size = 32
 text = "AC"
 label_settings = ExtResource("6_h62xf")
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=693164369]
+[node name="VBoxContainer2" type="VBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=693164369]
 layout_mode = 2
 size_flags_horizontal = 6
 
-[node name="LevelLabel" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1896173718]
+[node name="LevelLabel" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1896173718]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -243,7 +242,7 @@ text = "*"
 label_settings = ExtResource("6_h62xf")
 horizontal_alignment = 2
 
-[node name="HealthLabel" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=408263900]
+[node name="HealthLabel" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=408263900]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -257,7 +256,7 @@ text = "* / *"
 label_settings = ExtResource("6_h62xf")
 horizontal_alignment = 2
 
-[node name="ActionPointsLabel" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1676624773]
+[node name="ActionPointsLabel" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1676624773]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -271,7 +270,7 @@ text = "* / *"
 label_settings = ExtResource("6_h62xf")
 horizontal_alignment = 2
 
-[node name="ArmourClassLabel" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1334884029]
+[node name="ArmourClassLabel" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1334884029]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -285,15 +284,15 @@ text = "*"
 label_settings = ExtResource("6_h62xf")
 horizontal_alignment = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer" unique_id=1120145742]
+[node name="HBoxContainer2" type="HBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer" unique_id=1120145742]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1164360977]
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1164360977]
 layout_mode = 2
 
-[node name="Strength" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=782291316]
+[node name="Strength" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=782291316]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 1
@@ -305,7 +304,7 @@ theme_override_font_sizes/font_size = 32
 text = "ST"
 label_settings = ExtResource("6_h62xf")
 
-[node name="Perception" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1388979564]
+[node name="Perception" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1388979564]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 1
@@ -317,7 +316,7 @@ theme_override_font_sizes/font_size = 32
 text = "PE"
 label_settings = ExtResource("6_h62xf")
 
-[node name="Endurance" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=319231765]
+[node name="Endurance" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=319231765]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 1
@@ -329,7 +328,7 @@ theme_override_font_sizes/font_size = 32
 text = "EN"
 label_settings = ExtResource("6_h62xf")
 
-[node name="Charisma" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=86108424]
+[node name="Charisma" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=86108424]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 1
@@ -341,7 +340,7 @@ theme_override_font_sizes/font_size = 32
 text = "CH"
 label_settings = ExtResource("6_h62xf")
 
-[node name="Intelligence" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1223875932]
+[node name="Intelligence" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1223875932]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 1
@@ -353,7 +352,7 @@ theme_override_font_sizes/font_size = 32
 text = "IN"
 label_settings = ExtResource("6_h62xf")
 
-[node name="Agility" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=2139547240]
+[node name="Agility" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=2139547240]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 1
@@ -365,7 +364,7 @@ theme_override_font_sizes/font_size = 32
 text = "AG"
 label_settings = ExtResource("6_h62xf")
 
-[node name="Luck" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=672935237]
+[node name="Luck" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=672935237]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 1
@@ -377,10 +376,10 @@ theme_override_font_sizes/font_size = 32
 text = "LK"
 label_settings = ExtResource("6_h62xf")
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=959450010]
+[node name="VBoxContainer2" type="VBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=959450010]
 layout_mode = 2
 
-[node name="Strength" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=806545758]
+[node name="Strength" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=806545758]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -394,7 +393,7 @@ text = "*"
 label_settings = ExtResource("6_h62xf")
 horizontal_alignment = 2
 
-[node name="Perception" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=363877406]
+[node name="Perception" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=363877406]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -408,7 +407,7 @@ text = "*"
 label_settings = ExtResource("6_h62xf")
 horizontal_alignment = 2
 
-[node name="Endurance" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1054752300]
+[node name="Endurance" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1054752300]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -422,7 +421,7 @@ text = "*"
 label_settings = ExtResource("6_h62xf")
 horizontal_alignment = 2
 
-[node name="Charisma" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=420425758]
+[node name="Charisma" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=420425758]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -436,7 +435,7 @@ text = "*"
 label_settings = ExtResource("6_h62xf")
 horizontal_alignment = 2
 
-[node name="Intelligence" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1604663998]
+[node name="Intelligence" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1604663998]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -450,7 +449,7 @@ text = "*"
 label_settings = ExtResource("6_h62xf")
 horizontal_alignment = 2
 
-[node name="Agility" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=807901682]
+[node name="Agility" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=807901682]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -464,7 +463,7 @@ text = "*"
 label_settings = ExtResource("6_h62xf")
 horizontal_alignment = 2
 
-[node name="Luck" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=403454052]
+[node name="Luck" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=403454052]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -478,28 +477,28 @@ text = "*"
 label_settings = ExtResource("6_h62xf")
 horizontal_alignment = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1816460361]
+[node name="MarginContainer" type="MarginContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1816460361]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer" unique_id=1874489162]
+[node name="MarginContainer" type="MarginContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer" unique_id=1874489162]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_right = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/MarginContainer" unique_id=1335081835]
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer" unique_id=1335081835]
 layout_mode = 2
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1620408798]
+[node name="HBoxContainer5" type="HBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1620408798]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer5" unique_id=1835627891]
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer5" unique_id=1835627891]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Armour" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer5/VBoxContainer" unique_id=101919095]
+[node name="Armour" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer5/VBoxContainer" unique_id=101919095]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -513,14 +512,14 @@ text = "Armour"
 label_settings = ExtResource("7_mobid")
 vertical_alignment = 2
 
-[node name="ArmourSLot" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer5/VBoxContainer" unique_id=1231023 instance=ExtResource("8_yobds")]
+[node name="ArmourSLot" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer5/VBoxContainer" unique_id=1231023 instance=ExtResource("8_yobds")]
 layout_mode = 2
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer5" unique_id=141162154]
+[node name="VBoxContainer2" type="VBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer5" unique_id=141162154]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Belt" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer5/VBoxContainer2" unique_id=2083810510]
+[node name="Belt" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer5/VBoxContainer2" unique_id=2083810510]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 size_flags_horizontal = 2
@@ -534,19 +533,19 @@ text = "Belt"
 label_settings = ExtResource("7_mobid")
 vertical_alignment = 2
 
-[node name="BeltSlot" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer5/VBoxContainer2" unique_id=1591182444 instance=ExtResource("8_yobds")]
+[node name="BeltSlot" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer5/VBoxContainer2" unique_id=1591182444 instance=ExtResource("8_yobds")]
 layout_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=2122872888]
+[node name="HBoxContainer2" type="HBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=2122872888]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1659530475]
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1659530475]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Weight" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=675736782]
+[node name="Weight" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=675736782]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -560,14 +559,14 @@ text = "Left Hand"
 label_settings = ExtResource("7_mobid")
 vertical_alignment = 2
 
-[node name="LeftHandSlot" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=660289245 instance=ExtResource("8_yobds")]
+[node name="LeftHandSlot" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=660289245 instance=ExtResource("8_yobds")]
 layout_mode = 2
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1578207886]
+[node name="VBoxContainer2" type="VBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1578207886]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Weight2" type="Label" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1573899343]
+[node name="Weight2" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1573899343]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 size_flags_horizontal = 2
@@ -581,14 +580,19 @@ text = "Right Hand"
 label_settings = ExtResource("7_mobid")
 vertical_alignment = 2
 
-[node name="RightHandSlot" parent="MarginContainer/HBoxContainer/Player/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1964909498 instance=ExtResource("8_yobds")]
+[node name="RightHandSlot" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1964909498 instance=ExtResource("8_yobds")]
 layout_mode = 2
 
-[node name="Inventory" type="Panel" parent="MarginContainer/HBoxContainer" unique_id=1160660405]
+[node name="Inventory" type="Panel" parent="PlayerInventoryUi/MarginContainer/HBoxContainer" unique_id=1160660405 node_paths=PackedStringArray("nameLabel", "WeightLabel", "itemSlotContainer")]
 layout_mode = 2
 size_flags_horizontal = 3
+script = ExtResource("1_yqkom")
+nameLabel = NodePath("MarginContainer/VBoxContainer/HBoxContainer/Inventory")
+WeightLabel = NodePath("MarginContainer/VBoxContainer/HBoxContainer/WeightLabel")
+itemSlotContainer = NodePath("MarginContainer/VBoxContainer/ScrollContainer/InventoryContainer")
+itemUiSlot = ExtResource("2_nu6nk")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer/HBoxContainer/Inventory" unique_id=2091760222]
+[node name="NinePatchRect" type="NinePatchRect" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Inventory" unique_id=2091760222]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -601,7 +605,7 @@ patch_margin_top = 2
 patch_margin_right = 4
 patch_margin_bottom = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/Inventory" unique_id=137116444]
+[node name="MarginContainer" type="MarginContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Inventory" unique_id=137116444]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -613,13 +617,13 @@ theme_override_constants/margin_top = 44
 theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 19
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Inventory/MarginContainer" unique_id=1508764276]
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Inventory/MarginContainer" unique_id=1508764276]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer" unique_id=1894279873]
+[node name="HBoxContainer" type="HBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer" unique_id=1894279873]
 layout_mode = 2
 
-[node name="Inventory" type="Label" parent="MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/HBoxContainer" unique_id=826531126]
+[node name="Inventory" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/HBoxContainer" unique_id=826531126]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
@@ -632,7 +636,7 @@ text = "  Inventory"
 label_settings = ExtResource("4_nbvkb")
 vertical_alignment = 2
 
-[node name="Weight" type="Label" parent="MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/HBoxContainer" unique_id=324834197]
+[node name="Weight" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/HBoxContainer" unique_id=324834197]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
@@ -645,7 +649,7 @@ label_settings = ExtResource("7_mobid")
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="WeightLabel" type="Label" parent="MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/HBoxContainer" unique_id=877332061]
+[node name="WeightLabel" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/HBoxContainer" unique_id=877332061]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
@@ -658,7 +662,7 @@ label_settings = ExtResource("7_mobid")
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="WeightLabel2" type="Label" parent="MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/HBoxContainer" unique_id=194736294]
+[node name="WeightLabel2" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/HBoxContainer" unique_id=194736294]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
@@ -671,26 +675,26 @@ label_settings = ExtResource("7_mobid")
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer" unique_id=686359915]
+[node name="ScrollContainer" type="ScrollContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer" unique_id=686359915]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/scrollbar_h_separation = 2
 
-[node name="InventoryContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1917917381]
+[node name="InventoryContainer" type="VBoxContainer" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1917917381]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="InvItemSlot" parent="MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/ScrollContainer/InventoryContainer" unique_id=1585457237 instance=ExtResource("2_nu6nk")]
+[node name="InvItemSlot" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/ScrollContainer/InventoryContainer" unique_id=1585457237 instance=ExtResource("2_nu6nk")]
 layout_mode = 2
 
-[node name="InvItemSlot7" parent="MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/ScrollContainer/InventoryContainer" unique_id=1789614647 instance=ExtResource("2_nu6nk")]
+[node name="InvItemSlot7" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/ScrollContainer/InventoryContainer" unique_id=1789614647 instance=ExtResource("2_nu6nk")]
 layout_mode = 2
 
-[node name="InventoryItemSlot" parent="MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/ScrollContainer/InventoryContainer" unique_id=1566981421 instance=ExtResource("2_nu6nk")]
+[node name="InventoryItemSlot" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/ScrollContainer/InventoryContainer" unique_id=1566981421 instance=ExtResource("2_nu6nk")]
 layout_mode = 2
 
-[node name="ExitMsg" type="Label" parent="MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer" unique_id=1599891497]
+[node name="ExitMsg" type="Label" parent="PlayerInventoryUi/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer" unique_id=1599891497]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
