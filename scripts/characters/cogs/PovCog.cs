@@ -9,6 +9,7 @@ public partial class PovCog : BaseCog
 	[ExportCategory("Required Camera Nodes")]
 	[Export] private Camera3D camera = null;
 	[Export] private Marker3D thirdPersonCameraMarker = null;
+	[Export] private RayCast3D thirdPersonCameraCollisonCast = null;
 
 	[ExportCategory("Settings")]
 	[Export] private float transitionSpeed = 10f;
@@ -58,6 +59,15 @@ public partial class PovCog : BaseCog
 
 		camera.Fov = IsThirdPerson ? thirdPersonFov : firstPersonFov;
 		Vector3 cameraTarget = IsThirdPerson ? thirdPersonCameraMarker.Position : firstPersonCameraOffset;
+
+		if (IsThirdPerson && thirdPersonCameraCollisonCast != null && thirdPersonCameraCollisonCast.IsColliding())
+		{
+			// Keep the camera slightly in front of the hit surface to avoid clipping.
+			Vector3 safePoint = thirdPersonCameraCollisonCast.GetCollisionPoint()
+				+ thirdPersonCameraCollisonCast.GetCollisionNormal() * 0.1f;
+			cameraTarget = camera.GetParent<Node3D>().ToLocal(safePoint);
+		}
+
 		camera.Position = camera.Position.Lerp(cameraTarget, weight);
 	}
 }

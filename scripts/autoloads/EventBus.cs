@@ -7,18 +7,30 @@ public partial class EventBus : Node
 	#region Ui
 	[Signal] public delegate void ConnectPlayerToSystemsEventHandler
 		(CharacterController player);
-
 	[Signal] public delegate void PlayerOpenedInventoryEventHandler();
 	[Signal] public delegate void PlayerOpenedContainerEventHandler
 		(InventoryRig container);
-	[Signal] public delegate void PlayerClosedUiEventHandler();
+	#endregion
+
+	#region Hud
+	[Signal] public delegate void HealthUpdatedEventHandler
+		(float currentHealth, float maxHealth);
+	[Signal] public delegate void MainHandUpdatedEventHandler
+		(ItemData item);
+	[Signal] public delegate void AmmoUpdatedEventHandler
+		(float currentAmmo, float maxAmmo);
 	#endregion
 
 	#region Player
 	[Signal] public delegate void FreezePlayerEventHandler();
 	[Signal] public delegate void UnfreezePlayerEventHandler();
+
+	[Signal] public delegate void EnterUiModeEventHandler();
+	[Signal] public delegate void ExitUiModeEventHandler();
 	#endregion
 
+	[Signal] public delegate void OpenMainMenuEventHandler();
+	[Signal] public delegate void CloseUiEventHandler();
 
 	public override void _EnterTree()
 	{

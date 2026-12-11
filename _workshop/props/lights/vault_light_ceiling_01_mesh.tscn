@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://dnt65noecdymi"]
 
-[ext_resource type="Material" uid="uid://ba5h62h418g4a" path="res://assets/Materials/Vault/vault_floor_01.tres" id="1_ctlqv"]
-[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/Materials/Vault/vault_trim.tres" id="2_y3ccv"]
-[ext_resource type="Material" uid="uid://cwinmwh6repgg" path="res://assets/Materials/Misc/light_glass.tres" id="3_rfv7h"]
+[ext_resource type="Material" uid="uid://ba5h62h418g4a" path="res://assets/materials/vault/vault_floor_01.tres" id="1_ctlqv"]
+[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/materials/vault/vault_trim.tres" id="2_y3ccv"]
+[ext_resource type="Material" uid="uid://cwinmwh6repgg" path="res://assets/materials/misc/light_glass.tres" id="3_rfv7h"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ctlqv"]
 _surfaces = [{
@@ -103,7 +103,6 @@ sides = 10
 material = ExtResource("3_rfv7h")
 
 [node name="LightSwitch" type="CSGCylinder3D" parent="." unique_id=1488151019]
-unique_name_in_owner = true
 transform = Transform3D(0.99999994, 0, 0, 0, -0.99999994, 8.742277e-08, 0, -8.742277e-08, -0.99999994, 0, 2.6674712, 0)
 radius = 0.175
 height = 0.050000004

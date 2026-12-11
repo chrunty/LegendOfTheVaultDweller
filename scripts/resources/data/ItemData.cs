@@ -13,7 +13,6 @@ public partial class ItemData : Resource
 	[Export] public PackedScene WorldScene { get; private set; } = null;
 	[Export] public PackedScene HeldScene { get; private set; } = null;
 	[Export] public Array<ItemTrait> Traits { get; private set; } = [];
-	[Export] public int MaxStack { get; private set; } = 1;
 	[Export] public float Weight { get; private set; } = 1f;
 	[Export] public float Value { get; private set; } = 10f;
 
@@ -26,5 +25,27 @@ public partial class ItemData : Resource
 				return match;
 		}
 		return null;
+	}
+
+	public bool HasState()
+	{
+		foreach (ItemTrait trait in Traits)
+		{
+			if (trait.HasState)
+				return true;
+		}
+		return false;
+	}
+
+	public ItemState CreateState()
+	{
+		if (!HasState())
+			return null;
+		
+		ItemState state = new();
+		foreach (ItemTrait trait in Traits)
+			trait.InitState(state);
+		
+		return state;
 	}
 }

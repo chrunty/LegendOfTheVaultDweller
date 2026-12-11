@@ -22,15 +22,11 @@ public partial class HealthHitBoxRig : BaseRig
 	private float _currentHealth = 100f;
 
 
-    public override void _Ready()
-	{
-		
-	}
-
 	public void SetHealth(float maxHealth, float currentHealth)
 	{
 		MaxHealth = maxHealth;
 		CurrentHealth = currentHealth;
+		EventBus.Instance.EmitSignal(EventBus.SignalName.HealthUpdated, CurrentHealth, MaxHealth);
 	}
 
 	public void Damage(float damage)
@@ -39,6 +35,7 @@ public partial class HealthHitBoxRig : BaseRig
 			return;
 
 		CurrentHealth -= damage;
+		EventBus.Instance.EmitSignal(EventBus.SignalName.HealthUpdated, CurrentHealth, MaxHealth);
 	}
 
 	public void Heal(float healAmount)
@@ -47,6 +44,7 @@ public partial class HealthHitBoxRig : BaseRig
 			return;
 
 		CurrentHealth += healAmount;
+		EventBus.Instance.EmitSignal(EventBus.SignalName.HealthUpdated, CurrentHealth, MaxHealth);
 	}
 
 	public void Revive(float healthAmount = 1f)
@@ -55,10 +53,12 @@ public partial class HealthHitBoxRig : BaseRig
 			return;
 
 		CurrentHealth = healthAmount;
+		EventBus.Instance.EmitSignal(EventBus.SignalName.HealthUpdated, CurrentHealth, MaxHealth);
 	}
 
 	public void ResetHealth()
 	{
 		CurrentHealth = MaxHealth;
+		EventBus.Instance.EmitSignal(EventBus.SignalName.HealthUpdated, CurrentHealth, MaxHealth);
 	}
 }

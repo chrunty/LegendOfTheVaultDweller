@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d3kbqrtsnnkk4"]
 
 [ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/materials/vault/vault_trim.tres" id="1_aosi4"]
-[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Cutouts/DoorCutouts/vault_door_wide_cutout.tscn" id="1_t1ia2"]
+[ext_resource type="PackedScene" uid="uid://dn404wbjq64ow" path="res://_workshop/tiles/cutouts/door_cutouts/vault_door_wide_cutout.tscn" id="1_t1ia2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8yho6"]
 size = Vector3(2, 0.1, 1)

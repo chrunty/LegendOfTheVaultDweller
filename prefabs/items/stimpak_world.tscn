@@ -10,8 +10,6 @@ height = 0.1647644
 size = Vector3(0.091796875, 0.048828125, 0.021484375)
 
 [node name="StimpakWorld" type="RigidBody3D" unique_id=161160373]
-collision_layer = 4
-collision_mask = 7
 continuous_cd = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1934532630]

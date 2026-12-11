@@ -5,6 +5,10 @@
 [ext_resource type="Material" uid="uid://6madmb27sbsf" path="res://assets/materials/vault/vault_door.tres" id="2_yh2rk"]
 [ext_resource type="Material" uid="uid://ruj84odg7vef" path="res://assets/materials/vault/vault_groove_01.tres" id="3_h6xqu"]
 [ext_resource type="Material" uid="uid://cwinmwh6repgg" path="res://assets/materials/misc/light_glass.tres" id="3_yh2rk"]
+[ext_resource type="Script" uid="uid://dmsqn0llp8vqf" path="res://scripts/scene_tools/ShootableLight.cs" id="6_3v20c"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3v20c"]
+points = PackedVector3Array(-0.61666673, 2.6121502, -0.19999999, 0.50865144, 3.1132476, 0.00555557, 0.7111111, 2.7477617, 0.27222222, -0.7111111, 2.7477617, 0.27222222, 0.66859955, 2.6499999, -0.24516924, -0.40910223, 3.1043553, -0.11719432, 0.63878906, 2.6032999, 0.19717225, -0.42210042, 3.1255221, 0.13883668, -0.7111111, 2.7477617, -0.26111108, 0.7111111, 2.7477617, -0.26111108, -0.63878906, 2.6032999, 0.19717225, 0.42210042, 3.1255221, 0.13883668, 0.4075947, 3.1034505, -0.11674199, -0.5076032, 3.1127234, -0.0155669525, 0.61666673, 2.6121502, -0.19999999, -0.6518519, 2.6552315, 0.25, -0.66859955, 2.6499999, -0.24516924, 0.6518519, 2.6552315, 0.25, 0.4874233, 3.1131892, -0.05802787, -0.48936015, 3.1141999, -0.058280528, -0.48507357, 3.1119633, 0.06878294, -0.45551768, 3.1073728, -0.097977065, 0.45383912, 3.106457, -0.09759555, 0.4826067, 3.110676, 0.068461396, -0.5026125, 3.1102273, 0.026421204, 0.5050473, 3.111445, -0.015460595)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_j1tit"]
 _surfaces = [{
@@ -54,12 +58,12 @@ _surfaces = [{
 "vertex_data": PackedByteArray("mpkpv2acJkDNzEy+mpkpv5rPKUDNzEy+mpkpv2acJkDNzEw+mpkpv2acJkDNzEy+mpkpP2acJkDNzEy+mpkpv5rPKUDNzEy+mpkpv2acJkDNzEy+mpkpv2acJkDNzEw+mpkpP2acJkDNzEy+mpkpv5rPKUDNzEy+mpkpv5rPKUDNzEw+mpkpv2acJkDNzEw+mpkpv5rPKUDNzEy+mpkpP5rPKUDNzEw+mpkpv5rPKUDNzEw+mpkpv2acJkDNzEw+mpkpv5rPKUDNzEw+mpkpP5rPKUDNzEw+mpkpv5rPKUDNzEy+mpkpP2acJkDNzEy+mpkpP5rPKUDNzEy+mpkpv5rPKUDNzEy+mpkpP5rPKUDNzEy+mpkpP5rPKUDNzEw+mpkpP2acJkDNzEy+mpkpP5rPKUDNzEw+mpkpP5rPKUDNzEy+mpkpv2acJkDNzEw+mpkpP2acJkDNzEw+mpkpP2acJkDNzEy+mpkpv2acJkDNzEw+mpkpP5rPKUDNzEw+mpkpP2acJkDNzEw+mpkpP2acJkDNzEy+mpkpP2acJkDNzEw+mpkpP5rPKUDNzEw+AAD/f/9//n8AAP9//3/+fwAA/3//f/5//////wAA/z//////AAD/P/////8AAP8//38AAP//AAD/fwAA//8AAP9/AAD//wAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//////AAD/f/////8AAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5//38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/////f/9//n////9//3/+f////3//f/5/")
 }]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yh2rk"]
+albedo_color = Color(0, 0, 0, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tn63p"]
 transparency = 1
 albedo_color = Color(1, 1, 1, 0.15686275)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yh2rk"]
-albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q2bgm"]
 albedo_color = Color(0.92288375, 0.9276447, 0.5424747, 1)
@@ -67,101 +71,105 @@ emission_enabled = true
 emission = Color(0.8921653, 0.8442485, 0.61122257, 1)
 emission_energy_multiplier = 2.08
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3v20c"]
-points = PackedVector3Array(-0.61666673, 2.6121502, -0.19999999, 0.50865144, 3.1132476, 0.00555557, 0.7111111, 2.7477617, 0.27222222, -0.7111111, 2.7477617, 0.27222222, 0.66859955, 2.6499999, -0.24516924, -0.40910223, 3.1043553, -0.11719432, 0.63878906, 2.6032999, 0.19717225, -0.42210042, 3.1255221, 0.13883668, -0.7111111, 2.7477617, -0.26111108, 0.7111111, 2.7477617, -0.26111108, -0.63878906, 2.6032999, 0.19717225, 0.42210042, 3.1255221, 0.13883668, 0.4075947, 3.1034505, -0.11674199, -0.5076032, 3.1127234, -0.0155669525, 0.61666673, 2.6121502, -0.19999999, -0.6518519, 2.6552315, 0.25, -0.66859955, 2.6499999, -0.24516924, 0.6518519, 2.6552315, 0.25, 0.4874233, 3.1131892, -0.05802787, -0.48936015, 3.1141999, -0.058280528, -0.48507357, 3.1119633, 0.06878294, -0.45551768, 3.1073728, -0.097977065, 0.45383912, 3.106457, -0.09759555, 0.4826067, 3.110676, 0.068461396, -0.5026125, 3.1102273, 0.026421204, 0.5050473, 3.111445, -0.015460595)
+[node name="VaultCeilingLight01" type="StaticBody3D" unique_id=1539636808 node_paths=PackedStringArray("lights")]
+script = ExtResource("6_3v20c")
+lights = [NodePath("Lights")]
 
-[node name="VaultCeilingLight01" type="MeshInstance3D" unique_id=1148868702]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=974251372]
+shape = SubResource("ConvexPolygonShape3D_3v20c")
+
+[node name="VaultCeilingLight01Mesh" type="MeshInstance3D" parent="." unique_id=1148868702]
 mesh = SubResource("ArrayMesh_j1tit")
 
-[node name="_DebugFacingDirection" type="CSGCylinder3D" parent="." unique_id=335784415]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
-height = 0.12452344
-sides = 4
-material = SubResource("StandardMaterial3D_tn63p")
-
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="_DebugFacingDirection" unique_id=825872314]
-operation = 2
-radius = 0.4
-height = 0.5
-sides = 4
-material = SubResource("StandardMaterial3D_tn63p")
-
-[node name="VaultLight" type="CSGCombiner3D" parent="." unique_id=1885169181]
+[node name="VaultCeilingLight01CSGShape" type="CSGCombiner3D" parent="VaultCeilingLight01Mesh" unique_id=1885169181]
 visible = false
 
-[node name="CSGBox3D" type="CSGBox3D" parent="VaultLight" unique_id=31366805]
+[node name="CSGBox3D" type="CSGBox3D" parent="VaultCeilingLight01Mesh/VaultCeilingLight01CSGShape" unique_id=31366805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6907716, 0)
 size = Vector3(1.4, 0.08154297, 0.5)
 material = ExtResource("1_kw3xl")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="VaultLight/CSGBox3D" unique_id=248682483]
+[node name="CSGBox3D" type="CSGBox3D" parent="VaultCeilingLight01Mesh/VaultCeilingLight01CSGShape/CSGBox3D" unique_id=248682483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049999952, 0)
 size = Vector3(1.325, 0.08154297, 0.425)
 material = ExtResource("2_6m4no")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="VaultLight/CSGBox3D" unique_id=829076159]
+[node name="CSGBox3D2" type="CSGBox3D" parent="VaultCeilingLight01Mesh/VaultCeilingLight01CSGShape/CSGBox3D" unique_id=829076159]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07500005, 0)
 operation = 2
 size = Vector3(1.35, 0.08154297, 0.425)
 material = ExtResource("2_6m4no")
 
-[node name="CSGBox3D2" type="CSGCylinder3D" parent="VaultLight" unique_id=553010205]
+[node name="CSGBox3D2" type="CSGCylinder3D" parent="VaultCeilingLight01Mesh/VaultCeilingLight01CSGShape" unique_id=553010205]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3888198, 2.8639374, -0.00058728456)
 radius = 0.1
 height = 0.35000002
 material = ExtResource("2_yh2rk")
 
-[node name="CSGBox3D2" type="CSGCylinder3D" parent="VaultLight/CSGBox3D2" unique_id=468094465]
+[node name="CSGBox3D2" type="CSGCylinder3D" parent="VaultCeilingLight01Mesh/VaultCeilingLight01CSGShape/CSGBox3D2" unique_id=468094465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17514658, 0)
 radius = 0.125
 height = 0.15029298
 material = ExtResource("3_h6xqu")
 
-[node name="CSGBox3D3" type="CSGCylinder3D" parent="VaultLight/CSGBox3D2" unique_id=202441096]
+[node name="CSGBox3D3" type="CSGCylinder3D" parent="VaultCeilingLight01Mesh/VaultCeilingLight01CSGShape/CSGBox3D2" unique_id=202441096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08749986, 0)
 radius = 0.125
 height = 0.07500001
 material = ExtResource("3_h6xqu")
 
-[node name="CSGBox3D3" type="CSGCylinder3D" parent="VaultLight" unique_id=996295127]
+[node name="CSGBox3D3" type="CSGCylinder3D" parent="VaultCeilingLight01Mesh/VaultCeilingLight01CSGShape" unique_id=996295127]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38618016, 2.8639374, -0.00058728456)
 radius = 0.1
 height = 0.35000002
 material = ExtResource("2_yh2rk")
 
-[node name="CSGBox3D2" type="CSGCylinder3D" parent="VaultLight/CSGBox3D3" unique_id=21612046]
+[node name="CSGBox3D2" type="CSGCylinder3D" parent="VaultCeilingLight01Mesh/VaultCeilingLight01CSGShape/CSGBox3D3" unique_id=21612046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17514658, 0)
 radius = 0.125
 height = 0.15029298
 material = ExtResource("3_h6xqu")
 
-[node name="CSGBox3D3" type="CSGCylinder3D" parent="VaultLight/CSGBox3D3" unique_id=981515942]
+[node name="CSGBox3D3" type="CSGCylinder3D" parent="VaultCeilingLight01Mesh/VaultCeilingLight01CSGShape/CSGBox3D3" unique_id=981515942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08749986, 0)
 radius = 0.125
 height = 0.07500001
 material = ExtResource("3_h6xqu")
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="VaultLight" unique_id=1723232103]
+[node name="CSGBox3D5" type="CSGBox3D" parent="VaultCeilingLight01Mesh/VaultCeilingLight01CSGShape" unique_id=1723232103]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.628296, 0)
 size = Vector3(1.325, 0.05, 0.4)
 material = ExtResource("3_yh2rk")
 
-[node name="LightBulbs" type="Node3D" parent="." unique_id=1182883846]
+[node name="LightBulbs" type="Node3D" parent="VaultCeilingLight01Mesh" unique_id=1182883846]
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="LightBulbs" unique_id=1198266243]
+[node name="CSGBox3D6" type="CSGBox3D" parent="VaultCeilingLight01Mesh/LightBulbs" unique_id=1198266243]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.640796, 0.125)
 size = Vector3(1.275, 0.045849606, 0.075)
 material = SubResource("StandardMaterial3D_yh2rk")
 
-[node name="CSGBox3D7" type="CSGBox3D" parent="LightBulbs" unique_id=1770041593]
+[node name="CSGBox3D7" type="CSGBox3D" parent="VaultCeilingLight01Mesh/LightBulbs" unique_id=1770041593]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.640796, -0.125)
 size = Vector3(1.275, 0.045849606, 0.075)
 material = SubResource("StandardMaterial3D_yh2rk")
 
-[node name="CSGBox3D8" type="CSGBox3D" parent="LightBulbs" unique_id=680699060]
+[node name="CSGBox3D8" type="CSGBox3D" parent="VaultCeilingLight01Mesh/LightBulbs" unique_id=680699060]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.640796, 0)
 size = Vector3(1.275, 0.045849606, 0.075)
 material = SubResource("StandardMaterial3D_yh2rk")
+
+[node name="_DebugFacingDirection" type="CSGCylinder3D" parent="VaultCeilingLight01Mesh" unique_id=335784415]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+height = 0.12452344
+sides = 4
+material = SubResource("StandardMaterial3D_tn63p")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="VaultCeilingLight01Mesh/_DebugFacingDirection" unique_id=825872314]
+operation = 2
+radius = 0.4
+height = 0.5
+sides = 4
+material = SubResource("StandardMaterial3D_tn63p")
 
 [node name="Lights" type="CSGBox3D" parent="." unique_id=933607656]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.640796, 0)
@@ -191,8 +199,3 @@ distance_fade_enabled = true
 distance_fade_begin = 30.0
 distance_fade_shadow = 20.0
 omni_range = 4.25
-
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1539636808]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=974251372]
-shape = SubResource("ConvexPolygonShape3D_3v20c")

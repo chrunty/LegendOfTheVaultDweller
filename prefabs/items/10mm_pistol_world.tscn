@@ -16,8 +16,6 @@ height = 0.09033203
 radius = 0.048828125
 
 [node name="10mmPistolWorld" type="RigidBody3D" unique_id=465071229]
-collision_layer = 4
-collision_mask = 7
 
 [node name="Mesh" type="Node3D" parent="." unique_id=891329639]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.051490694)

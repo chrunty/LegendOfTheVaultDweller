@@ -9,69 +9,57 @@ public partial class AnimationCog : BaseCog
 	[ExportGroup("Optional Components")]
 	[Export] private Node3D[] toggleNodeVisiblity;
 
-	public bool IsAnimationPlaying { get { return animationPlayer.IsPlaying(); } }
+	public bool IsAnimationPlaying => animationPlayer.IsPlaying();
 
 	[Signal] public delegate void AnimationFinishedEventHandler(string animationName);
 
 
+
 	public override void _Ready()
 	{
-		if (animationPlayer != null)
-		{
-			animationPlayer.AnimationFinished += OnAnimationFinished;
-		}
+		if (animationPlayer == null)
+			return;
+		
+		animationPlayer.AnimationFinished += OnAnimationFinished;
 	}
 
 	public void PlayAnimation(string animationName, bool backwards = false)
 	{
-		if (animationPlayer != null)
-		{
-			if (backwards)
-			{
-				animationPlayer.PlayBackwards(animationName);
-			}
-			else
-			{
-				animationPlayer.Play(animationName);
-			}
-		}
+		if (animationPlayer == null)
+			return;
+		
+		if (backwards)
+			animationPlayer.PlayBackwards(animationName);
+		else
+			animationPlayer.Play(animationName);
 	}
 
 	public void ToggleAnimationLoop(string animationName, bool loop)
 	{
-		if (animationPlayer != null)
+		if (animationPlayer == null)
+			return;
+		
+		Animation animation = animationPlayer.GetAnimation(animationName);
+		if (animation != null)
 		{
-			Animation animation = animationPlayer.GetAnimation(animationName);
-			if (animation != null)
-			{
-				if (loop)
-				{
-					animation.LoopMode = Animation.LoopModeEnum.Linear;
-				}
-				else
-				{
-					animation.LoopMode = Animation.LoopModeEnum.None;
-				}
-			}
+			if (loop)
+				animation.LoopMode = Animation.LoopModeEnum.Linear;
+			else
+				animation.LoopMode = Animation.LoopModeEnum.None;
 		}
 	}
 
 	public void ToggleVisibleNodes(bool visible)
 	{
-		if (toggleNodeVisiblity != null)
+		if (toggleNodeVisiblity == null)
+			return;
+
+		foreach (Node3D node in toggleNodeVisiblity)
 		{
-			foreach (Node3D node in toggleNodeVisiblity)
-			{
-				if (node != null)
-				{
-					node.Visible = visible;
-				}
-			}
+			if (node != null)
+				node.Visible = visible;
 		}
 	}
 
-	private void OnAnimationFinished(StringName animationName)
-	{
-		EmitSignal(SignalName.AnimationFinished, animationName);
-	}
+	private void OnAnimationFinished(StringName animationName) => EmitSignal(SignalName.AnimationFinished, animationName);
 }

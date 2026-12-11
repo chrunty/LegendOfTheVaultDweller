@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://citcsjvtq5k3o"]
 
-[ext_resource type="Material" uid="uid://ciayrhbbjknoq" path="res://assets/Materials/Misc/computer_case.tres" id="1_txfi3"]
-[ext_resource type="Material" uid="uid://c4icvw2mecnyh" path="res://assets/Shaders/crt_feed.tres" id="2_1tc5v"]
-[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/Materials/Vault/vault_trim.tres" id="3_4h6vi"]
-[ext_resource type="Material" uid="uid://6madmb27sbsf" path="res://assets/Materials/Vault/vault_door.tres" id="4_txfi3"]
+[ext_resource type="Material" uid="uid://ciayrhbbjknoq" path="res://assets/materials/misc/computer_case.tres" id="1_txfi3"]
+[ext_resource type="Material" uid="uid://c4icvw2mecnyh" path="res://assets/shaders/crt_feed.tres" id="2_1tc5v"]
+[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/materials/vault/vault_trim.tres" id="3_4h6vi"]
+[ext_resource type="Material" uid="uid://6madmb27sbsf" path="res://assets/materials/vault/vault_door.tres" id="4_txfi3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_37gc3"]
 albedo_color = Color(1, 0, 0, 1)
@@ -327,3 +327,21 @@ material = ExtResource("3_4h6vi")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=450699091]
 shape = SubResource("ConvexPolygonShape3D_txfi3")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2030985438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.085006e-09, 1.634768, -0.040954337)
+light_color = Color(0.73, 1, 0.73, 1)
+light_energy = 0.081
+shadow_enabled = true
+shadow_opacity = 0.9
+shadow_blur = 1.5
+omni_range = 0.7679957
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=983104587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.085006e-09, 0.92125726, -0.2472683)
+light_color = Color(1, 0.73, 0.73, 1)
+light_energy = 0.06
+shadow_enabled = true
+shadow_opacity = 0.9
+shadow_blur = 1.5
+omni_range = 0.5

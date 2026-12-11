@@ -2,8 +2,8 @@
 
 [ext_resource type="Material" uid="uid://c2wlqt8r8ug5p" path="res://assets/materials/vault/vault_wall_01.tres" id="4_bgh0x"]
 [ext_resource type="Material" uid="uid://ruj84odg7vef" path="res://assets/materials/vault/vault_groove_01.tres" id="5_bg0po"]
-[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Cutouts/WindowTrims/vault_window_cap_trim.tscn" id="6_irpva"]
-[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Cutouts/WindowCutouts/vault_window_cap_cutout.tscn" id="7_b06ik"]
+[ext_resource type="PackedScene" uid="uid://0a1g2m4nugqm" path="res://_workshop/tiles/cutouts/window_trims/vault_window_cap_trim.tscn" id="6_irpva"]
+[ext_resource type="PackedScene" uid="uid://dbuq73oaxifet" path="res://_workshop/tiles/cutouts/window_cutouts/vault_window_cap_cutout.tscn" id="7_b06ik"]
 [ext_resource type="Material" uid="uid://wscunjk6gc5m" path="res://assets/materials/misc/glass.tres" id="8_7lajj"]
 [ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/materials/vault/vault_trim.tres" id="9_1ypmj"]
 

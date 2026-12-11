@@ -27,11 +27,11 @@ public partial class InventoryUi : Control
 		if (itemUiSlot == null)
 			return;
 
-		foreach (ItemData item in inventory.Contents.Items.Keys)
+		foreach (ItemStack stack in inventory.Contents.Stacks)
 		{
 			InventoryUiItemSlot slot = itemUiSlot.Instantiate<InventoryUiItemSlot>();
 			itemSlotContainer.AddChild(slot);
-			slot.UpdateDisplay(item, inventory.Contents.Items[item]);
+			slot.UpdateDisplay(stack.Item, stack.Count);
 		}
 	}
 

@@ -5,6 +5,8 @@ public partial class HeadRig : BaseRig
 {
 	[Export] private Skeleton3D skeleton;
 	[Export] private StringName boneName = "Socket_Camera";
+
+	[ExportGroup("Camera bob settings")]
 	[Export] private Vector3 bobTolerance = new(0.04f, 0.05f, 0.04f);
 	[Export(PropertyHint.Range, "1.0, 40.0, 0.5")] private float followSpeed = 12.0f;
 	[Export(PropertyHint.Range, "0.1, 10.0, 0.1")] private float recenterSpeed = 2.0f;

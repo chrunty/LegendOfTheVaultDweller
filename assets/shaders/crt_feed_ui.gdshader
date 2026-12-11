@@ -1,78 +1,105 @@
 // crt_feed_ui.gdshader
-// CanvasItem (2D / UI) port of crt_feed.gdshader.
-// Assign via a ShaderMaterial to a ColorRect, Panel, TextureRect,
-// SubViewportContainer, etc.
+// CRT screen effect for UI. Usually laid over existing UI (Source Mode 2)
+// so the panels, text and icons underneath look like they're on a curved
+// phosphor monitor.
 //
-// Distortion and scanlines are measured in screen pixels rather than UV,
-// so the same settings look the same on any size of panel.
+// Assign via a ShaderMaterial to a ColorRect or Panel sized to the screen
+// opening. With more than one overlay on screen, put a BackBufferCopy
+// (Copy Mode: Viewport) directly before each overlay, or later overlays
+// read a stale copy of the screen.
+//
+// Distances are in screen pixels, so the same settings look the same on
+// any size of panel.
 shader_type canvas_item;
 render_mode unshaded;
 
-// Where the image comes from:
+uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear;
+
+// --- Source ----------------------------------------------------------------
+group_uniforms Source;
+// Where the picture comes from:
 //   0 = Feed Texture  — samples feed_texture (e.g. a camera ViewportTexture).
 //   1 = Node Texture  — samples the node's own texture (TextureRect,
 //                       SubViewportContainer, Panel with a StyleBoxTexture).
-//   2 = Screen Behind — samples whatever is already drawn underneath this
-//                       node, for a CRT overlay on top of existing UI.
-//                       With more than one overlay on screen, put a
-//                       BackBufferCopy (Copy Mode: Viewport) directly before
-//                       each overlay, or later overlays read a stale copy.
+//   2 = Screen Behind — samples whatever is already drawn underneath.
 uniform int   source_mode : hint_range(0, 2) = 2;
 uniform sampler2D feed_texture : source_color;
-uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear;
-
-// The 3D shader does its maths in linear space, and Godot converts to sRGB
-// on output. 2D draws in sRGB, so this converts in and out to match.
+// Does the colour maths in linear space, the same way the 3D shader does.
 // Turn OFF if Project Settings > Rendering > Viewport > HDR 2D is enabled.
 uniform bool  match_3d_color = true;
+group_uniforms;
 
+// --- Colour ----------------------------------------------------------------
+group_uniforms Colour;
+// In percent. 100 = original colour, 0 = black and white, above 100 = boosted.
+uniform float saturation           : hint_range(0.0, 200.0, 1.0) = 100.0;
+// Phosphor colour. Recolours what's underneath by brightness: dark areas stay
+// dark, and only the lit parts (text, icons, highlights) take this colour.
+// A pixel the same brightness as this colour comes out as exactly this colour.
+uniform vec3  tint_color : source_color                       = vec3(0.443, 0.780, 0.306);
+// 0 = original colours, 1 = everything in the tint colour
+uniform float tint_amount          : hint_range(0.0, 1.0)    = 0.5;
+// Overall brightness of the screen. 1.0 = unchanged.
+uniform float brightness           : hint_range(0.0, 2.0)    = 1.0;
 // 1.0 = fully opaque, 0.0 = invisible.
-uniform float opacity             : hint_range(0.0, 1.0)    = 1.0;
+uniform float opacity              : hint_range(0.0, 1.0)    = 1.0;
 // ON: also multiply by the node's own alpha (bg_color alpha, rounded corners).
 uniform bool  use_node_alpha = false;
+group_uniforms;
+
+// --- Screen shape ----------------------------------------------------------
+group_uniforms Shape;
+// Bulge of the glass. 0 = flat. The middle magnifies slightly and the
+// corners fall away, like a curved CRT tube.
+uniform float curvature            : hint_range(0.0, 1.0)    = 0.15;
+// Rounded corners of the visible screen, in pixels. Match your bezel.
+uniform float corner_radius_px     : hint_range(0.0, 100.0)  = 20.0;
+// How wide the fade to transparent is at the screen's border, in pixels
+uniform float edge_softness_px     : hint_range(0.5, 30.0)   = 3.0;
+// Darkening toward the edges of the glass. 0 = off.
+uniform float vignette_strength    : hint_range(0.0, 1.0)    = 0.2;
+group_uniforms;
+
+// --- Scanlines -------------------------------------------------------------
+group_uniforms Scanlines;
+uniform float scanline_strength    : hint_range(0.0, 1.0)    = 0.253;
+// Distance between scanlines, in pixels
+uniform float scanline_spacing_px  : hint_range(2.0, 12.0)   = 5.8;
+group_uniforms;
+
+// --- Rolling band ----------------------------------------------------------
+group_uniforms Roll;
+uniform float roll_speed           : hint_range(0.0, 2.0)    = 0.023;
+// Fraction of the panel height the rolling band covers
+uniform float roll_band_width      : hint_range(0.0, 0.5)    = 0.478;
+// How far the band pushes the picture down, in pixels
+uniform float roll_displacement_px : hint_range(0.0, 40.0)   = 0.6;
+// 1.0 = no change, above brightens the band, below darkens it
+uniform float roll_brightness      : hint_range(0.0, 2.0)    = 1.267;
+// Max sideways wobble inside the band, in pixels
+uniform float lateral_drift_px     : hint_range(0.0, 10.0)   = 1.0;
+group_uniforms;
+
+// --- Noise -----------------------------------------------------------------
+group_uniforms Noise;
+uniform float grain_strength       : hint_range(0.0, 0.3)    = 0.002;
+uniform float flicker_speed        : hint_range(0.0, 20.0)   = 0.102;
+uniform float flicker_strength     : hint_range(0.0, 0.3)    = 0.013;
+// Max sideways jump of the occasional glitch line, in pixels (0 = off)
+uniform float glitch_offset_px     : hint_range(0.0, 40.0)   = 10.0;
+group_uniforms;
 
 // --- Per-panel randomness --------------------------------------------------
+group_uniforms Variation;
 // Keeps panels that share this material from running in lockstep. Each panel
 // gets its own seed from where it sits on screen, then starts its effects at
 // a different moment, runs them at a slightly different speed, and gets
 // slightly different strengths.
 // 0 = every panel identical. 1 = up to ±10% speed and ±20% strength.
 uniform float variation            : hint_range(0.0, 1.0)    = 0.3;
+group_uniforms;
 
-// --- Screen shape ----------------------------------------------------------
-// Bulge of the glass. 0 = flat. The middle magnifies slightly and the
-// corners fall away, like a curved CRT tube.
-uniform float curvature            : hint_range(0.0, 1.0)    = 0.15;
-// Rounded corners of the visible screen, in pixels — match your bezel
-uniform float corner_radius_px     : hint_range(0.0, 100.0)  = 20.0;
-// How wide the fade to transparent is at the screen's border, in pixels
-uniform float edge_softness_px     : hint_range(0.5, 30.0)   = 3.0;
-// Darkening toward the edges of the glass. 0 = off.
-uniform float vignette_strength    : hint_range(0.0, 1.0)    = 0.2;
-
-// --- Signal ----------------------------------------------------------------
-uniform float grain_strength       : hint_range(0.0, 0.3)    = 0.002;
-uniform float flicker_speed        : hint_range(0.0, 20.0)   = 0.102;
-uniform float flicker_strength     : hint_range(0.0, 0.3)    = 0.013;
-uniform bool  black_and_white                                 = false;
-uniform float roll_speed           : hint_range(0.0, 2.0)    = 0.002;
-// Fraction of the panel height the rolling band covers
-uniform float roll_band_width      : hint_range(0.0, 0.5)    = 0.478;
-// How far the band pushes the image down, in pixels
-uniform float roll_displacement_px : hint_range(0.0, 40.0)   = 0.6;
-// 1.0 = no change, above brightens the band, below darkens it
-uniform float roll_brightness      : hint_range(0.0, 2.0)    = 1.267;
-// Max sideways wobble inside the band, in pixels
-uniform float lateral_drift_px     : hint_range(0.0, 10.0)   = 1.0;
-// Max sideways jump of the occasional glitch line, in pixels (0 = off)
-uniform float glitch_offset_px     : hint_range(0.0, 40.0)   = 10.0;
-uniform vec3  overlay_tint                                    = vec3(0.002, 0.009, 0.005);
-uniform float overlay_strength     : hint_range(0.0, 1.0)    = 1.0;
-// Note: at 0.0 the overlay tint and strength have no effect
-uniform float screen_darkness      : hint_range(0.0, 1.0)    = 0.0;
-uniform float scanline_strength    : hint_range(0.0, 1.0)    = 0.253;
-// Distance between scanlines, in pixels
-uniform float scanline_spacing_px  : hint_range(2.0, 12.0)   = 5.8;
+const vec3 LUMA = vec3(0.299, 0.587, 0.114);
 
 // One random value per panel, the same for every pixel of that panel
 varying flat float v_seed;
@@ -178,7 +205,7 @@ void fragment() {
     drift_px = clamp(drift_px, -drift_amt, drift_amt);
     uv.x += drift_px / px_size.x;
 
-    // Vertical displacement — wrap with fract so the image loops cleanly
+    // Vertical displacement — wrap with fract so the picture loops cleanly
     // instead of freezing at the top/bottom edge
     float disp_noise = noise(t * 0.5 + 3.3) * 0.5 + 0.75;
     uv.y = fract(uv.y + band_influence * disp_amt * disp_noise / px_size.y);
@@ -213,14 +240,13 @@ void fragment() {
         color.rgb = srgb_to_linear(color.rgb);
     }
 
-    // Black and white
-    if (black_and_white) {
-        float luma = dot(color.rgb, vec3(0.299, 0.587, 0.114));
-        color.rgb  = vec3(luma);
-    }
+    // Saturation — blend between greyscale and the original colour,
+    // or push past it when above 100%
+    float luma = dot(color.rgb, LUMA);
+    color.rgb  = max(mix(vec3(luma), color.rgb, saturation * 0.01), 0.0);
 
     // Scanlines — one dark line every scanline_spacing_px pixels, following
-    // the rolled image and the curve of the glass
+    // the rolled picture and the curve of the glass
     float scanline = sin(uv.y * px_size.y * TAU / scanline_spacing_px) * 0.5 + 0.5;
     color.rgb *= 1.0 - scan_amt * scanline;
 
@@ -239,11 +265,16 @@ void fragment() {
     float bright_factor = max(0.0, 1.0 + band_influence * bright_amt * bright_noise);
     color.rgb *= bright_factor;
 
-    // Monitor overlay — lerp toward tint instead of adding, so it
-    // can never compound or blow out across multiple evaluations
-    color.rgb *= (1.0 - screen_darkness);
-    float tint_blend = overlay_strength * screen_darkness;
-    color.rgb = mix(color.rgb, overlay_tint, tint_blend);
+    // Tint — recolour as a single-colour phosphor picture. Done after the
+    // scanlines, grain and roll so they take the tint too. The tint is
+    // scaled by each pixel's brightness, so black stays black and only
+    // the lit parts turn the tint colour.
+    vec3 tint = match_3d_color ? srgb_to_linear(tint_color) : tint_color;
+    tint /= max(dot(tint, LUMA), 0.0001);
+    float lit = dot(max(color.rgb, vec3(0.0)), LUMA);
+    color.rgb = mix(color.rgb, lit * tint, tint_amount);
+
+    color.rgb *= brightness;
 
     // Glass shape — vignette darkens toward the edges
     color.rgb *= vignette;

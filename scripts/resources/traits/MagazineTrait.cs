@@ -8,31 +8,13 @@ public partial class MagazineTrait : ItemTrait
 	[Export] public int MaxAmmo { get; private set; } = 30;
 	[Export] public float ReloadTime { get; private set; } = 2.0f;
 
-	[Export] public AmmoTrait SelectedAmmoTrait { get; private set; } = null;
-	[Export] public int CurrentAmmo { get; private set; } = -1;
 
-
-	public void InitInstance(AmmoTrait type = null, int qty = -1)
+	public override bool HasState => true;
+    public override void InitState(ItemState item)
 	{
-		SetAmmoType(type);
-		SetAmmoQty(qty);
+		item.AmmoInMagazine = 0;
+		item.LoadedAmmo = null;
 	}
 
-	public bool AcceptsAmmo(AmmoTrait ammoType) => AmmoTypes.Contains(ammoType);
-	
-	public void SetAmmoType(AmmoTrait type)
-	{
-		if (type == null)
-			SelectedAmmoTrait = AmmoTypes[0];
-		else
-			SelectedAmmoTrait = type;
-	}
-
-	public void SetAmmoQty(int qty)
-	{
-		if (qty == -1)
-			CurrentAmmo = MaxAmmo;
-		else
-			CurrentAmmo = qty;
-	}
+	public bool AcceptsAmmo(ItemData ammoType) => AmmoTypes.Contains(ammoType.GetTrait<AmmoTrait>());
 }

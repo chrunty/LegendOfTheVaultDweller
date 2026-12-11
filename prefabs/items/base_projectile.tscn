@@ -8,7 +8,7 @@ height = 0.07973633
 
 [node name="BaseProjectile" type="Area3D" unique_id=1463591971 node_paths=PackedStringArray("meshInstance3D", "raycast")]
 collision_layer = 0
-collision_mask = 7
+collision_mask = 281
 monitoring = false
 script = ExtResource("1_yql82")
 meshInstance3D = NodePath("ProjectileMeshInstance")
@@ -24,5 +24,5 @@ shape = SubResource("CapsuleShape3D_f428y")
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=146067347]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
 target_position = Vector3(0, 0, -2)
-collision_mask = 7
+collision_mask = 281
 collide_with_areas = true

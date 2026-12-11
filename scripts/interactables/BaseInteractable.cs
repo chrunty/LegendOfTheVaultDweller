@@ -7,11 +7,13 @@ public partial class BaseInteractable : Node
 	[Export] public string InteractableName { get; private set; }
 	[Export] private Array<ActionPointCog> actionPoints = [];
 	[Export] private Array<BaseRig> rigs = [];
-	[Export] public bool Disabled { get; private set; }
+	[Export] private bool disabled;
+	[Export] private bool singleUse = false;
 
 	private string interactVerb = "Use";
 	private string interactKey = "[E]";
 	private bool busy = false;
+	private bool used = false;
 
 
     public override void _Ready()
@@ -39,9 +41,11 @@ public partial class BaseInteractable : Node
 
 	private void Interact()
 	{
-		if (busy)
+		if (busy || disabled || (singleUse && used))
 			return;
 
+		used = true;
+		
 		DoorRig door = GetRig<DoorRig>();
 		door?.Action();
 
@@ -53,16 +57,30 @@ public partial class BaseInteractable : Node
 			else
 				inventory.OpenInventory();
 		}
+
+		RefreshPrompts();
+	}
+
+	private void RefreshPrompts()
+	{
+		foreach (ActionPointCog point in actionPoints)
+		{
+			if (singleUse && used)
+				point.OverridePrompt("Used", "", "");
+			else
+				point.OverridePrompt(interactVerb, InteractableName, interactKey);
+		}
 	}
 
 	private void ShowPrompt(ActionPointCog point)
 	{
-		if (busy)
+		if (busy || disabled)
 		{
 			point.UpdateVisibility(false);
 			return;
 		}
-		point.OverridePrompt(interactVerb, InteractableName, interactKey);
+		
+		RefreshPrompts();
 		point.UpdateVisibility(true);
 	}
 
@@ -82,7 +100,7 @@ public partial class BaseInteractable : Node
 		DoorRig door = GetRig<DoorRig>();
 		if (door != null)
         {
-            if (door.Open)
+            if (door.DoorState == DoorRig.DoorStates.Open)
 				verb = "Close";
 			else
 				verb = "Open";

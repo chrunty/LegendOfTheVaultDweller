@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://xcj10p83xy8j"]
 
 [ext_resource type="Script" uid="uid://duu2w8yee10dm" path="res://scripts/shared/cogs/AnimationCog.cs" id="1_68sx6"]
-[ext_resource type="PackedScene" uid="uid://bcxphnipijl7a" path="res://_workshop/props/medkit_01_mesh.tscn" id="1_kv7nk"]
-[ext_resource type="PackedScene" uid="uid://yt173qdxdru8" path="res://_workshop/props/medkit_door_01_mesh.tscn" id="2_68sx6"]
+[ext_resource type="PackedScene" uid="uid://bcxphnipijl7a" path="res://_workshop/props/furniture/medkit_01_mesh.tscn" id="1_kv7nk"]
+[ext_resource type="PackedScene" uid="uid://yt173qdxdru8" path="res://_workshop/props/furniture/medkit_door_01_mesh.tscn" id="2_68sx6"]
 
 [sub_resource type="Animation" id="Animation_kv7nk"]
 resource_name = "OPENED"

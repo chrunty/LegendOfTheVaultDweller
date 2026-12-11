@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://c3mgs5xbcwvvy"]
 
-[ext_resource type="Material" uid="uid://6madmb27sbsf" path="res://assets/Materials/Vault/vault_door.tres" id="3_wf3c8"]
-[ext_resource type="Material" uid="uid://c2wlqt8r8ug5p" path="res://assets/Materials/Vault/vault_wall_01.tres" id="4_26j12"]
-[ext_resource type="Material" uid="uid://ruj84odg7vef" path="res://assets/Materials/Vault/vault_groove_01.tres" id="5_57krm"]
+[ext_resource type="Material" uid="uid://6madmb27sbsf" path="res://assets/materials/vault/vault_door.tres" id="3_wf3c8"]
+[ext_resource type="Material" uid="uid://c2wlqt8r8ug5p" path="res://assets/materials/vault/vault_wall_01.tres" id="4_26j12"]
+[ext_resource type="Material" uid="uid://ruj84odg7vef" path="res://assets/materials/vault/vault_groove_01.tres" id="5_57krm"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_wf3c8"]
 _surfaces = [{

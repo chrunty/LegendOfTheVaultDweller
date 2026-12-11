@@ -5,31 +5,37 @@ public partial class ConditionTrait : ItemTrait
 {
 	[Export] public float MaxCondition { get; private set; } = 100;
 	
-	public float CurrentCondition { get; private set; } = -1;
-	public bool IsBroken { get; private set; } = false;
+	
+	public override bool HasState => true;
+    public override void InitState(ItemState item) => item.Condition = MaxCondition;
 
-
-	public void InitInstance(float cnd = -1) => SetCurrentCondition(cnd);
-
-	public void SetCurrentCondition(float cnd)
+	public void SetCondition(ItemState item, float cnd)
 	{
-		if (cnd == -1)
-			CurrentCondition = MaxCondition;
-		else
-			CurrentCondition = cnd;
+		if (cnd <= 0 || cnd > MaxCondition)
+			item.Condition = MaxCondition;
+		else if (cnd > 0 || cnd <= MaxCondition)
+			item.Condition = cnd;
 	}
 
-	public void Damage(float amount)
+	public void Damage(ItemState item, float amount)
 	{
-		CurrentCondition -= amount;
-		if (CurrentCondition <= 0)
-			IsBroken = true;
+		if (item.Condition == 0)
+			return;
+
+		item.Condition -= amount;
+		if (item.Condition < 0)
+			item.Condition = 0;
 	}
 
-	public void Repair(float amount)
+	public void Repair(ItemState item, float amount)
 	{
-		CurrentCondition += amount;
-		if (CurrentCondition > MaxCondition)
-			CurrentCondition = MaxCondition;
+		if (item.Condition == MaxCondition)
+			return;
+
+		item.Condition += amount;
+		if (item.Condition > MaxCondition)
+			item.Condition = MaxCondition;
 	}
+
+	public bool IsBroken(ItemState item) => item.Condition == 0;
 }

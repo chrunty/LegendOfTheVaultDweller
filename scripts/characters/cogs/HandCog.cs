@@ -36,7 +36,7 @@ public partial class HandCog : Marker3D
 		if (HeldItemData != null)
 		{
 			InstantiateHeldItem();
-			HolsterItem();		
+			HolsterItem();
 		}
 	}
 
@@ -171,8 +171,11 @@ public partial class HandCog : Marker3D
 			rigidBody3D.Freeze = true;
 		}
 
-		AddChild(heldItemNode);
-		initialHeldItemTransform = heldItemNode.Transform;
+		if (heldItemNode != null)
+		{
+			AddChild(heldItemNode);
+			initialHeldItemTransform = heldItemNode.Transform;
+		}
 	}
 
 	private Vector3 GetTarget()

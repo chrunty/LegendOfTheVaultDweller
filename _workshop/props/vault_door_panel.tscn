@@ -1,13 +1,13 @@
 [gd_scene format=4 uid="uid://mvj44a7gm3vc"]
 
-[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/Materials/Vault/vault_trim.tres" id="1_lhcuu"]
-[ext_resource type="Material" uid="uid://ciayrhbbjknoq" path="res://assets/Materials/Misc/computer_case.tres" id="2_ye7tk"]
-[ext_resource type="Texture2D" uid="uid://ch5iv30qqys4p" path="res://assets/Materials/Textures/vault_wall_01/vault_wall_01_Diffuse.png" id="3_hckl8"]
-[ext_resource type="Texture2D" uid="uid://cyln627dwjhq4" path="res://assets/Materials/Textures/vault_wall_01/vault_wall_01_AO.png" id="4_lju27"]
-[ext_resource type="Texture2D" uid="uid://1vh3jx2trk6s" path="res://assets/Materials/Textures/vault_wall_01/vault_wall_01_Displacement.exr" id="5_4kdut"]
-[ext_resource type="Texture2D" uid="uid://dqlyvtdpkxmtn" path="res://assets/Materials/Textures/vault_wall_01/vault_wall_01_Specular.png" id="6_lgkk4"]
-[ext_resource type="Texture2D" uid="uid://b143tn3k25kvt" path="res://assets/Materials/Textures/vault_wall_01/vault_wall_01_Normal.png" id="7_jhdat"]
-[ext_resource type="Texture2D" uid="uid://cyfqetmlxqvgj" path="res://assets/Materials/Textures/vault_wall_01/vault_wall_01_Roughness.png" id="8_j7r2y"]
+[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/materials/vault/vault_trim.tres" id="1_lhcuu"]
+[ext_resource type="Material" uid="uid://ciayrhbbjknoq" path="res://assets/materials/misc/computer_case.tres" id="2_ye7tk"]
+[ext_resource type="Texture2D" uid="uid://ch5iv30qqys4p" path="res://assets/materials/textures/vault_wall_01/vault_wall_01_Diffuse.png" id="3_hckl8"]
+[ext_resource type="Texture2D" uid="uid://cyln627dwjhq4" path="res://assets/materials/textures/vault_wall_01/vault_wall_01_AO.png" id="4_lju27"]
+[ext_resource type="Texture2D" uid="uid://1vh3jx2trk6s" path="res://assets/materials/textures/vault_wall_01/vault_wall_01_Displacement.exr" id="5_4kdut"]
+[ext_resource type="Texture2D" uid="uid://dqlyvtdpkxmtn" path="res://assets/materials/textures/vault_wall_01/vault_wall_01_Specular.png" id="6_lgkk4"]
+[ext_resource type="Texture2D" uid="uid://b143tn3k25kvt" path="res://assets/materials/textures/vault_wall_01/vault_wall_01_Normal.png" id="7_jhdat"]
+[ext_resource type="Texture2D" uid="uid://cyfqetmlxqvgj" path="res://assets/materials/textures/vault_wall_01/vault_wall_01_Roughness.png" id="8_j7r2y"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6tjlq"]
 albedo_color = Color(1, 0.45241642, 0.38395938, 1)

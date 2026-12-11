@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://5fk3c2be01uf"]
 
-[ext_resource type="Material" uid="uid://6madmb27sbsf" path="res://assets/Materials/Vault/vault_door.tres" id="1_3rw83"]
-[ext_resource type="Material" uid="uid://c4icvw2mecnyh" path="res://assets/Shaders/crt_feed.tres" id="2_12m4e"]
-[ext_resource type="Material" uid="uid://ciayrhbbjknoq" path="res://assets/Materials/Misc/computer_case.tres" id="3_fs2dt"]
-[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/Materials/Vault/vault_trim.tres" id="4_qnujo"]
+[ext_resource type="Material" uid="uid://6madmb27sbsf" path="res://assets/materials/vault/vault_door.tres" id="1_3rw83"]
+[ext_resource type="Material" uid="uid://c4icvw2mecnyh" path="res://assets/shaders/crt_feed.tres" id="2_12m4e"]
+[ext_resource type="Material" uid="uid://ciayrhbbjknoq" path="res://assets/materials/misc/computer_case.tres" id="3_fs2dt"]
+[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/materials/vault/vault_trim.tres" id="4_qnujo"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fs2dt"]
 albedo_color = Color(1, 0, 0, 1)
@@ -295,3 +295,48 @@ material = ExtResource("2_12m4e")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=291506306]
 shape = SubResource("ConvexPolygonShape3D_h5bn1")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=78129170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23599443, 1.0350304, 0.15999292)
+light_color = Color(0.73, 1, 0.73, 1)
+light_energy = 0.081
+shadow_enabled = true
+shadow_opacity = 0.9
+shadow_blur = 1.5
+omni_range = 0.6
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="." unique_id=1183653457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09315905, 1.0350304, 0.15999292)
+light_color = Color(0.73, 1, 0.73, 1)
+light_energy = 0.081
+shadow_enabled = true
+shadow_opacity = 0.9
+shadow_blur = 1.5
+omni_range = 0.6
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1452105448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30306643, 0.73980176, 0.27201968)
+light_color = Color(1, 0.73, 0.73, 1)
+light_energy = 0.06
+shadow_enabled = true
+shadow_opacity = 0.9
+shadow_blur = 1.5
+omni_range = 0.3
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=1934846664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31194013, 0.73980176, 0.27201968)
+light_color = Color(1, 0.73, 0.73, 1)
+light_energy = 0.06
+shadow_enabled = true
+shadow_opacity = 0.9
+shadow_blur = 1.5
+omni_range = 0.3
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=1282112029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08213031, 0.73980176, 0.22205028)
+light_color = Color(0.73, 0.7975, 1, 1)
+light_energy = 0.06
+shadow_enabled = true
+shadow_opacity = 0.9
+shadow_blur = 1.5
+omni_range = 0.3

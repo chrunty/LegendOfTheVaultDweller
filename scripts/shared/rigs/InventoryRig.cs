@@ -24,7 +24,7 @@ public partial class InventoryRig : BaseRig
 
 		EventBus.Instance.PlayerOpenedContainer += OnPlayerOpenedContainer;
 		EventBus.Instance.PlayerOpenedInventory += OnOtherUiShown;
-		EventBus.Instance.PlayerClosedUi += OnOtherUiShown;
+		EventBus.Instance.CloseUi += OnOtherUiShown;
 	}
 
 	public override void _ExitTree()
@@ -33,7 +33,7 @@ public partial class InventoryRig : BaseRig
 
 		EventBus.Instance.PlayerOpenedContainer -= OnPlayerOpenedContainer;
 		EventBus.Instance.PlayerOpenedInventory -= OnOtherUiShown;
-		EventBus.Instance.PlayerClosedUi -= OnOtherUiShown;
+		EventBus.Instance.CloseUi -= OnOtherUiShown;
 	}
 
 	public void Init(string name = "")
@@ -50,7 +50,7 @@ public partial class InventoryRig : BaseRig
 	
 	public void CloseInventory()
 	{
-		EventBus.Instance.EmitSignal(EventBus.SignalName.PlayerClosedUi);
+		EventBus.Instance.EmitSignal(EventBus.SignalName.CloseUi);
 
 		IsOpen = false;
 	}

@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://di6g45d7w2j35"]
 
 [ext_resource type="Material" uid="uid://6madmb27sbsf" path="res://assets/materials/vault/vault_door.tres" id="1_217ni"]
-[ext_resource type="PackedScene" uid="uid://n1qqpsi2krea" path="res://_workshop/tiles/cutouts/Numbers/13_cutout.tscn" id="1_ip3cl"]
+[ext_resource type="PackedScene" uid="uid://n1qqpsi2krea" path="res://_workshop/tiles/cutouts/numbers/13_cutout.tscn" id="1_ip3cl"]
 [ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/materials/vault/vault_trim.tres" id="4_aivlc"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_mrubo"]

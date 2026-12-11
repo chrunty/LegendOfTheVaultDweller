@@ -1,15 +1,8 @@
 using Godot;
-using System;
 
-public partial class PlayerInstance : Node
+[GlobalClass, Icon("res://addons/at-icons/node/floppy_disk.svg")]
+public partial class PlayerInstance : Resource, IInstance
 {
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
-	{
-	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
+	[Export] public float CurrentHealth;
+	[Export] public InventoryData CurrentInventory;
 }

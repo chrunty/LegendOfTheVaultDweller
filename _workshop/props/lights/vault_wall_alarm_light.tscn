@@ -4,6 +4,7 @@
 [ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/materials/vault/vault_trim.tres" id="2_8fxi2"]
 [ext_resource type="Material" uid="uid://mkoldno25xlg" path="res://assets/materials/misc/alarm_glass.tres" id="3_wghpk"]
 [ext_resource type="Texture2D" uid="uid://clio5v0e1ekp2" path="res://assets/materials/textures/Blocks/Glass_01.png" id="4_8fxi2"]
+[ext_resource type="Script" uid="uid://dmsqn0llp8vqf" path="res://scripts/scene_tools/ShootableLight.cs" id="5_c2wjf"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_8fxi2"]
 _surfaces = [{
@@ -207,7 +208,7 @@ radius = 0.25
 rings = 5
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="CSGCylinder3D2/CSGBox3D4/Node3D/CSGBox3D5" unique_id=271568244]
-transform = Transform3D(2, 2.5500029e-09, 2.9818263e-08, 3.1287954e-08, -0.51763827, -1.9318519, 2.1188978e-08, 1.9318519, -0.51763827, 0, 0.2000001, 0)
+transform = Transform3D(1, 5.145054e-09, 3.9080593e-08, 3.9080593e-08, -0.25881907, -0.9659258, 5.145054e-09, 0.9659258, -0.25881907, 0, 0.2000001, 0)
 visible = false
 light_color = Color(0.8862745, 0.14901961, 0.05882353, 1)
 light_energy = 1.25
@@ -259,7 +260,9 @@ material = ExtResource("2_8fxi2")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2123190490]
 libraries/ = SubResource("AnimationLibrary_wghpk")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1571489192]
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1571489192 node_paths=PackedStringArray("lights")]
+script = ExtResource("5_c2wjf")
+lights = [NodePath("../CSGCylinder3D2/CSGBox3D4/Node3D/SpotLight3D"), NodePath("../CSGCylinder3D2/CSGBox3D4/Node3D/SpotLight3D/OmniLight3D2"), NodePath("../CSGCylinder3D2/CSGBox3D4/Node3D/SpotLight3D/OmniLight3D3"), NodePath("../CSGCylinder3D2/CSGBox3D4/Node3D/CSGBox3D5/SpotLight3D2"), NodePath("../CSGCylinder3D2/CSGBox3D4/Node3D/CSGBox3D5/SpotLight3D2/OmniLight3D2"), NodePath("../CSGCylinder3D2/CSGBox3D4/Node3D/CSGBox3D5/SpotLight3D2/OmniLight3D3")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=247388129]
 shape = SubResource("ConcavePolygonShape3D_wghpk")

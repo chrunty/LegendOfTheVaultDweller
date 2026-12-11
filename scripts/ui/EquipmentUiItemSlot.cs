@@ -18,12 +18,15 @@ public partial class EquipmentUiItemSlot : PanelContainer
 		ClearSlot();
 	}
 
-	public void UpdateDisplay(ItemData item)
+	public void UpdateDisplay(ItemStack stack)
 	{
 		ClearSlot();
 
-		icon.Texture = item.Icon;
-		WeaponStatsTrait weapon = item.GetTrait<WeaponStatsTrait>();
+		if (stack == null)
+			return;
+
+		icon.Texture = stack.Item.Icon;
+		WeaponStatsTrait weapon = stack.Item.GetTrait<WeaponStatsTrait>();
 		if ( weapon != null)
 		{
 			firstStatTitle.Text = "Dmg";
@@ -31,15 +34,13 @@ public partial class EquipmentUiItemSlot : PanelContainer
 			secondStatTitle.Text = "Fire Rate";
 			secondStat.Text = weapon.AttackSpeed + "/s";
 
-			MagazineTrait magazine = item.GetTrait<MagazineTrait>();
+			MagazineTrait magazine = stack.Item.GetTrait<MagazineTrait>();
 			if (magazine != null)
 			{
 				thirdStatTitle.Text = "Ammo";
-				thirdStat.Text = magazine.CurrentAmmo + "/" + magazine.MaxAmmo;
+				thirdStat.Text = stack.State?.AmmoInMagazine.ToString();
 			}
 		}
-
-		
 	}
 
 	public void ClearSlot()

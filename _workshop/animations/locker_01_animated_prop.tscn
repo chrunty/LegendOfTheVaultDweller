@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ctqavh5impioh"]
 
-[ext_resource type="PackedScene" uid="uid://b2vr2v5yhk5y2" path="res://_workshop/props/locker_01_mesh.tscn" id="1_fcyre"]
-[ext_resource type="PackedScene" uid="uid://ceog3orpremq5" path="res://_workshop/props/locker_01_door_mesh.tscn" id="2_8ax3g"]
+[ext_resource type="PackedScene" uid="uid://b2vr2v5yhk5y2" path="res://_workshop/props/furniture/locker_01_mesh.tscn" id="1_fcyre"]
+[ext_resource type="PackedScene" uid="uid://ceog3orpremq5" path="res://_workshop/props/furniture/locker_01_door_mesh.tscn" id="2_8ax3g"]
 [ext_resource type="Script" uid="uid://duu2w8yee10dm" path="res://scripts/shared/cogs/AnimationCog.cs" id="3_8ax3g"]
 
 [sub_resource type="Animation" id="Animation_8ax3g"]

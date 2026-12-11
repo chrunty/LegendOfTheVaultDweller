@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://mwuoy6fuoynh"]
 
 [ext_resource type="Script" uid="uid://duu2w8yee10dm" path="res://scripts/shared/cogs/AnimationCog.cs" id="1_ftvg5"]
-[ext_resource type="PackedScene" uid="uid://bdc3ogam8qx07" path="res://_workshop/props/wall_panel_01_mesh.tscn" id="2_gciof"]
-[ext_resource type="PackedScene" uid="uid://cu70mvkbxoch6" path="res://_workshop/props/wall_panell_01_door_mesh.tscn" id="3_nctnk"]
+[ext_resource type="PackedScene" uid="uid://bdc3ogam8qx07" path="res://_workshop/props/furniture/wall_panel_01_mesh.tscn" id="2_gciof"]
+[ext_resource type="PackedScene" uid="uid://cu70mvkbxoch6" path="res://_workshop/props/furniture/wall_panell_01_door_mesh.tscn" id="3_nctnk"]
 
 [sub_resource type="Animation" id="Animation_ftvg5"]
 resource_name = "Close"

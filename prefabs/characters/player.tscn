@@ -21,29 +21,15 @@
 [ext_resource type="PackedScene" uid="uid://cxbtf0g5ujrcy" path="res://prefabs/characters/pip_boy.tscn" id="17_gqqtv"]
 [ext_resource type="Script" uid="uid://bmdo5ocbw3sx2" path="res://scripts/characters/brains/PlayerBrain.cs" id="19_gqqtv"]
 [ext_resource type="Script" uid="uid://81gsl41bq8u2" path="res://scripts/resources/data/SettingsData.cs" id="19_qd4qe"]
-[ext_resource type="Script" uid="uid://cw4gyiagr2moq" path="res://scripts/ui/EquipmentUi.cs" id="22_l70q0"]
-[ext_resource type="Script" uid="uid://biugus0obbahc" path="res://scripts/ui/HudUiController.cs" id="22_vtgjl"]
-[ext_resource type="Texture2D" uid="uid://cm28ai5o7c1ey" path="res://assets/ui/MenuBackground.png" id="23_vtgjl"]
-[ext_resource type="FontFile" uid="uid://ccjqb2ohnyio5" path="res://assets/fonts/r_fallouty.ttf" id="24_rsuex"]
-[ext_resource type="LabelSettings" uid="uid://dnwkbeoqy35ho" path="res://assets/labels/InvUiTitle.tres" id="25_peoih"]
-[ext_resource type="Environment" uid="uid://bapowmeloi4vl" path="res://assets/environments/Default.tres" id="26_t7n1i"]
-[ext_resource type="LabelSettings" uid="uid://bgb7vijirxbba" path="res://assets/labels/InvUiSlotTitle.tres" id="27_wefwn"]
-[ext_resource type="LabelSettings" uid="uid://bkkyhk33r7yuj" path="res://assets/labels/InvUiStats.tres" id="28_u1gy4"]
-[ext_resource type="PackedScene" uid="uid://br6hre00gvrgs" path="res://prefabs/ui/equipment_item_slot.tscn" id="29_lcgnn"]
-[ext_resource type="Script" uid="uid://dl3t7ftymt6i6" path="res://scripts/ui/InventoryUi.cs" id="30_mqdu4"]
-[ext_resource type="PackedScene" uid="uid://dsd1ilmyyptu7" path="res://prefabs/ui/inventory_item_slot.tscn" id="31_yqmej"]
-[ext_resource type="Script" uid="uid://cotg4pt0m0wq1" path="res://scripts/ui/PlayerHud.cs" id="32_tojqf"]
-[ext_resource type="Texture2D" uid="uid://dcag5wn1q3aax" path="res://assets/ui/crosshair.png" id="33_otvcq"]
-[ext_resource type="FontFile" uid="uid://8suqvsxesjo1" path="res://assets/fonts/JH_FALLOUT.TTF" id="34_ip5dn"]
-[ext_resource type="LabelSettings" uid="uid://v3prqdhddgxb" path="res://assets/labels/InvUiSlotDescription.tres" id="36_rsuex"]
-[ext_resource type="Material" uid="uid://b5qbhcm8ljvny" path="res://assets/shaders/crt_feed_ui.tres" id="38_t7n1i"]
+[ext_resource type="PackedScene" uid="uid://bpnq5y17pbs3q" path="res://prefabs/ui/hud_ui_controller.tscn" id="22_sho32"]
+[ext_resource type="PackedScene" uid="uid://5vbhwjedgql0" path="res://prefabs/ui/main_menu.tscn" id="38_wefwn"]
 
 [sub_resource type="Resource" id="Resource_sho32"]
 script = ExtResource("19_qd4qe")
 metadata/_custom_type_script = "uid://81gsl41bq8u2"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dyp2m"]
-radius = 0.26757813
+radius = 0.26
 height = 1.6917969
 
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_sho32"]
@@ -115,20 +101,12 @@ height = 0.47265625
 [sub_resource type="BoxShape3D" id="BoxShape3D_ynbog"]
 size = Vector3(0.14257813, 0.29442978, 0.11053467)
 
-[sub_resource type="Theme" id="Theme_jh2mb"]
-default_font = ExtResource("34_ip5dn")
-default_font_size = 16
+[sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_f1elx"]
+length = 0.39094985
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y31ga"]
-bg_color = Color(0.1428257, 0.1428257, 0.1428257, 0.8)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-corner_detail = 20
-
-[node name="Player" type="CharacterBody3D" unique_id=2070181425 node_paths=PackedStringArray("brain", "health", "headRig", "movementRig", "handsRig", "inventoryRig")]
-collision_mask = 7
+[node name="Player" type="CharacterBody3D" unique_id=2070181425 node_paths=PackedStringArray("brain", "health", "headRig", "movementRig", "handsRig", "inventoryRig") groups=["Player"]]
+collision_layer = 2
+collision_mask = 261
 script = ExtResource("1_3vyb7")
 brain = NodePath("Brain")
 data = ExtResource("2_atpat")
@@ -147,15 +125,23 @@ pov = NodePath("PovCog")
 [node name="InputSystem" type="Node" parent="Brain" unique_id=1655030955]
 script = ExtResource("2_g2els")
 
-[node name="PovCog" type="Node3D" parent="Brain" unique_id=288622634 node_paths=PackedStringArray("camera", "thirdPersonCameraMarker")]
+[node name="PovCog" type="Node3D" parent="Brain" unique_id=288622634 node_paths=PackedStringArray("camera", "thirdPersonCameraMarker", "thirdPersonCameraCollisonCast")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.060424805, -0.13891602, 0.3156128)
 script = ExtResource("7_y6xia")
 camera = NodePath("../../HeadRig/Camera3D")
 thirdPersonCameraMarker = NodePath("../../HeadRig/ThirdPersonCameraMarker")
+thirdPersonCameraCollisonCast = NodePath("../../HeadRig/ThirdPersonCameraCollisionRayCast")
 
 [node name="VaultBoyRig" parent="." unique_id=1274195933 instance=ExtResource("3_gqqtv")]
 transform = Transform3D(-1, 0, 8.940697e-08, 0, 1, 0, -8.940697e-08, 0, -1, 0, 0, 0)
 
-[node name="Spine_03" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 70124403) index="2" unique_id=760005419]
+[node name="BodyMesh" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="0" unique_id=1398800984]
+layers = 3
+
+[node name="HeadMesh" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="1" unique_id=839147636]
+layers = 3
+
+[node name="Spine_03" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="2" unique_id=760005419]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 influence = 0.3
 target_node = NodePath("../../../../HeadRig/HeadBoneMarker")
@@ -163,7 +149,7 @@ bone_name = "Spine_03"
 bone = 4
 duration = 0.2
 
-[node name="Neck" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 70124403) index="3" unique_id=1459311356]
+[node name="Neck" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="3" unique_id=1459311356]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 influence = 0.5
 target_node = NodePath("../../../../HeadRig/HeadBoneMarker")
@@ -171,14 +157,14 @@ bone_name = "Neck"
 bone = 5
 duration = 0.2
 
-[node name="Face" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 70124403) index="4" unique_id=894742195]
+[node name="Face" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="4" unique_id=894742195]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 target_node = NodePath("../../../../HeadRig/HeadBoneMarker")
 bone_name = "Head"
 bone = 6
 duration = 0.2
 
-[node name="Clavicle_R" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 70124403) index="5" unique_id=597182933]
+[node name="Clavicle_R" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="5" unique_id=597182933]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 active = false
 influence = 0.08
@@ -189,7 +175,7 @@ forward_axis = 1
 origin_offset = Vector3(1.71, 0, 0.985)
 duration = 0.2
 
-[node name="Upperarm_R" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 70124403) index="6" unique_id=1980143509]
+[node name="Upperarm_R" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="6" unique_id=1980143509]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 active = false
 influence = 0.629
@@ -201,7 +187,7 @@ primary_rotation_axis = 0
 origin_offset = Vector3(1.325, -1.445, 0)
 duration = 0.2
 
-[node name="Lowerarm_R" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 70124403) index="7" unique_id=1740747663]
+[node name="Lowerarm_R" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="7" unique_id=1740747663]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 active = false
 influence = 0.927
@@ -213,7 +199,7 @@ primary_rotation_axis = 2
 origin_offset = Vector3(0.14, 0, 0)
 duration = 0.2
 
-[node name="Hand_R" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 70124403) index="8" unique_id=325639005]
+[node name="Hand_R" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="8" unique_id=325639005]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 active = false
 target_node = NodePath("../../../../HeadRig/AimBoneMarker")
@@ -227,17 +213,18 @@ duration = 0.2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=902221805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84589845, 0)
 shape = SubResource("CapsuleShape3D_dyp2m")
+debug_color = Color(0.34, 0.45466667, 0.5, 0.4117647)
 
-[node name="MovementRig" type="Node3D" parent="." unique_id=676155404 node_paths=PackedStringArray("collisionShape", "playerAnimationTree", "clavicle", "upperarm", "lowerarm", "hand", "heightMarker", "standUpCast")]
+[node name="MovementRig" type="Node3D" parent="." unique_id=676155404 node_paths=PackedStringArray("collisionShape", "playerAnimationTree", "heightMarker", "standUpCast", "clavicle", "upperarm", "lowerarm", "hand")]
 script = ExtResource("10_2l4js")
 collisionShape = NodePath("../CollisionShape3D")
 playerAnimationTree = NodePath("AnimationTree")
+heightMarker = NodePath("../HeadRig/HeightMarker")
+standUpCast = NodePath("StandUpRayCast")
 clavicle = NodePath("../VaultBoyRig/Armature/Skeleton3D/Clavicle_R")
 upperarm = NodePath("../VaultBoyRig/Armature/Skeleton3D/Upperarm_R")
 lowerarm = NodePath("../VaultBoyRig/Armature/Skeleton3D/Lowerarm_R")
 hand = NodePath("../VaultBoyRig/Armature/Skeleton3D/Hand_R")
-heightMarker = NodePath("../HeadRig/HeightMarker")
-standUpCast = NodePath("StandUpRayCast")
 
 [node name="StandUpRayCast" type="RayCast3D" parent="MovementRig" unique_id=1110851915]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0940732, 0)
@@ -277,7 +264,7 @@ offHolsterMarker = NodePath("../../EquipmentRig/BoneAttachmentHolsterL/OffhandHo
 backHolsterMarker = NodePath("../../EquipmentRig/BoneAttachmentHolsterB/BackHolsterMarker")
 
 [node name="PromptShapeTrigger" type="Area3D" parent="HeadRig/HandsRig" unique_id=468757473]
-collision_layer = 8
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HeadRig/HandsRig/PromptShapeTrigger" unique_id=1326331308]
@@ -286,15 +273,16 @@ shape = SubResource("CapsuleShape3D_76oj4")
 
 [node name="InteractCog" type="RayCast3D" parent="HeadRig/HandsRig/PromptShapeTrigger" unique_id=1565463813]
 target_position = Vector3(0, 0, -1.2)
-collision_mask = 14
+collision_mask = 33
 hit_from_inside = true
 collide_with_areas = true
+debug_shape_custom_color = Color(0.45999998, 1, 0.5409999, 1)
 script = ExtResource("2_dyp2m")
 
 [node name="Camera3D" type="Camera3D" parent="HeadRig" unique_id=1075324405]
 current = true
 fov = 65.0
-near = 0.2
+near = 0.1
 
 [node name="ProjectileCollisionRayCast" type="RayCast3D" parent="HeadRig/Camera3D" unique_id=622291335]
 target_position = Vector3(0, 0, -50)
@@ -307,19 +295,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -22.565)
 [node name="AimBoneMarker" type="Marker3D" parent="HeadRig" unique_id=2055111751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -22.565)
 
-[node name="ThirdPersonCameraCollisionRayCast" type="RayCast3D" parent="HeadRig" unique_id=600987890]
-target_position = Vector3(0.6, -0.027564406, 2.5)
-collision_mask = 6
-debug_shape_thickness = 1
-
 [node name="ThirdPersonCameraMarker" type="Marker3D" parent="HeadRig" unique_id=333964472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.027564406, 2.5)
 
+[node name="ThirdPersonCameraCollisionRayCast" type="RayCast3D" parent="HeadRig" unique_id=600987890]
+target_position = Vector3(0.6, -0.027564406, 2.5)
+hit_from_inside = true
+collide_with_areas = true
+debug_shape_custom_color = Color(0.69, 0.2484, 0.63847995, 1)
+debug_shape_thickness = 1
+
 [node name="HeightMarker" type="Marker3D" parent="HeadRig" unique_id=325893591]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.103, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11331494, 0)
 
 [node name="HealthHitBoxRig" type="Node3D" parent="." unique_id=770074725 node_paths=PackedStringArray("bodyParts")]
-visible = false
 script = ExtResource("3_qhqgy")
 bodyParts = [NodePath("Head/Area3D"), NodePath("Neck/Area3D"), NodePath("Pelvis/Area3D"), NodePath("Spine01/Area3D"), NodePath("Spine03/Area3D"), NodePath("UArmL/Area3D"), NodePath("LArmL/Area3D"), NodePath("HandL/Area3D"), NodePath("UArmR/Area3D"), NodePath("LArmR/Area3D"), NodePath("HandR/Area3D"), NodePath("ThighL/Area3D"), NodePath("CalfL/Area3D"), NodePath("FootL/Area3D"), NodePath("ThighR/Area3D"), NodePath("CalfR/Area3D"), NodePath("FootR/Area3D")]
 
@@ -331,7 +320,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/Head" unique_id=1111112696]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/Head/Area3D" unique_id=1651711969]
@@ -347,7 +336,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/Neck" unique_id=1685975592]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/Neck/Area3D" unique_id=1940419048]
@@ -363,7 +352,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/Pelvis" unique_id=535817838]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/Pelvis/Area3D" unique_id=372228369]
@@ -384,7 +373,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/Spine01" unique_id=1330106263]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/Spine01/Area3D" unique_id=421761281]
@@ -405,7 +394,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/Spine03" unique_id=762800856]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/Spine03/Area3D" unique_id=1249713549]
@@ -426,7 +415,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/UArmL" unique_id=137735037]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/UArmL/Area3D" unique_id=1726393248]
@@ -447,7 +436,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/LArmL" unique_id=848171434]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/LArmL/Area3D" unique_id=148337083]
@@ -463,7 +452,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/HandL" unique_id=362350449]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/HandL/Area3D" unique_id=68068680]
@@ -479,7 +468,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/UArmR" unique_id=984521259]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/UArmR/Area3D" unique_id=2116605363]
@@ -500,7 +489,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/LArmR" unique_id=2025824010]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/LArmR/Area3D" unique_id=752027324]
@@ -516,7 +505,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/HandR" unique_id=283766905]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/HandR/Area3D" unique_id=456643340]
@@ -532,7 +521,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/ThighL" unique_id=312467414]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/ThighL/Area3D" unique_id=104925273]
@@ -548,7 +537,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/CalfL" unique_id=1522997137]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/CalfL/Area3D" unique_id=113790033]
@@ -564,7 +553,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/FootL" unique_id=565835901]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/FootL/Area3D" unique_id=1561684260]
@@ -580,7 +569,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/ThighR" unique_id=2000973696]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/ThighR/Area3D" unique_id=1027555273]
@@ -596,7 +585,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/CalfR" unique_id=1828639288]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/CalfR/Area3D" unique_id=1862181832]
@@ -612,7 +601,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../../VaultBoyRig/Armature/Skeleton3D")
 
 [node name="Area3D" type="Area3D" parent="HealthHitBoxRig/FootR" unique_id=1914140097]
-collision_layer = 0
+collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealthHitBoxRig/FootR/Area3D" unique_id=235753814]
@@ -702,973 +691,16 @@ transform = Transform3D(-0.9707915, -0.052727304, 0.23405978, -5.401671e-08, 0.9
 remote_path = NodePath("../HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/Panel/SubViewportContainer/SubViewport/Camera3D")
 update_scale = false
 
-[node name="HudUiController" type="Control" parent="." unique_id=1756762195 node_paths=PackedStringArray("hud", "equipment", "inventory", "otherInventory", "exitLabel")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-mouse_filter = 2
-script = ExtResource("22_vtgjl")
-hud = NodePath("Hud")
-equipment = NodePath("MarginContainer/HBoxContainer/Equipment")
-inventory = NodePath("MarginContainer/HBoxContainer/Inventory")
-otherInventory = NodePath("MarginContainer/HBoxContainer/OtherInventory")
-exitLabel = NodePath("MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/ExitMsg")
+[node name="StepUp" type="CollisionShape3D" parent="." unique_id=1970670988]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.4, -0.28)
+shape = SubResource("SeparationRayShape3D_f1elx")
 
-[node name="Hud" type="Control" parent="HudUiController" unique_id=1478504565 node_paths=PackedStringArray("healthLabel", "ammoLabel", "itemIcon")]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_filter = 2
-script = ExtResource("32_tojqf")
-healthLabel = NodePath("HealthPanel/HealthLabel")
-ammoLabel = NodePath("AmmoPanel/AmmoLabel")
-itemIcon = NodePath("IconPanel/ItemIcon")
-metadata/_edit_use_anchors_ = true
+[node name="StepUp2" type="CollisionShape3D" parent="." unique_id=1083065570]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.4, 0.28)
+shape = SubResource("SeparationRayShape3D_f1elx")
 
-[node name="Crosshair" type="TextureRect" parent="HudUiController/Hud" unique_id=610512040]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-mouse_filter = 2
-texture = ExtResource("33_otvcq")
+[node name="HudUiController" parent="." unique_id=1080155384 instance=ExtResource("22_sho32")]
 
-[node name="HealthPanel" type="Panel" parent="HudUiController/Hud" unique_id=449496489]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 15.0
-offset_top = -64.0
-offset_right = 120.0
-offset_bottom = -14.0
-grow_vertical = 0
-pivot_offset_ratio = Vector2(0, 1)
-mouse_filter = 2
-theme = SubResource("Theme_jh2mb")
-theme_override_styles/panel = SubResource("StyleBoxFlat_y31ga")
-
-[node name="HealthLabel" type="Label" parent="HudUiController/Hud/HealthPanel" unique_id=1450910013]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-text = "Health:
-0/*"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="AmmoPanel" type="Panel" parent="HudUiController/Hud" unique_id=2051473414]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -121.0
-offset_top = -64.0
-offset_right = -16.0
-offset_bottom = -14.0
-grow_horizontal = 0
-grow_vertical = 0
-pivot_offset_ratio = Vector2(1, 1)
-mouse_filter = 2
-theme = SubResource("Theme_jh2mb")
-theme_override_styles/panel = SubResource("StyleBoxFlat_y31ga")
-
-[node name="AmmoLabel" type="Label" parent="HudUiController/Hud/AmmoPanel" unique_id=1505021302]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-text = "Ammo:
-0/*"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="IconPanel" type="Panel" parent="HudUiController/Hud" unique_id=578338301]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -178.0
-offset_top = -64.0
-offset_right = -128.0
-offset_bottom = -14.0
-grow_horizontal = 0
-grow_vertical = 0
-pivot_offset_ratio = Vector2(1, 1)
-mouse_filter = 2
-theme = SubResource("Theme_jh2mb")
-theme_override_styles/panel = SubResource("StyleBoxFlat_y31ga")
-
-[node name="ItemIcon" type="TextureRect" parent="HudUiController/Hud/IconPanel" unique_id=1792847361]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-expand_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="HudUiController" unique_id=1511456301]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 10
-
-[node name="HBoxContainer" type="HBoxContainer" parent="HudUiController/MarginContainer" unique_id=205323908]
-layout_mode = 2
-theme_override_constants/separation = 20
-alignment = 1
-
-[node name="Equipment" type="Panel" parent="HudUiController/MarginContainer/HBoxContainer" unique_id=1793573316 node_paths=PackedStringArray("nameLabel", "WeightLabel", "levelLabel", "healthLabel", "actionPointsLabel", "armourClassLabel", "strengthLabel", "perceptionLabel", "enduranceLabel", "charismaLabel", "intelligenceLabel", "agilityLabel", "luckLabel", "armourSlot", "beltSlot", "leftHandSlot", "rightHandSlot")]
-visible = false
-custom_maximum_size = Vector2(520, -1)
-layout_mode = 2
-size_flags_horizontal = 3
-script = ExtResource("22_l70q0")
-nameLabel = NodePath("MarginContainer/VBoxContainer/PlayerName")
-WeightLabel = NodePath("../Inventory/MarginContainer/VBoxContainer/HBoxContainer/WeightLabel")
-levelLabel = NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/LevelLabel")
-healthLabel = NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HealthLabel")
-actionPointsLabel = NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/ActionPointsLabel")
-armourClassLabel = NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/ArmourClassLabel")
-strengthLabel = NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/Strength")
-perceptionLabel = NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/Perception")
-enduranceLabel = NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/Endurance")
-charismaLabel = NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/Charisma")
-intelligenceLabel = NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/Intelligence")
-agilityLabel = NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/Agility")
-luckLabel = NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/Luck")
-armourSlot = NodePath("MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer5/VBoxContainer/ArmourSLot")
-beltSlot = NodePath("MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer5/VBoxContainer2/BeltSlot")
-leftHandSlot = NodePath("MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/LeftHandSlot")
-rightHandSlot = NodePath("MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/RightHandSlot")
-
-[node name="NinePatchRect" type="NinePatchRect" parent="HudUiController/MarginContainer/HBoxContainer/Equipment" unique_id=163146958]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("23_vtgjl")
-region_rect = Rect2(0, 0, 128, 148)
-patch_margin_left = 4
-patch_margin_top = 2
-patch_margin_right = 4
-patch_margin_bottom = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment" unique_id=1652860423]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 44
-theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 26
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer" unique_id=382433862]
-layout_mode = 2
-
-[node name="PlayerName" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer" unique_id=2099350040]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "Player Name"
-label_settings = ExtResource("25_peoih")
-horizontal_alignment = 1
-vertical_alignment = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer" unique_id=18503456]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_right = 10
-
-[node name="HBoxContainer" type="HBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer" unique_id=1714877746]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 31
-
-[node name="Panel" type="Panel" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=213880070]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="SubViewportContainer" type="SubViewportContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/Panel" unique_id=1600905206]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -75.0
-offset_top = -24.5
-offset_right = 41.0
-offset_bottom = 34.5
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 6
-mouse_filter = 0
-
-[node name="SubViewport" type="SubViewport" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/Panel/SubViewportContainer" unique_id=986600107]
-transparent_bg = true
-handle_input_locally = false
-msaa_3d = 2
-size = Vector2i(320, 371)
-render_target_update_mode = 0
-
-[node name="Camera3D" type="Camera3D" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/Panel/SubViewportContainer/SubViewport" unique_id=1068981060]
-transform = Transform3D(-0.9707914, -0.052727293, 0.23405975, -5.4016702e-08, 0.97555274, 0.21976554, -0.2399253, 0.21334651, -0.94705814, 0.46099278, 1.1713428, -1.5805743)
-cull_mask = 2
-environment = ExtResource("26_t7n1i")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=436169285]
-custom_minimum_size = Vector2(0, 305.56)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-alignment = 1
-
-[node name="Panel" type="Panel" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=683964353]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel" unique_id=1130273298]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 20
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer" unique_id=906148750]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/separation = 4
-
-[node name="HBoxContainer" type="HBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=26498544]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=446849967]
-layout_mode = 2
-
-[node name="Lvl" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=344947298]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "Lvl"
-label_settings = ExtResource("27_wefwn")
-
-[node name="Hp" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=557586067]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "HP"
-label_settings = ExtResource("27_wefwn")
-
-[node name="Ap" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1789093257]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "AP"
-label_settings = ExtResource("27_wefwn")
-
-[node name="Ac" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=2007916290]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "AC"
-label_settings = ExtResource("27_wefwn")
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=693164369]
-layout_mode = 2
-size_flags_horizontal = 6
-
-[node name="LevelLabel" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1896173718]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "*"
-label_settings = ExtResource("27_wefwn")
-horizontal_alignment = 2
-
-[node name="HealthLabel" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=408263900]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "* / *"
-label_settings = ExtResource("27_wefwn")
-horizontal_alignment = 2
-
-[node name="ActionPointsLabel" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1676624773]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "* / *"
-label_settings = ExtResource("27_wefwn")
-horizontal_alignment = 2
-
-[node name="ArmourClassLabel" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1334884029]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "*"
-label_settings = ExtResource("27_wefwn")
-horizontal_alignment = 2
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=1120145742]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 10
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1164360977]
-layout_mode = 2
-
-[node name="Strength" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=782291316]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "ST"
-label_settings = ExtResource("27_wefwn")
-
-[node name="Perception" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1388979564]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "PE"
-label_settings = ExtResource("27_wefwn")
-
-[node name="Endurance" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=319231765]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "EN"
-label_settings = ExtResource("27_wefwn")
-
-[node name="Charisma" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=86108424]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "CH"
-label_settings = ExtResource("27_wefwn")
-
-[node name="Intelligence" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1223875932]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "IN"
-label_settings = ExtResource("27_wefwn")
-
-[node name="Agility" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=2139547240]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "AG"
-label_settings = ExtResource("27_wefwn")
-
-[node name="Luck" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=672935237]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "LK"
-label_settings = ExtResource("27_wefwn")
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=959450010]
-layout_mode = 2
-
-[node name="Strength" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=806545758]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "*"
-label_settings = ExtResource("27_wefwn")
-horizontal_alignment = 2
-
-[node name="Perception" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=363877406]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "*"
-label_settings = ExtResource("27_wefwn")
-horizontal_alignment = 2
-
-[node name="Endurance" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1054752300]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "*"
-label_settings = ExtResource("27_wefwn")
-horizontal_alignment = 2
-
-[node name="Charisma" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=420425758]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "*"
-label_settings = ExtResource("27_wefwn")
-horizontal_alignment = 2
-
-[node name="Intelligence" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1604663998]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "*"
-label_settings = ExtResource("27_wefwn")
-horizontal_alignment = 2
-
-[node name="Agility" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=807901682]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "*"
-label_settings = ExtResource("27_wefwn")
-horizontal_alignment = 2
-
-[node name="Luck" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=403454052]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "*"
-label_settings = ExtResource("27_wefwn")
-horizontal_alignment = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer" unique_id=1335081835]
-layout_mode = 2
-
-[node name="HBoxContainer5" type="HBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1620408798]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_constants/separation = 12
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer5" unique_id=1835627891]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Armour" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer5/VBoxContainer" unique_id=101919095]
-custom_minimum_size = Vector2(220, 0)
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "Armour"
-label_settings = ExtResource("28_u1gy4")
-vertical_alignment = 2
-
-[node name="ArmourSLot" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer5/VBoxContainer" unique_id=1231023 instance=ExtResource("29_lcgnn")]
-layout_mode = 2
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer5" unique_id=141162154]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Belt" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer5/VBoxContainer2" unique_id=2083810510]
-custom_minimum_size = Vector2(220, 0)
-layout_mode = 2
-size_flags_horizontal = 2
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "Belt"
-label_settings = ExtResource("28_u1gy4")
-vertical_alignment = 2
-
-[node name="BeltSlot" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer5/VBoxContainer2" unique_id=1591182444 instance=ExtResource("29_lcgnn")]
-layout_mode = 2
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/VBoxContainer" unique_id=2122872888]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_constants/separation = 12
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1659530475]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Weight" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=675736782]
-custom_minimum_size = Vector2(220, 0)
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "Left Hand"
-label_settings = ExtResource("28_u1gy4")
-vertical_alignment = 2
-
-[node name="LeftHandSlot" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=660289245 instance=ExtResource("29_lcgnn")]
-layout_mode = 2
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1578207886]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Weight2" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1573899343]
-custom_minimum_size = Vector2(220, 0)
-layout_mode = 2
-size_flags_horizontal = 2
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "Right Hand"
-label_settings = ExtResource("28_u1gy4")
-vertical_alignment = 2
-
-[node name="RightHandSlot" parent="HudUiController/MarginContainer/HBoxContainer/Equipment/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1964909498 instance=ExtResource("29_lcgnn")]
-layout_mode = 2
-
-[node name="BackBufferCopy" type="BackBufferCopy" parent="HudUiController/MarginContainer/HBoxContainer/Equipment" unique_id=1879206921]
-copy_mode = 2
-
-[node name="Panel" type="Panel" parent="HudUiController/MarginContainer/HBoxContainer/Equipment" unique_id=1871220801]
-material = ExtResource("38_t7n1i")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 21.0
-offset_top = 38.0
-offset_right = -21.0
-offset_bottom = -13.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Inventory" type="Panel" parent="HudUiController/MarginContainer/HBoxContainer" unique_id=1160660405 node_paths=PackedStringArray("nameLabel", "WeightLabel", "itemSlotContainer")]
-visible = false
-custom_maximum_size = Vector2(520, -1)
-layout_mode = 2
-size_flags_horizontal = 3
-script = ExtResource("30_mqdu4")
-nameLabel = NodePath("MarginContainer/VBoxContainer/HBoxContainer/Inventory")
-WeightLabel = NodePath("MarginContainer/VBoxContainer/HBoxContainer/WeightLabel")
-itemSlotContainer = NodePath("MarginContainer/VBoxContainer/ScrollContainer/InventoryContainer")
-itemUiSlot = ExtResource("31_yqmej")
-
-[node name="NinePatchRect" type="NinePatchRect" parent="HudUiController/MarginContainer/HBoxContainer/Inventory" unique_id=2091760222]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("23_vtgjl")
-patch_margin_left = 4
-patch_margin_top = 2
-patch_margin_right = 4
-patch_margin_bottom = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="HudUiController/MarginContainer/HBoxContainer/Inventory" unique_id=137116444]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 44
-theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 19
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Inventory/MarginContainer" unique_id=1508764276]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer" unique_id=1894279873]
-layout_mode = 2
-
-[node name="Inventory" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/HBoxContainer" unique_id=826531126]
-layout_mode = 2
-size_flags_horizontal = 2
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "  Inventory"
-label_settings = ExtResource("25_peoih")
-vertical_alignment = 2
-
-[node name="Weight" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/HBoxContainer" unique_id=324834197]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "Total Wt "
-label_settings = ExtResource("28_u1gy4")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="WeightLabel" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/HBoxContainer" unique_id=877332061]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = " * / *"
-label_settings = ExtResource("28_u1gy4")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="ScrollContainer" type="ScrollContainer" parent="HudUiController/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer" unique_id=686359915]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/scrollbar_h_separation = 2
-
-[node name="InventoryContainer" type="VBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1917917381]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="InvItemSlot" parent="HudUiController/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/ScrollContainer/InventoryContainer" unique_id=1585457237 instance=ExtResource("31_yqmej")]
-layout_mode = 2
-
-[node name="InvItemSlot7" parent="HudUiController/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/ScrollContainer/InventoryContainer" unique_id=1789614647 instance=ExtResource("31_yqmej")]
-layout_mode = 2
-
-[node name="InventoryItemSlot" parent="HudUiController/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer/ScrollContainer/InventoryContainer" unique_id=1566981421 instance=ExtResource("31_yqmej")]
-layout_mode = 2
-
-[node name="ExitMsg" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/Inventory/MarginContainer/VBoxContainer" unique_id=775274432]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 24
-text = "[X] to Exit"
-label_settings = ExtResource("36_rsuex")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="BackBufferCopy" type="BackBufferCopy" parent="HudUiController/MarginContainer/HBoxContainer/Inventory" unique_id=2137572480]
-copy_mode = 2
-
-[node name="Panel" type="Panel" parent="HudUiController/MarginContainer/HBoxContainer/Inventory" unique_id=417107243]
-material = ExtResource("38_t7n1i")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 21.0
-offset_top = 38.0
-offset_right = -21.0
-offset_bottom = -13.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="OtherInventory" type="Panel" parent="HudUiController/MarginContainer/HBoxContainer" unique_id=1780090560 node_paths=PackedStringArray("nameLabel", "WeightLabel", "itemSlotContainer")]
-visible = false
-custom_maximum_size = Vector2(520, -1)
-layout_mode = 2
-size_flags_horizontal = 3
-script = ExtResource("30_mqdu4")
-nameLabel = NodePath("MarginContainer/VBoxContainer/HBoxContainer/Inventory")
-WeightLabel = NodePath("MarginContainer/VBoxContainer/HBoxContainer/WeightLabel")
-itemSlotContainer = NodePath("MarginContainer/VBoxContainer/ScrollContainer/InventoryContainer")
-itemUiSlot = ExtResource("31_yqmej")
-
-[node name="NinePatchRect" type="NinePatchRect" parent="HudUiController/MarginContainer/HBoxContainer/OtherInventory" unique_id=676046342]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("23_vtgjl")
-patch_margin_left = 4
-patch_margin_top = 2
-patch_margin_right = 4
-patch_margin_bottom = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="HudUiController/MarginContainer/HBoxContainer/OtherInventory" unique_id=451277062]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 44
-theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 19
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/OtherInventory/MarginContainer" unique_id=423700549]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/OtherInventory/MarginContainer/VBoxContainer" unique_id=1974020775]
-layout_mode = 2
-
-[node name="Inventory" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/OtherInventory/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2010203785]
-layout_mode = 2
-size_flags_horizontal = 2
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "  Inventory"
-label_settings = ExtResource("25_peoih")
-vertical_alignment = 2
-
-[node name="Weight" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/OtherInventory/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1976522251]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = "Total Wt "
-label_settings = ExtResource("28_u1gy4")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="WeightLabel" type="Label" parent="HudUiController/MarginContainer/HBoxContainer/OtherInventory/MarginContainer/VBoxContainer/HBoxContainer" unique_id=375843571]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.44313726, 0.78039217, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("24_rsuex")
-theme_override_font_sizes/font_size = 32
-text = " * / *"
-label_settings = ExtResource("28_u1gy4")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="ScrollContainer" type="ScrollContainer" parent="HudUiController/MarginContainer/HBoxContainer/OtherInventory/MarginContainer/VBoxContainer" unique_id=1050802047]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/scrollbar_h_separation = 2
-
-[node name="InventoryContainer" type="VBoxContainer" parent="HudUiController/MarginContainer/HBoxContainer/OtherInventory/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1138671848]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="InvItemSlot" parent="HudUiController/MarginContainer/HBoxContainer/OtherInventory/MarginContainer/VBoxContainer/ScrollContainer/InventoryContainer" unique_id=389506524 instance=ExtResource("31_yqmej")]
-layout_mode = 2
-
-[node name="InvItemSlot7" parent="HudUiController/MarginContainer/HBoxContainer/OtherInventory/MarginContainer/VBoxContainer/ScrollContainer/InventoryContainer" unique_id=1741013247 instance=ExtResource("31_yqmej")]
-layout_mode = 2
-
-[node name="InventoryItemSlot" parent="HudUiController/MarginContainer/HBoxContainer/OtherInventory/MarginContainer/VBoxContainer/ScrollContainer/InventoryContainer" unique_id=2073335173 instance=ExtResource("31_yqmej")]
-layout_mode = 2
-
-[node name="BackBufferCopy" type="BackBufferCopy" parent="HudUiController/MarginContainer/HBoxContainer/OtherInventory" unique_id=792498743]
-copy_mode = 2
-
-[node name="Panel" type="Panel" parent="HudUiController/MarginContainer/HBoxContainer/OtherInventory" unique_id=1569639300]
-material = ExtResource("38_t7n1i")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 21.0
-offset_top = 38.0
-offset_right = -21.0
-offset_bottom = -13.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+[node name="MainMenu" parent="." unique_id=1737375822 instance=ExtResource("38_wefwn")]
 
 [editable path="VaultBoyRig"]

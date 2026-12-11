@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://blrfil2trqtcv" path="res://prefabs/interactables/action_point_cog.tscn" id="4_x3f20"]
 [ext_resource type="PackedScene" uid="uid://65dgrh2twijb" path="res://_workshop/animations/vault_door_panel_animation.tscn" id="5_i0vfe"]
 [ext_resource type="Script" uid="uid://b2dl4un3bygmo" path="res://scripts/shared/cogs/TimerCog.cs" id="7_2x7bl"]
+[ext_resource type="AudioStream" uid="uid://dbmaor3efod8x" path="res://assets/sounds/effects/sliding_metal_door.mp3" id="7_nkome"]
 
 [node name="VaultSlimDoorInteractable" type="Node3D" unique_id=564679912 node_paths=PackedStringArray("actionPoints", "rigs")]
 script = ExtResource("1_lxqjg")
@@ -15,11 +16,12 @@ rigs = [NodePath("Assemblies/DoorRig")]
 
 [node name="Assemblies" type="Node3D" parent="." unique_id=798481977]
 
-[node name="DoorRig" type="Node3D" parent="Assemblies" unique_id=828010681 node_paths=PackedStringArray("doorAnimation", "handleAnimation", "autoCloseTimer")]
+[node name="DoorRig" type="Node3D" parent="Assemblies" unique_id=828010681 node_paths=PackedStringArray("doorAnimation", "handleAnimation", "autoCloseTimer", "soundEffects")]
 script = ExtResource("2_lxqjg")
 doorAnimation = NodePath("../../Animations/DoorAnimationCog")
 handleAnimation = NodePath("../../Animations/HandleAnimationCog")
 autoCloseTimer = NodePath("TimerCog")
+soundEffects = [NodePath("../../AudioStreamPlayer3D")]
 
 [node name="TimerCog" type="Node" parent="Assemblies/DoorRig" unique_id=866691774]
 script = ExtResource("7_2x7bl")
@@ -40,3 +42,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0, 0)
 
 [node name="HandleAnimationCog" parent="Animations" unique_id=2037379277 instance=ExtResource("5_i0vfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.9, 0)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=534450684]
+stream = ExtResource("7_nkome")
+max_distance = 20.0

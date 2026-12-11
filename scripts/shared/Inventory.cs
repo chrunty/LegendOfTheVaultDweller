@@ -4,11 +4,11 @@ using System.Collections.Generic;
 public class Inventory
 {
 	public float MaxCarryWeight { get; }	// 0 or less = no limit
-	public IReadOnlyDictionary<ItemData, int> Items => items;
+	public IReadOnlyList<ItemStack> Stacks => stacks;
 	public event Action Changed;			// Ui will listen to this
-
-	private readonly Dictionary<ItemData, int> items = [];
 	
+	private readonly List<ItemStack> stacks = [];
+
 
 	public Inventory(InventoryData definition)
 	{
@@ -27,28 +27,56 @@ public class Inventory
 		if (item == null || qty <= 0)
 			return;
 
-		if (items.ContainsKey(item))
-			items[item] += qty;
+		if (item.HasState())
+		{
+			for (int i = 0; i < qty; i++)
+				stacks.Add(new ItemStack(item, 1));
+				item.CreateState();
+		}
 		else
-			items.Add(item, qty);
+		{
+			foreach (ItemStack stack in stacks)
+			{
+				if (stack.Item == item)
+				{
+					stack.Count += qty;
+					Changed?.Invoke();
+					return;
+				}
+			}
+
+			stacks.Add(new ItemStack(item, qty));
+		}
 
 		Changed?.Invoke();
 	}
 
 	public bool Remove(ItemData item, int qty = 1)
 	{
-		if (item == null || qty <= 0)
+		if (item == null || qty <= 0 || Count(item) < qty)
 			return false;
 
-		if (items.ContainsKey(item) && items[item] >= qty)
+		int remaining = qty;
+		for (int i = stacks.Count - 1; i >= 0 && remaining > 0; i--)
 		{
-			items[item] -= qty;
-			if (items[item] == 0)
-				items.Remove(item);
-			Changed?.Invoke();
-			return true;
+			ItemStack stack = stacks[i];
+			if (stack.Item != item)
+				continue;
+
+			if (stack.Count <= remaining)
+			{
+				remaining -= stack.Count;
+				stacks.RemoveAt(i);
+			}
+			else
+			{
+				stack.Count -= remaining;
+				remaining = 0;
+			}
 		}
-		return false;
+
+		Changed?.Invoke();
+		return true;
 	}
 
 	public int Count(ItemData item)
@@ -56,16 +84,20 @@ public class Inventory
 		if (item == null)
 			return 0;
 
-		if (items.TryGetValue(item, out int count))
-			return count;
-		return 0;
+		int count = 0;
+		foreach (ItemStack stack in stacks)
+		{
+			if (stack.Item == item)
+				count += stack.Count;
+		}
+		return count;
 	}
 
 	public float TotalWeight()
 	{
 		float weight = 0;
-		foreach (ItemData item in items.Keys)
-			weight += items[item] * item.Weight;
+		foreach (ItemStack stack in stacks)
+			weight += stack.Count * stack.Item.Weight;
 		return weight;
 	}
 

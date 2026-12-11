@@ -120,4 +120,28 @@ material = ExtResource("3_jsn3f")
 root_node = NodePath("../DoorPanelBlockMesh")
 libraries/ = SubResource("AnimationLibrary_p0vdo")
 
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=659569095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04981695, 0.031050289, -0.28688186)
+light_color = Color(0, 0.4333334, 1, 1)
+light_specular = 0.0
+omni_range = 0.055
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=499464537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.031, -0.287)
+light_color = Color(1, 0, 0, 1)
+light_specular = 0.0
+omni_range = 0.055
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=1396366057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04981695, 0.031050289, 0.287)
+light_color = Color(0, 0.4333334, 1, 1)
+light_specular = 0.0
+omni_range = 0.055
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=1518125096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.031, 0.287)
+light_color = Color(1, 0, 0, 1)
+light_specular = 0.0
+omni_range = 0.055
+
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="OnAnimationFinished"]

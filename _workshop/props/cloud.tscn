@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://qpfc0osrncte"]
+
+[ext_resource type="ArrayMesh" uid="uid://dxepqvnuedxi6" path="res://assets/meshes/Cloud.tres" id="1_ouu5s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mufnw"]
+transparency = 4
+albedo_color = Color(1, 1, 1, 0.5176471)
+
+[node name="Node3D" type="Node3D" unique_id=1461992248]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1703101280]
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGCombiner3D" unique_id=1580235267]
+transform = Transform3D(0.00012774864, -1, 0, 0.84707046, 0.00010821223, -0.53148055, 0.5314806, 6.788969e-05, 0.8470704, -0.28832573, 0.36683077, 0.13534784)
+radial_segments = 5
+rings = 4
+material = SubResource("StandardMaterial3D_mufnw")
+
+[node name="CSGSphere3D3" type="CSGSphere3D" parent="CSGCombiner3D" unique_id=2053239188]
+transform = Transform3D(4.3871398e-05, -0.34341967, 0, 0.29090065, 3.7162208e-05, -0.18252088, 0.1825209, 2.3314655e-05, 0.29090065, 0.024925292, 0.988363, -0.13084316)
+radial_segments = 5
+rings = 4
+material = SubResource("StandardMaterial3D_mufnw")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="CSGCombiner3D" unique_id=597440672]
+transform = Transform3D(0.00017078493, -1.3368825, 0, 1.1324337, 0.00014466704, -0.710527, 0.7105271, 9.0760535e-05, 1.1324335, 0.15196767, 1.1920929e-07, -0.3324015)
+radial_segments = 5
+rings = 4
+material = SubResource("StandardMaterial3D_mufnw")
+
+[node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="." unique_id=406654918]
+mesh = ExtResource("1_ouu5s")

@@ -11,8 +11,8 @@ transparency = 1
 albedo_color = Color(0.18, 0.8086668, 1, 0.15686275)
 
 [node name="ActionPointCog" type="Area3D" unique_id=972048041 node_paths=PackedStringArray("promptLabel")]
-collision_layer = 12
-collision_mask = 8
+collision_layer = 32
+collision_mask = 512
 script = ExtResource("1_axrcl")
 promptLabel = NodePath("Prompt")
 

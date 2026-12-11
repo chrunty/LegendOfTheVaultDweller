@@ -1,18 +1,30 @@
-using System.Threading.Tasks;
 using Godot;
 using Godot.Collections;
 
 [GlobalClass, Icon("res://addons/at-icons/node3d/door.svg")]
 public partial class DoorRig : BaseRig
 {
-	[Export] public bool Open { get; private set; } = false;
-    [Export] public bool Locked { get; private set; } = false;
+    public enum DoorStates { Closed, Opening, Open, Closing }
+
+    [ExportCategory("Door Settings")]
+    [Export] public DoorStates DoorState = DoorStates.Closed;
+    [Export] public bool Locked = false;
+    [Export] private SceneChangeCog sceneChange = null;
+
+    [ExportGroup("Animations")] 
     [Export] private AnimationCog doorAnimation = null;
     [Export] private AnimationCog handleAnimation = null;
-    [Export] private Array<AnimationCog> connectedLights = [];
+
+    [ExportGroup("Auto Close Timer")] 
     [Export] private TimerCog autoCloseTimer = null;
     [Export] private float autoCloseTime = 5f;
-    [Export] private SceneChangeCog sceneChange = null;
+
+    [ExportGroup("Connected Annimated Lights")] 
+    [Export] private Array<AnimationCog> connectedLights = [];
+    
+    [ExportGroup("Sfx")] 
+	[Export] private AudioStreamPlayer3D[] soundEffects = [];
+    [Export] private bool isOneTimeSound = false;
 
     private string openAnimation = "Open";
     private string spinAnimation = "Spin";
@@ -28,7 +40,7 @@ public partial class DoorRig : BaseRig
     {
         if (autoCloseTimer != null)
             autoCloseTimer.TimerTimeout += OnTimerTimeout;
-        if (Open)
+        if (DoorState == DoorStates.Open)
             OpenDoor();
     }
     
@@ -43,45 +55,71 @@ public partial class DoorRig : BaseRig
                 sceneChange.LoadScene();
                 return;
             }
-            if (Open == false)
+            if (DoorState != DoorStates.Open)
                 OpenDoor();
         }
-        if (Open == true)
+        if (DoorState == DoorStates.Open)
             CloseDoor();
     }
 
-    private async void OpenDoor()
+    public async void OpenDoor()
     {
+        DoorState = DoorStates.Opening;
         EmitSignal(SignalName.DoorOpening);
         handleAnimation?.PlayAnimation(openAnimation);
         ToggleConnectedLights(true);
+		if (soundEffects.Length > 0)
+		{
+            foreach (AudioStreamPlayer3D sfx in soundEffects)
+            {
+                sfx.Play();
+            }
+        }
         if (doorAnimation != null)
         {
             doorAnimation.PlayAnimation(openAnimation);
             await ToSignal(doorAnimation, AnimationCog.SignalName.AnimationFinished);
         }
         autoCloseTimer?.StartTimer(autoCloseTime);
-        Open = true;
+        DoorState = DoorStates.Open;
         EmitSignal(SignalName.DoorOpened);
     }
 
-    private async void CloseDoor()
+    public async void CloseDoor()
     {
+        DoorState = DoorStates.Closing;
         EmitSignal(SignalName.DoorClosing);
         handleAnimation?.PlayAnimation(openAnimation, true);
+		if (soundEffects.Length > 0 && !isOneTimeSound)
+		{
+            foreach (AudioStreamPlayer3D sfx in soundEffects)
+            {
+                if (sfx.Playing)
+                    sfx.Playing = false;
+                sfx.Play();
+            }
+        }
         if (doorAnimation != null)
         {
             doorAnimation.PlayAnimation(openAnimation, true);
             await ToSignal(doorAnimation, AnimationCog.SignalName.AnimationFinished);
         }
-        Open = false;
+		if (soundEffects.Length > 0 && isOneTimeSound)
+		{
+            foreach (AudioStreamPlayer3D sfx in soundEffects)
+            {
+                if (sfx.Playing)
+                    sfx.Playing = false;
+            }
+        }
+        DoorState = DoorStates.Closed;
         EmitSignal(SignalName.DoorClosed);
         ToggleConnectedLights(false);
     }
 
     private void OnTimerTimeout()
     {
-        if (Open)
+        if (DoorState == DoorStates.Open)
             CloseDoor();
     }
 

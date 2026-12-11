@@ -17,7 +17,7 @@ public partial class HudUiController : Node
 		EventBus.Instance.ConnectPlayerToSystems += OnConnectPlayerToSystems;
 		EventBus.Instance.PlayerOpenedInventory += OnPlayerOpenedInventory;
 		EventBus.Instance.PlayerOpenedContainer += OnPlayerOpenedContainer;
-		EventBus.Instance.PlayerClosedUi += OnPlayerClosedUi;
+		EventBus.Instance.CloseUi += OnCloseUi;
 	}
 
 	private void OnConnectPlayerToSystems(CharacterController _player)
@@ -66,7 +66,7 @@ public partial class HudUiController : Node
 		exitLabel.Visible = true;
 	}
 
-	private void OnPlayerClosedUi() => HideAllPanels();
+	private void OnCloseUi() => HideAllPanels();
 
 	private void HideAllPanels()
 	{

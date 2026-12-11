@@ -43,9 +43,10 @@ public partial class CharacterController : CharacterBody3D
 		{
 			brain.UpdateLook(delta);
 			Rotation = new Vector3(0f, brain.Yaw, 0f);
+			
+			// Updates the HeadRig rotation and positon.
+			headRig?.ProcessHead(brain.Pitch, delta, data.CrouchTransitionSpeed);
 		}
-		// Updates the HeadRig rotation and positon.
-		headRig?.ProcessHead(brain.Pitch, delta, data.CrouchTransitionSpeed);
 	}
 	#endregion
 
@@ -108,7 +109,7 @@ public partial class CharacterController : CharacterBody3D
 		}
 
 		if (intent.CloseUi)
-			EventBus.Instance.EmitSignal(EventBus.SignalName.PlayerClosedUi);
+			EventBus.Instance.EmitSignal(EventBus.SignalName.CloseUi);
 
 		Velocity = velocity;
 		MoveAndSlide();
@@ -132,7 +133,14 @@ public partial class CharacterController : CharacterBody3D
 		inventoryRig?.Init("Inventory");
 
 		if (isPlayer)
+		{
 			EventBus.Instance.EmitSignal(EventBus.SignalName.ConnectPlayerToSystems, this);
+			EventBus.Instance.FreezePlayer += OnFreezePlayer;
+			EventBus.Instance.UnfreezePlayer += OnUnfreezePlayer;
+		}
 	}
 	#endregion
+
+	private void OnFreezePlayer() => isFrozen = true;
+	private void OnUnfreezePlayer() => isFrozen = false;
 }

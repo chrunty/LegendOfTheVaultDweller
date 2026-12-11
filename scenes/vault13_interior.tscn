@@ -9,36 +9,36 @@
 [ext_resource type="PackedScene" uid="uid://dvtecss6g6gmh" path="res://prefabs/interactables/doors/vault_slim_door_interactable.tscn" id="6_md5dt"]
 [ext_resource type="PackedScene" uid="uid://ll067eirkuw" path="res://prefabs/interactables/doors/vault_wide_door_interactable.tscn" id="7_nydmr"]
 [ext_resource type="PackedScene" uid="uid://bqe61ago80q4t" path="res://_workshop/animations/elevator_door_animation.tscn" id="8_6somt"]
-[ext_resource type="PackedScene" uid="uid://nisulnil5fug" path="res://_workshop/props/vault_terminal_01.tscn" id="9_s5sgj"]
+[ext_resource type="PackedScene" uid="uid://nisulnil5fug" path="res://_workshop/props/furniture/vault_terminal_01.tscn" id="9_s5sgj"]
 [ext_resource type="PackedScene" uid="uid://blrfil2trqtcv" path="res://prefabs/interactables/action_point_cog.tscn" id="10_hhcyk"]
 [ext_resource type="PackedScene" uid="uid://dhy2ort72d5p0" path="res://prefabs/interactables/containers/wall_panel_interactable.tscn" id="11_voosw"]
 [ext_resource type="PackedScene" uid="uid://ds8h8ykaufu2p" path="res://_workshop/props/lights/vault_ceiling_alarm_light.tscn" id="12_66pe0"]
-[ext_resource type="PackedScene" uid="uid://dx252u4624r51" path="res://_workshop/props/vault_light_spot_01_mesh.tscn" id="13_xj61p"]
+[ext_resource type="PackedScene" uid="uid://dx252u4624r51" path="res://_workshop/props/lights/vault_light_spot_01_mesh.tscn" id="13_xj61p"]
 [ext_resource type="PackedScene" uid="uid://cor0jv0k00q8s" path="res://_workshop/props/vault_vent_02_mesh.tscn" id="14_fuktu"]
 [ext_resource type="PackedScene" uid="uid://rpm4gjn8makd" path="res://prefabs/interactables/vault_elevator_terminal_interactable.tscn" id="15_s47jm"]
 [ext_resource type="PackedScene" uid="uid://cka0563lm0vip" path="res://prefabs/interactables/containers/locker_interactable.tscn" id="16_o36xg"]
 [ext_resource type="PackedScene" uid="uid://cacojlr8bb21p" path="res://_workshop/props/lights/vault_ceiling_light.tscn" id="17_y6fjs"]
 [ext_resource type="PackedScene" uid="uid://c1wuholy2kpey" path="res://_workshop/props/pipe_01_mesh.tscn" id="18_060nr"]
-[ext_resource type="PackedScene" uid="uid://5fk3c2be01uf" path="res://_workshop/props/vault_terminal_02.tscn" id="19_eku3r"]
+[ext_resource type="PackedScene" uid="uid://5fk3c2be01uf" path="res://_workshop/props/furniture/vault_terminal_02.tscn" id="19_eku3r"]
 [ext_resource type="PackedScene" uid="uid://wsj4t0yj33np" path="res://_workshop/props/vault_vent_01_mesh.tscn" id="20_mnwjd"]
-[ext_resource type="PackedScene" uid="uid://citcsjvtq5k3o" path="res://_workshop/props/vault_terminal_03_mesh.tscn" id="21_ujxo4"]
-[ext_resource type="PackedScene" uid="uid://dp4lgh7uv4l1e" path="res://_workshop/props/vault_terminal_04_mesh.tscn" id="22_h0tst"]
-[ext_resource type="PackedScene" uid="uid://cwfh2qsdkgui1" path="res://_workshop/props/vault_chair_01_mesh.tscn" id="23_0r78k"]
+[ext_resource type="PackedScene" uid="uid://citcsjvtq5k3o" path="res://_workshop/props/furniture/vault_terminal_03_mesh.tscn" id="21_ujxo4"]
+[ext_resource type="PackedScene" uid="uid://dp4lgh7uv4l1e" path="res://_workshop/props/furniture/vault_terminal_04_mesh.tscn" id="22_h0tst"]
+[ext_resource type="PackedScene" uid="uid://cwfh2qsdkgui1" path="res://_workshop/props/furniture/vault_chair_01_mesh.tscn" id="23_0r78k"]
 [ext_resource type="PackedScene" uid="uid://blvawwx34wiqu" path="res://_workshop/props/vault_vent_03_mesh.tscn" id="24_n4j7x"]
-[ext_resource type="PackedScene" uid="uid://c36pbajmhavn2" path="res://_workshop/props/vault_table_01_mesh.tscn" id="25_beyf8"]
+[ext_resource type="PackedScene" uid="uid://c36pbajmhavn2" path="res://_workshop/props/furniture/vault_table_01_mesh.tscn" id="25_beyf8"]
 [ext_resource type="PackedScene" uid="uid://dbfxe5nuoll63" path="res://prefabs/interactables/containers/medkit_wall_interactable.tscn" id="26_q0b6q"]
-[ext_resource type="PackedScene" uid="uid://c22t34sksh4xe" path="res://_workshop/props/vault_bed_01_mesh.tscn" id="27_wwlq7"]
+[ext_resource type="PackedScene" uid="uid://c22t34sksh4xe" path="res://_workshop/props/furniture/vault_bed_01_mesh.tscn" id="27_wwlq7"]
 [ext_resource type="PackedScene" uid="uid://ip8lpmbnui1d" path="res://prefabs/characters/player.tscn" id="28_bvqrr"]
 [ext_resource type="PackedScene" uid="uid://bauy31jjo8olp" path="res://_workshop/props/camera_arm.tscn" id="29_ckrsa"]
 [ext_resource type="PackedScene" uid="uid://ddoy7jc17gofj" path="res://_workshop/props/camera.tscn" id="30_4qowv"]
-[ext_resource type="PackedScene" uid="uid://dbibfef8yggmq" path="res://_workshop/props/lights/vault_tall_ceiling_light.tscn" id="31_pwwoh"]
+[ext_resource type="PackedScene" uid="uid://dbibfef8yggmq" path="res://_workshop/props/lights/vault_ceiling_light_01_tall.tscn" id="31_pwwoh"]
 [ext_resource type="PackedScene" uid="uid://3vaxd262fqlk" path="res://_workshop/props/vault_corner_vent_01_mesh.tscn" id="32_h0irb"]
-[ext_resource type="PackedScene" uid="uid://dnt65noecdymi" path="res://_workshop/props/vault_light_ceiling_01_mesh.tscn" id="33_ae0vw"]
-[ext_resource type="PackedScene" uid="uid://cowdn5aaq6bna" path="res://_workshop/props/office_chair_01_mesh.tscn" id="34_7dtnm"]
+[ext_resource type="PackedScene" uid="uid://dnt65noecdymi" path="res://_workshop/props/lights/vault_light_ceiling_01_mesh.tscn" id="33_ae0vw"]
+[ext_resource type="PackedScene" uid="uid://cowdn5aaq6bna" path="res://_workshop/props/furniture/office_chair_01_mesh.tscn" id="34_7dtnm"]
 [ext_resource type="MeshLibrary" uid="uid://bi5i7p177p78y" path="res://assets/tile_sets/cave/Cave_Floors.meshlib" id="35_31pk6"]
 [ext_resource type="MeshLibrary" uid="uid://cwiv5hajwmpjd" path="res://assets/tile_sets/cave/Cave_Walls.meshlib" id="36_c6tig"]
 [ext_resource type="MeshLibrary" uid="uid://c8b1p607lqf7c" path="res://assets/tile_sets/cave/Cave_Ceilings.meshlib" id="37_jwxpf"]
-[ext_resource type="PackedScene" uid="uid://cen1lg62vog4p" path="res://_workshop/props/vault_overseer_desk_mesh.tscn" id="38_11chu"]
+[ext_resource type="PackedScene" uid="uid://cen1lg62vog4p" path="res://_workshop/props/furniture/vault_overseer_desk_mesh.tscn" id="38_11chu"]
 [ext_resource type="PackedScene" uid="uid://dc86yndw7v1p7" path="res://prefabs/interactables/elevator_interactable.tscn" id="39_tyhsk"]
 [ext_resource type="PackedScene" uid="uid://d3odwnmkl2blw" path="res://prefabs/characters/npc.tscn" id="40_e8f5n"]
 
@@ -128,6 +128,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
 mesh_library = ExtResource("1_obalb")
 cell_size = Vector3(1, 3.5, 1)
 cell_center_y = false
+collision_mask = 15
 data = {
 "cells": PackedInt32Array(65531, 65535, 1441793, 65527, 9, 1048577, 8, 0, 1441793, 8, 4, 655361, 6, 6, 1441796, 2, 7, 1441796, 65533, 9, 655361, 65533, 7, 1, 6, 4, 1, 65534, 0, 5, 2, 0, 655365, 8, 1, 1048578, 8, 2, 1048578, 8, 3, 1048578, 65527, 65535, 2, 65528, 65535, 2, 65529, 65535, 12, 65530, 65535, 3, 65532, 0, 12, 65533, 0, 3, 7, 0, 3, 6, 0, 12, 5, 0, 655362, 4, 0, 12, 3, 0, 3, 6, 5, 1048578, 6, 7, 1441804, 6, 8, 1441804, 2, 8, 1048588, 3, 9, 655372, 4, 9, 655372, 5, 9, 655372, 6, 9, 655361, 2, 9, 1048577, 1, 7, 655362, 0, 7, 655362, 65535, 7, 655362, 65533, 8, 1441794, 65532, 9, 655372, 65531, 9, 655372, 65530, 9, 2, 65529, 9, 655372, 65528, 9, 655372, 65527, 8, 1441794, 2, 65535, 1441804, 2, 65534, 1441805, 2, 65533, 1441795, 2, 65532, 1441804, 2, 65531, 1441795, 2, 65530, 1441805, 2, 65529, 1441804, 2, 65528, 1441793, 65534, 65535, 1048588, 65534, 65534, 1048589, 65534, 65533, 1048579, 65534, 65532, 1048588, 65534, 65531, 1048579, 65534, 65530, 1048589, 65534, 65529, 1048588, 65534, 65528, 1, 0, 0, 11, 4, 6, 10, 7, 4, 2, 2, 1, 1441795, 2, 5, 1441794, 2, 4, 1441792, 2, 2, 1048576, 65524, 65535, 1, 65524, 0, 1048579, 65524, 1, 1048578, 65525, 65535, 3, 65526, 65535, 12, 65531, 0, 1048577, 65524, 6, 1048579, 65524, 5, 1048580, 65524, 4, 1441794, 65524, 3, 1441794, 65524, 2, 1441794, 65528, 5, 655368, 65525, 5, 6, 65526, 5, 655366, 65533, 5, 655366, 65529, 5, 6, 65532, 5, 7, 65531, 5, 7, 65530, 5, 7, 65534, 7, 655364, 65534, 5, 1441796, 65534, 6, 1441795, 65534, 4, 1048584, 65534, 2, 1048578, 65534, 1, 1048579, -65534, 9, 1048577, -65534, 6, 1, -65530, 6, 1441793, -65530, 9, 655361, -65531, 9, 655372, -65532, 9, 655372, -65533, 9, 655372, -65534, 8, 1048588, -65534, 7, 1048588, -65533, 6, 12, -65532, 6, 12, -65531, 6, 12, -65530, 7, 1441804, -65530, 8, 1441804, -131070, 9, 1048577, -131070, 6, 1, -131066, 6, 1441793, -131066, 9, 655361, -131066, 7, 1441804, -131066, 8, 1441804, -131069, 6, 12, -131068, 6, 12, -131067, 6, 12, -131070, 7, 1048588, -131070, 8, 1048588, -131069, 9, 655372, -131067, 9, 655372, 2, 6, 1048580, 65524, 7, 1048577, 65525, 7, 2, 65526, 7, 2, 65527, 7, 1441793, 0, 65527, 655369, -131068, 9, 655372, 65541, 6, 12, 65540, 6, 12, 65539, 6, 12, 65542, 7, 1441804, 65542, 8, 1441804, 65541, 9, 655372, 65540, 9, 655372, 65539, 9, 655372, 65538, 8, 1048588, 65538, 7, 1048588, 65538, 6, 1, 65542, 6, 1441793, 65542, 9, 655361, 65538, 9, 1048577)
 }
@@ -138,6 +139,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
 mesh_library = ExtResource("1_obalb")
 cell_size = Vector3(1, 3.5, 1)
 cell_center_y = false
+collision_mask = 15
 data = {
 "cells": PackedInt32Array(65531, 65535, 1441793, 65527, 9, 1048577, 8, 0, 1441793, 8, 4, 655361, 6, 6, 1441796, 2, 7, 1441796, 65533, 9, 655361, 65533, 7, 1, 6, 4, 1, 65534, 0, 5, 2, 0, 655365, 8, 1, 1048578, 8, 2, 1048578, 8, 3, 1048578, 65527, 65535, 2, 65528, 65535, 2, 65529, 65535, 12, 65530, 65535, 3, 65532, 0, 12, 65533, 0, 3, 7, 0, 3, 6, 0, 12, 5, 0, 655362, 4, 0, 12, 3, 0, 3, 6, 5, 1048578, 6, 7, 1441804, 6, 8, 1441804, 2, 8, 1048588, 3, 9, 655372, 4, 9, 655372, 5, 9, 655372, 6, 9, 655361, 2, 9, 1048577, 1, 7, 655362, 0, 7, 655362, 65535, 7, 655362, 65533, 8, 1441794, 65532, 9, 655372, 65531, 9, 655372, 65530, 9, 2, 65529, 9, 655372, 65528, 9, 655372, 65527, 8, 1441794, 2, 65535, 1441804, 2, 65534, 1441805, 2, 65533, 1441795, 2, 65532, 1441804, 2, 65531, 1441795, 2, 65530, 1441805, 2, 65529, 1441804, 2, 65528, 1441793, 65534, 65535, 1048588, 65534, 65534, 1048589, 65534, 65533, 1048579, 65534, 65532, 1048588, 65534, 65531, 1048579, 65534, 65530, 1048589, 65534, 65529, 1048588, 65534, 65528, 1, 0, 0, 11, 4, 6, 10, 7, 4, 2, 2, 1, 1441795, 2, 5, 1441794, 2, 4, 1441792, 2, 2, 1048576, 65524, 65535, 1, 65524, 0, 1048579, 65524, 1, 1048578, 65525, 65535, 3, 65526, 65535, 12, 65531, 0, 1048577, 65524, 6, 1048579, 65524, 5, 1048580, 65524, 4, 1441794, 65524, 3, 1441794, 65524, 2, 1441794, 65528, 5, 655368, 65525, 5, 6, 65526, 5, 655366, 65533, 5, 655366, 65529, 5, 6, 65532, 5, 7, 65531, 5, 7, 65530, 5, 7, 65534, 7, 655364, 65534, 5, 1441796, 65534, 6, 1441795, 65534, 4, 1048584, 65534, 2, 1048578, 65534, 1, 1048579, -65534, 9, 1048577, -65534, 6, 1, -65530, 6, 1441793, -65530, 9, 655361, -65531, 9, 655372, -65532, 9, 655372, -65533, 9, 655372, -65534, 8, 1048588, -65534, 7, 1048588, -65533, 6, 12, -65532, 6, 12, -65531, 6, 12, -65530, 7, 1441804, -65530, 8, 1441804, -131070, 9, 1048577, -131070, 6, 1, -131066, 6, 1441793, -131066, 9, 655361, -131066, 7, 1441804, -131066, 8, 1441804, -131069, 6, 12, -131068, 6, 12, -131067, 6, 12, -131070, 7, 1048588, -131070, 8, 1048588, -131069, 9, 655372, -131067, 9, 655372, 2, 6, 1048580, 65524, 7, 1048577, 65525, 7, 2, 65526, 7, 2, 65527, 7, 1441793, 0, 65527, 655369, -131068, 9, 655372, 65541, 6, 12, 65540, 6, 12, 65539, 6, 12, 65542, 7, 1441804, 65542, 8, 1441804, 65541, 9, 655372, 65540, 9, 655372, 65539, 9, 655372, 65538, 8, 1048588, 65538, 7, 1048588, 65538, 6, 1, 65542, 6, 1441793, 65542, 9, 655361, 65538, 9, 1048577)
 }
@@ -147,6 +149,7 @@ metadata/_editor_floor_ = Vector3(0, 1, 0)
 mesh_library = ExtResource("2_hwpmp")
 cell_size = Vector3(1, 3.5, 1)
 cell_center_y = false
+collision_mask = 15
 data = {
 "cells": PackedInt32Array(65535, 65529, 1, 65534, 65529, 1, 1, 65529, 1, 0, 65529, 1, 65534, 65530, 1, 65534, 65531, 1, 65534, 65532, 1, 65534, 65533, 1, 65534, 65534, 1, 65534, 65535, 1, 65535, 65535, 1, 65535, 65534, 1, 0, 65534, 1, 0, 65535, 1, 1, 65535, 1, 1, 65534, 1, 0, 65533, 1, 65535, 65533, 1, 1, 65533, 1, 1, 65532, 1, 1, 65531, 1, 1, 65530, 1, 0, 65530, 1, 65535, 65530, 1, 65535, 65531, 1, 65535, 65532, 1, 0, 65532, 1, 0, 65531, 1, 2, 3, 0, 2, 4, 1048576, 2, 5, 1, 3, 3, 1048576, 3, 4, 1048576, 3, 5, 1, 4, 3, 1048576, 4, 4, 655360, 4, 5, 1, 5, 3, 1048576, 5, 4, 655360, 5, 5, 1, 2, 0, 1, 2, 1, 1048576, 2, 2, 0, 3, 0, 1, 3, 1, 0, 3, 2, 0, 4, 0, 1, 4, 1, 0, 4, 2, 1048576, 5, 0, 1, 5, 1, 1441792, 5, 2, 1441792, 6, 0, 1, 6, 1, 0, 6, 2, 1441792, 6, 3, 1441792, 7, 0, 1, 7, 1, 1048576, 7, 2, 1048576, 7, 3, 1441792, 65534, 0, 1, 65534, 1, 1048576, 65534, 2, 1441792, 65534, 3, 1048576, 65534, 4, 1048576, 65534, 5, 1048576, 65534, 6, 1, 65535, 0, 1, 65535, 1, 1048576, 65535, 2, 1048576, 65535, 3, 1048576, 65535, 4, 1441792, 65535, 5, 1441792, 65535, 6, 1, 0, 0, 1, 0, 1, 0, 0, 2, 1048576, 0, 3, 0, 0, 4, 0, 0, 5, 1048576, 0, 6, 1, 1, 0, 1, 1, 1, 1048576, 1, 2, 1048576, 1, 3, 0, 1, 4, 1048576, 1, 5, 1048576, 1, 6, 1, 65525, 65535, 1, 65525, 0, 655360, 65525, 1, 655360, 65525, 2, 655360, 65525, 3, 1441792, 65525, 4, 1, 65526, 65535, 1, 65526, 0, 1048576, 65526, 1, 1048576, 65526, 2, 1441792, 65526, 3, 1048576, 65526, 4, 1, 65527, 65535, 1, 65527, 0, 1441792, 65527, 1, 1048576, 65527, 2, 655360, 65527, 3, 655360, 65527, 4, 1, 65528, 65535, 1, 65528, 0, 1441792, 65528, 1, 1048576, 65528, 2, 655360, 65528, 3, 655360, 65528, 4, 1, 65529, 65535, 1, 65529, 0, 0, 65529, 1, 0, 65529, 2, 1048576, 65529, 3, 655360, 65529, 4, 1, 65530, 65535, 1, 65530, 0, 1048576, 65530, 1, 0, 65530, 2, 0, 65530, 3, 1048576, 65530, 4, 1, 65531, 0, 1048576, 65531, 1, 0, 65531, 2, 0, 65531, 3, 0, 65531, 4, 1, 65532, 0, 1048576, 65532, 1, 0, 65532, 2, 1048576, 65532, 3, 0, 65532, 4, 1, 65533, 0, 1048576, 65533, 1, 1048576, 65533, 2, 1048576, 65533, 3, 1048576, 65533, 4, 1, 65525, 5, 0, 65525, 6, 1048576, 65526, 5, 1048576, 65526, 6, 1048576, 65527, 5, 1048576, 65527, 6, 655360, 65528, 5, 1048576, 65528, 6, 655360, 65529, 5, 1048576, 65529, 6, 655360, 65530, 5, 1048576, 65530, 6, 655360, 65531, 5, 1048576, 65531, 6, 655360, 65532, 5, 655360, 65532, 6, 655360, 65533, 5, 1, 65533, 6, 1, 65527, 7, 1048576, 65527, 8, 1048576, 65528, 7, 655360, 65528, 8, 1048576, 65529, 7, 655360, 65529, 8, 655360, 65530, 7, 1441792, 65530, 8, 1048576, 65531, 7, 1441792, 65531, 8, 0, 65532, 7, 1441792, 65532, 8, 1048576, 1, 65528, 1, 0, 65528, 1, 65535, 65528, 1, 65534, 65528, 1, 65524, 4, 1, 65524, 3, 655360, 65524, 2, 655360, 65524, 1, 655360, 65524, 0, 655360, 65524, 65535, 1, 65524, 6, 1441793, 65524, 5, 1441793)
 }
@@ -156,6 +159,7 @@ metadata/_editor_floor_ = Vector3(0, 0, 0)
 mesh_library = ExtResource("3_uuy6r")
 cell_size = Vector3(1, 3.5, 1)
 cell_center_y = false
+collision_mask = 15
 data = {
 "cells": PackedInt32Array(65534, 65528, 655360, 65534, 65529, 655360, 65534, 65530, 655360, 65534, 65531, 655360, 65534, 65532, 655360, 65534, 65533, 655360, 65534, 65534, 655360, 65534, 65535, 655360, 65535, 65528, 655360, 65535, 65529, 655360, 65535, 65530, 655360, 65535, 65531, 655360, 65535, 65532, 655360, 65535, 65533, 655360, 65535, 65534, 655360, 65535, 65535, 655360, 0, 65528, 655360, 0, 65529, 655360, 0, 65530, 655360, 0, 65531, 655360, 0, 65532, 655360, 0, 65533, 655360, 0, 65534, 655360, 0, 65535, 655360, 1, 65528, 655360, 1, 65529, 655360, 1, 65530, 655360, 1, 65531, 655360, 1, 65532, 655360, 1, 65533, 655360, 1, 65534, 655360, 1, 65535, 655360, 65525, 0, 655360, 65525, 1, 655360, 65525, 2, 655360, 65525, 3, 655360, 65526, 0, 655360, 65526, 1, 655360, 65526, 2, 655360, 65526, 3, 655360, 65527, 0, 655360, 65527, 1, 655360, 65527, 2, 655360, 65527, 3, 655360, 65528, 0, 655360, 65528, 1, 655360, 65528, 2, 655360, 65528, 3, 655360, 65529, 0, 655360, 65529, 1, 655360, 65529, 2, 655360, 65529, 3, 655360, 65530, 0, 655360, 65530, 1, 655360, 65530, 2, 655360, 65530, 3, 655360, 65531, 0, 655360, 65531, 1, 655360, 65531, 2, 655360, 65531, 3, 655360, 65532, 0, 655360, 65532, 1, 655360, 65532, 2, 655360, 65532, 3, 655360, 65533, 0, 655360, 65533, 1, 655360, 65533, 2, 655360, 65533, 3, 655360, 65534, 0, 655360, 65534, 1, 655360, 65534, 2, 655360, 65534, 3, 655360, 65535, 0, 655360, 65535, 1, 655360, 65535, 2, 655360, 65535, 3, 655360, 0, 0, 655360, 0, 1, 655360, 0, 2, 655360, 0, 3, 655360, 1, 0, 655360, 1, 1, 655360, 1, 2, 655360, 1, 3, 655360, 2, 0, 655360, 2, 1, 655360, 2, 2, 655360, 2, 3, 655360, 3, 0, 655360, 3, 1, 655360, 3, 2, 655360, 3, 3, 655360, 4, 0, 655360, 4, 1, 655360, 4, 2, 655360, 4, 3, 655360, 5, 0, 655360, 5, 1, 655360, 5, 2, 655360, 5, 3, 655360, 6, 0, 655360, 6, 1, 655360, 6, 2, 655360, 6, 3, 655360, 7, 0, 655360, 7, 1, 655360, 7, 2, 655360, 7, 3, 655360, 65525, 65535, 655360, 65526, 65535, 655360, 65527, 65535, 655360, 65528, 65535, 655360, 65529, 65535, 655360, 65530, 65535, 655360, 65525, 4, 655360, 65525, 5, 655360, 65525, 6, 655360, 65526, 4, 655360, 65526, 5, 655360, 65526, 6, 655360, 65527, 4, 655360, 65527, 5, 655360, 65527, 6, 655360, 65528, 4, 655360, 65528, 5, 655360, 65528, 6, 655360, 65529, 4, 655360, 65529, 5, 655360, 65529, 6, 655360, 65530, 4, 655360, 65530, 5, 655360, 65530, 6, 655360, 65531, 4, 655360, 65531, 5, 655360, 65531, 6, 655360, 65532, 4, 655360, 65532, 5, 655360, 65532, 6, 655360, 65533, 4, 655360, 65533, 5, 655360, 65533, 6, 655360, 65534, 4, 655360, 65534, 5, 655360, 65534, 6, 655360, 65535, 4, 655360, 65535, 5, 655360, 65535, 6, 655360, 0, 4, 655360, 0, 5, 655360, 0, 6, 655360, 1, 4, 655360, 1, 5, 655360, 2, 4, 655360, 2, 5, 655360, 3, 4, 655360, 3, 5, 655360, 5, 4, 655360, 5, 5, 655360, 65527, 7, 655360, 65527, 8, 655360, 65528, 7, 655360, 65528, 8, 655360, 65529, 7, 655360, 65529, 8, 655360, 65530, 7, 655360, 65530, 8, 655360, 65531, 7, 655360, 65531, 8, 655360, 65532, 7, 655360, 65532, 8, 655360, 65524, 65535, 655360, 65524, 0, 655360, 65524, 1, 655360, 65524, 2, 655360, 65524, 3, 655360, 65524, 4, 655360, 65524, 5, 655360, 65524, 6, 655360, 4, 4, 655360, 4, 5, 655360, 65541, 6, 1048576, 65541, 7, 1048576, 65541, 8, 1048576, 65540, 8, 1048576, 65539, 8, 1048576, 65538, 8, 1048576, 65538, 7, 1048576, 65538, 6, 1048576, 65539, 6, 1048576, 65540, 6, 1048576, 65540, 7, 1048576, 65539, 7, 1048576, 1, 6, 1048576)
 }
@@ -197,7 +201,7 @@ script = null
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
 
 [node name="Area3D" type="Area3D" parent="Stage/VaultLevel01/Rooms/Airlock" unique_id=1578660713]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
 collision_layer = 0
 collision_mask = 18
 
@@ -213,6 +217,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.75
 
 [node name="ActionPointCog" parent="Stage/VaultLevel01/Rooms/Airlock/Interactables/VaultTerminal01" unique_id=1596821526 instance=ExtResource("10_hhcyk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19999981)
+collision_layer = 8
 
 [node name="WallPanellInteractable" parent="Stage/VaultLevel01/Rooms/Airlock/Interactables" unique_id=1136316784 instance=ExtResource("11_voosw")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.5, 0, -3)
@@ -462,6 +467,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.75
 
 [node name="VaultLevel02" type="Node3D" parent="Stage" unique_id=1357058062]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14, 0)
+visible = false
 
 [node name="CeilingGridMap" type="GridMap" parent="Stage/VaultLevel02" unique_id=1856450826 groups=["GridMap", "Nav Mesh"]]
 mesh_library = ExtResource("3_uuy6r")
@@ -1108,6 +1114,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
 
 [node name="VaultLevel03" type="Node3D" parent="Stage" unique_id=1140799596]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -24.5, 0)
+visible = false
 
 [node name="CeilingGridMap" type="GridMap" parent="Stage/VaultLevel03" unique_id=469708499 groups=["GridMap", "Nav Mesh"]]
 mesh_library = ExtResource("3_uuy6r")
@@ -1914,6 +1921,7 @@ transform = Transform3D(-5.9604645e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 
 
 [node name="CaveGridMap" type="Node3D" parent="Stage" unique_id=350168834]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -24.5, 0)
+visible = false
 
 [node name="CaveFloorGridMap" type="GridMap" parent="Stage/CaveGridMap" unique_id=659087259 groups=["Nav Mesh"]]
 mesh_library = ExtResource("35_31pk6")
@@ -1972,21 +1980,27 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 0
 
 [node name="NPC" parent="NPCs" unique_id=2070181425 instance=ExtResource("40_e8f5n")]
 transform = Transform3D(-0.26064175, 0, 0.96543545, 0, 1, 0, -0.96543545, 0, -0.26064175, -0.6750253, 0.1427511, 5.931342)
+collision_mask = 15
 
 [node name="NPC2" parent="NPCs" unique_id=401231717 instance=ExtResource("40_e8f5n")]
 transform = Transform3D(0.99954295, 0, -0.030225888, 0, 1, 0, 0.030225888, 0, 0.99954295, 4.982561, 1.1920929e-07, 1.1475792)
+collision_mask = 15
 
 [node name="NPC3" parent="NPCs" unique_id=512020895 instance=ExtResource("40_e8f5n")]
 transform = Transform3D(0.9825939, 0, 0.18576592, 0, 1, 0, -0.18576592, 0, 0.9825939, -5.7376485, 1.1920929e-07, 4.162796)
+collision_mask = 15
 
 [node name="NPC4" parent="NPCs" unique_id=1913078679 instance=ExtResource("40_e8f5n")]
 transform = Transform3D(-0.25900477, 0, -0.9658761, 0, 1, 0, 0.9658761, 0, -0.25900477, -4.575538, 2.3841858e-07, 1.0141634)
+collision_mask = 15
 
 [node name="NPC5" parent="NPCs" unique_id=231784655 instance=ExtResource("40_e8f5n")]
 transform = Transform3D(0.7942899, 0, 0.60753876, 0, 1, 0, -0.60753876, 0, 0.7942899, -5.811204, 1.1920929e-07, 7.0277)
+collision_mask = 15
 
 [node name="NPC6" parent="NPCs" unique_id=1130392302 instance=ExtResource("40_e8f5n")]
 transform = Transform3D(-0.9732548, 0, 0.22972761, 0, 1, 0, -0.22972761, 0, -0.9732548, -6.401256, 1.1920929e-07, 5.575696)
+collision_mask = 15
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=426422522]
 visible = false

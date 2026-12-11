@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://blrfil2trqtcv" path="res://prefabs/interactables/action_point_cog.tscn" id="4_xdrms"]
 [ext_resource type="PackedScene" uid="uid://bqe61ago80q4t" path="res://_workshop/animations/elevator_door_animation.tscn" id="4_yf7hw"]
 [ext_resource type="Script" uid="uid://b2dl4un3bygmo" path="res://scripts/shared/cogs/TimerCog.cs" id="6_gxlff"]
-[ext_resource type="PackedScene" uid="uid://coty35x7ky28m" path="res://_workshop/props/vault_light_tall_ceiling_01_mesh.tscn" id="6_yf7hw"]
+[ext_resource type="PackedScene" uid="uid://coty35x7ky28m" path="res://_workshop/props/lights/vault_light_ceiling_01_tall_mesh.tscn" id="6_yf7hw"]
 [ext_resource type="PackedScene" uid="uid://65dgrh2twijb" path="res://_workshop/animations/vault_door_panel_animation.tscn" id="9_tyt82"]
 
 [node name="ElevatorInteractable" type="Node3D" unique_id=980242975 node_paths=PackedStringArray("actionPoints", "rigs")]

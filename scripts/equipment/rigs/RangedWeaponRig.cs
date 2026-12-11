@@ -34,6 +34,7 @@ public partial class RangedWeaponRig : BaseRig, IWeapon
 		};
 
 		ammoCog.InitializeAmmo(magazineTrait.AmmoTypes[0], magazineTrait.MaxAmmo, 0);
+		EventBus.Instance.EmitSignal(EventBus.SignalName.AmmoUpdated, ammoCog.CurrentAmmo, ammoCog.MaxAmmo);
 	}
 	public void Fire(Vector3 target)
 	{
@@ -51,6 +52,7 @@ public partial class RangedWeaponRig : BaseRig, IWeapon
 		{
 			animationCog.PlayAnimation("no_ammo");
 		}
+		EventBus.Instance.EmitSignal(EventBus.SignalName.AmmoUpdated, ammoCog.CurrentAmmo, ammoCog.MaxAmmo);
 	}
 
 	public void Reload(int qty)
@@ -64,6 +66,7 @@ public partial class RangedWeaponRig : BaseRig, IWeapon
 			ammoCog.Reload(magazineTrait.MaxAmmo - ammoCog.CurrentAmmo);
 			GD.Print("Reloading main hand weapon.");
 		}
+		EventBus.Instance.EmitSignal(EventBus.SignalName.AmmoUpdated, ammoCog.CurrentAmmo, ammoCog.MaxAmmo);
 	}
 
 	public void Aim(Vector3 target)

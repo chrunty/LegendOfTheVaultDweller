@@ -24,7 +24,6 @@ public partial class MovementRig : BaseRig
 	[ExportCategory("Required Movement Nodes")]
 	[Export] private CollisionShape3D collisionShape = null;
 	[Export] private AnimationTree playerAnimationTree = null;
-	[Export] private LookAtModifier3D clavicle, upperarm, lowerarm, hand;
 	[Export] private Marker3D heightMarker = null;
 	[Export] private RayCast3D standUpCast = null;
 
@@ -36,6 +35,7 @@ public partial class MovementRig : BaseRig
 
 	[ExportGroup("Aim Settings")]
 	[Export] private float aimSpeed = 4.75f;
+	[Export] private LookAtModifier3D clavicle, upperarm, lowerarm, hand;
 	#endregion
 
 	#region Animation Vars
@@ -243,14 +243,14 @@ public partial class MovementRig : BaseRig
 
 	private void HandleAiming(float delta)
 	{
-		if (isAiming)
+		if (clavicle != null && upperarm != null && lowerarm != null && hand != null && isAiming)
 		{
 			clavicle.Influence = Mathf.Lerp(clavicle.Influence, clavicleInfluence, aimSpeed * delta);
 			upperarm.Influence = Mathf.Lerp(upperarm.Influence, upperarmInfluence, aimSpeed * delta);
 			lowerarm.Influence = Mathf.Lerp(lowerarm.Influence, lowerarmInfluence, aimSpeed * delta);
 			hand.Influence = Mathf.Lerp(hand.Influence, handInfluence, aimSpeed * delta);
 		}
-		else
+		else if (clavicle != null && upperarm != null && lowerarm != null && hand != null && !isAiming)
 		{
 			clavicle.Influence = Mathf.Lerp(clavicle.Influence, 0f, aimSpeed * delta);
 			upperarm.Influence = Mathf.Lerp(upperarm.Influence, 0f, aimSpeed * delta);

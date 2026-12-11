@@ -1,8 +1,9 @@
 [gd_scene format=4 uid="uid://dx252u4624r51"]
 
-[ext_resource type="Material" uid="uid://ba5h62h418g4a" path="res://assets/Materials/Vault/vault_floor_01.tres" id="1_rhxxd"]
-[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/Materials/Vault/vault_trim.tres" id="2_rhxxd"]
-[ext_resource type="Material" uid="uid://cwinmwh6repgg" path="res://assets/Materials/Misc/light_glass.tres" id="3_3lntj"]
+[ext_resource type="Material" uid="uid://ba5h62h418g4a" path="res://assets/materials/vault/vault_floor_01.tres" id="1_rhxxd"]
+[ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/materials/vault/vault_trim.tres" id="2_rhxxd"]
+[ext_resource type="Material" uid="uid://cwinmwh6repgg" path="res://assets/materials/misc/light_glass.tres" id="3_3lntj"]
+[ext_resource type="Script" uid="uid://dmsqn0llp8vqf" path="res://scripts/scene_tools/ShootableLight.cs" id="4_6qkqj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_614pm"]
 albedo_color = Color(0, 0, 0, 1)
@@ -143,7 +144,6 @@ sides = 10
 material = ExtResource("3_3lntj")
 
 [node name="LightSwitch" type="Node3D" parent="." unique_id=1253456221]
-unique_name_in_owner = true
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="LightSwitch" unique_id=1399121790]
 transform = Transform3D(0.9659258, -0.25, -0.066987306, 0, -0.25881907, 0.9659258, -0.25881904, -0.93301266, -0.25000003, 0.35000002, 2.5000324, -0.32475433)
@@ -239,7 +239,9 @@ distance_fade_length = 15.0
 omni_range = 0.25
 omni_attenuation = 2.0
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1925774447]
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1925774447 node_paths=PackedStringArray("lights")]
+script = ExtResource("4_6qkqj")
+lights = [NodePath("../LightSwitch/CSGCylinder3D/SpotLight3D"), NodePath("../LightSwitch/CSGCylinder3D/SpotLight3D/OmniLight3D"), NodePath("../LightSwitch/CSGCylinder3D/SpotLight3D/OmniLight3D2"), NodePath("../LightSwitch/CSGCylinder3D2/SpotLight3D2"), NodePath("../LightSwitch/CSGCylinder3D2/SpotLight3D2/OmniLight3D"), NodePath("../LightSwitch/CSGCylinder3D2/SpotLight3D2/OmniLight3D2")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=239283284]
 shape = SubResource("ConvexPolygonShape3D_6ynhw")

@@ -17,7 +17,7 @@ public partial class PlayerBrain : BaseBrain
 		set
 		{
 			isMouseLocked = value;
-			Input.MouseMode = value ? Input.MouseModeEnum.Captured : Input.MouseModeEnum.Visible;
+			Input.MouseMode = isMouseLocked ? Input.MouseModeEnum.Captured : Input.MouseModeEnum.Visible;
 		}
 	}
 	#endregion
@@ -28,6 +28,9 @@ public partial class PlayerBrain : BaseBrain
 	{
 		base.Init(body);
 		IsMouseLocked = true;
+
+		EventBus.Instance.EnterUiMode += OnEnterUiMode;
+		EventBus.Instance.ExitUiMode += OnExitUiMode;
 	}
 	#endregion
 
@@ -52,7 +55,9 @@ public partial class PlayerBrain : BaseBrain
 		if (input.DebugMouseLockTogglePressed)
 			IsMouseLocked = !IsMouseLocked;
 		if (input.CloseUiPressed)
-			EventBus.Instance.EmitSignal(EventBus.SignalName.PlayerClosedUi);
+			EventBus.Instance.EmitSignal(EventBus.SignalName.CloseUi);
+		if (input.OpenMainMenuPressed)
+			EventBus.Instance.EmitSignal(EventBus.SignalName.OpenMainMenu);
 
 		if (!IsMouseLocked)
 			return default;
@@ -74,4 +79,7 @@ public partial class PlayerBrain : BaseBrain
 		};
 	}
 	#endregion
+
+	private void OnEnterUiMode() => IsMouseLocked = false;
+	private void OnExitUiMode() => IsMouseLocked = true;
 }

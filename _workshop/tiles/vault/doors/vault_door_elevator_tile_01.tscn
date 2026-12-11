@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://csimr73e2287k"]
 
 [ext_resource type="Material" uid="uid://c2wlqt8r8ug5p" path="res://assets/materials/vault/vault_wall_01.tres" id="3_kdpjd"]
-[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Cutouts/DoorTrims/vault_door_elevator_trim.tscn" id="4_b0lsb"]
+[ext_resource type="PackedScene" uid="uid://d3kbqrtsnnkk4" path="res://_workshop/tiles/cutouts/door_trims/vault_door_elevator_trim.tscn" id="4_b0lsb"]
 [ext_resource type="Material" uid="uid://ruj84odg7vef" path="res://assets/materials/vault/vault_groove_01.tres" id="5_hcyfa"]
-[ext_resource type="PackedScene" path="res://scenes/Meshes/Tiles/Cutouts/DoorCutouts/vault_door_wide_cutout.tscn" id="6_uvjqv"]
+[ext_resource type="PackedScene" uid="uid://dn404wbjq64ow" path="res://_workshop/tiles/cutouts/door_cutouts/vault_door_wide_cutout.tscn" id="6_uvjqv"]
 [ext_resource type="Material" uid="uid://bejmb4a4y6fpl" path="res://assets/materials/vault/vault_trim.tres" id="7_hkobh"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_vlajy"]

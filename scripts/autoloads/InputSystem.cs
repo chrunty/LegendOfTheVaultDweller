@@ -18,6 +18,7 @@ public partial class InputSystem : Node
 	public bool InventoryMenuPressed { get; private set; } = false;
 	public bool PauseMenuPressed { get; private set; } = false;
 	public bool CloseUiPressed { get; private set; } = false;
+	public bool OpenMainMenuPressed { get; private set;} = false;
 
 	public bool DebugMouseLockTogglePressed { get; private set; } = false; // HACK: Debug mouse lock toggle input for testing the mouse lock system.
 	public bool DebugKillPressed { get; private set; } = false; // HACK: Debug kill input for testing the health system.
@@ -26,7 +27,7 @@ public partial class InputSystem : Node
 
 	private bool holsterTriggered = false;
 	private float holsterTimer = 0f;
-	private readonly float holsterThreshold = 0.8f;
+	private readonly float holsterThreshold = 0.6f;
 
 
 	public override void _UnhandledInput(InputEvent @event)
@@ -67,6 +68,7 @@ public partial class InputSystem : Node
 		PauseMenuPressed = Input.IsActionJustPressed("pause_menu");
 
 		CloseUiPressed = Input.IsActionJustPressed("exit_ui");
+		OpenMainMenuPressed = Input.IsActionJustPressed("open_main_menu");
 
 		DebugMouseLockTogglePressed = Input.IsActionJustPressed("debug_mouse_lock_toggle");
 		DebugKillPressed = Input.IsActionJustPressed("debug_kill");

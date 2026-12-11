@@ -15,6 +15,10 @@ public partial class PlayerHud : Control
     {
 		playerData = player;
 		weaponData = weapon;
+
+		EventBus.Instance.HealthUpdated += OnHealthUpdated;
+		EventBus.Instance.AmmoUpdated += OnAmmoUpdated;
+		EventBus.Instance.MainHandUpdated += OnMainHandUpdated;
     }
 
     public void RefreshHud()
@@ -31,4 +35,19 @@ public partial class PlayerHud : Control
 			itemIcon.Texture = weaponData.Icon;
 		}
     }
+
+	private void OnHealthUpdated(float currentHealth, float maxHealth)
+	{
+		healthLabel.Text = "Health: \n" + currentHealth + "/" + maxHealth;
+	}
+	
+	private void OnAmmoUpdated(float currentAmmo, float maxAmmo)
+	{
+		ammoLabel.Text = "Ammo: \n" + currentAmmo + "/" + maxAmmo;
+	}
+	
+	private void OnMainHandUpdated(ItemData item)
+	{
+		itemIcon.Texture = item.Icon;
+	}
 }
