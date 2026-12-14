@@ -160,6 +160,7 @@ material = SubResource("StandardMaterial3D_yh2rk")
 
 [node name="_DebugFacingDirection" type="CSGCylinder3D" parent="VaultCeilingLight01Mesh" unique_id=335784415]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+visible = false
 height = 0.12452344
 sides = 4
 material = SubResource("StandardMaterial3D_tn63p")

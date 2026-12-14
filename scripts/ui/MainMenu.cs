@@ -7,7 +7,7 @@ public partial class MainMenu : Control
 	[Export] private Control startBtnNode;
 	[Export] private Panel highscorePanel;
 
-	private bool gameStarted = false;
+	public bool GameInProgress { get; set; } = false;
 
     public override void _Ready()
     {
@@ -17,21 +17,22 @@ public partial class MainMenu : Control
         quitBtn.Pressed += OnQuitBtnPressed;
 
 		CallDeferred(nameof(ConnectSignals));
-		CallDeferred(nameof(OnOpenMainMenu));
+		CallDeferred(nameof(OpenMainMenu));
 	}
 
 	private void ConnectSignals()
 	{
-		EventBus.Instance.OpenMainMenu += OnOpenMainMenu;
+		EventBus.Instance.OpenMainMenu += OpenMainMenu;
 		EventBus.Instance.CloseUi += OnCloseUi;
 	}
 
-	private void OnOpenMainMenu()
+	public void OpenMainMenu()
 	{
 		EventBus.Instance.EmitSignal(EventBus.SignalName.FreezePlayer);
 		EventBus.Instance.EmitSignal(EventBus.SignalName.EnterUiMode);
+		EventBus.Instance.EmitSignal(EventBus.SignalName.GamePaused);
 
-		if (gameStarted)
+		if (GameInProgress)
 			startBtnNode.Visible = false;
 		OnBackBtnPressed();
 		Visible = true;
@@ -39,21 +40,22 @@ public partial class MainMenu : Control
 
 	private void OnStartBtnPressed()
 	{
-		gameStarted = true;
+		GameInProgress = true;
 		CloseMenu();
 	}
 
 	private void OnCloseUi()
 	{
-		if (!gameStarted || !Visible)
+		if (!GameInProgress || !Visible)
 			return;
 		CloseMenu();
 	}
 
-	private void CloseMenu()
+	public void CloseMenu()
 	{
 		EventBus.Instance.EmitSignal(EventBus.SignalName.ExitUiMode);
 		EventBus.Instance.EmitSignal(EventBus.SignalName.UnfreezePlayer);
+		EventBus.Instance.EmitSignal(EventBus.SignalName.GameUnpaused);
 		Visible = false;
 	}
 

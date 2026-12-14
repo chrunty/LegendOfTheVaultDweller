@@ -33,7 +33,6 @@ EventBus="*uid://bodpprwnqb1fs"
 
 [display]
 
-window/size/mode=3
 window/size/always_on_top=true
 window/vsync/vsync_mode=0
 
@@ -177,7 +176,7 @@ open_main_menu={
 3d_physics/layer_4="PlayerHitbox"
 3d_physics/layer_5="NPCHitbox"
 3d_physics/layer_6="Interactable"
-3d_physics/layer_7="Pickup"
+3d_physics/layer_7="HidingSpot"
 3d_physics/layer_8="Trigger"
 3d_physics/layer_9="Prop"
 

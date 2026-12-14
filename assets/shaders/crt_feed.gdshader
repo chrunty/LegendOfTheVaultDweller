@@ -1,3 +1,6 @@
+// COMPLETELY AI GENERATED SCRIPTS
+
+
 // crt_feed.gdshader
 // 3D CRT screen. Mirrors crt_feed_ui.gdshader: the same effects in the same
 // order, plus per-screen randomness, curved glass, rounded corners and a

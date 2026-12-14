@@ -11,6 +11,9 @@
 [ext_resource type="Material" uid="uid://b5qbhcm8ljvny" path="res://assets/shaders/crt_feed_ui.tres" id="6_qp6nb"]
 [ext_resource type="LabelSettings" uid="uid://v3prqdhddgxb" path="res://assets/labels/InvUiSlotDescription.tres" id="9_v6cxs"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_noxyr"]
+bg_color = Color(0, 0, 0, 1)
+
 [node name="MainMenu" type="Control" unique_id=1737375822 node_paths=PackedStringArray("startBtn", "highscoreBtn", "backBtn", "quitBtn", "startBtnNode", "highscorePanel")]
 layout_mode = 3
 anchors_preset = 15
@@ -34,6 +37,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_noxyr")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=473031850]
 layout_mode = 1
@@ -248,7 +252,8 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("2_oqk36")
 theme_override_font_sizes/font_size = 24
-text = "[X] to Exit"
+text = "[X] to Exit
+"
 label_settings = ExtResource("9_v6cxs")
 horizontal_alignment = 1
 vertical_alignment = 1

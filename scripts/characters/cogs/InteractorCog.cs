@@ -6,7 +6,6 @@ public partial class InteractorCog : RayCast3D
 	// private Array<Node3D> _interactablesInRange = [];
 
 
-	// TODO: Finish building the interaction system.
 	public void Interact(CharacterController characterController)
 	{
 		// // Clear the list of interactables in range before checking for new ones.

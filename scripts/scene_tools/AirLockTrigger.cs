@@ -35,7 +35,7 @@ public partial class AirLockTrigger : Area3D
         if (!body.IsInGroup(requiredGroup) || triggered)
 			return;
 		
-		if (_outerDoor.DoorState == DoorRig.DoorStates.Open || _outerDoor.DoorState == DoorRig.DoorStates.Opening || _outerDoor.DoorState != DoorRig.DoorStates.Closing)
+		if (_outerDoor.DoorState != DoorRig.DoorStates.Closed)
 		{
 			_innerDoor.Locked = true;
 			_outerDoor.Locked = true;
@@ -46,6 +46,7 @@ public partial class AirLockTrigger : Area3D
 				_innerDoor.CloseDoor();
 			
 			triggered = true;
+			EventBus.Instance.EmitSignal(EventBus.SignalName.CheckpointReached);
 		}
 		else if (_innerDoor.DoorState == DoorRig.DoorStates.Open || _innerDoor.DoorState == DoorRig.DoorStates.Opening)
 		{
@@ -55,6 +56,9 @@ public partial class AirLockTrigger : Area3D
 
 	private async void OnOuterDoorClosed()
 	{
+		if (!triggered)
+			return;
+
 		alarmLight?.ToggleAnimationLoop(spinAnimation, true);
 		alarmLight?.ToggleVisibleNodes(true);
 		alarmLight?.PlayAnimation(spinAnimation);

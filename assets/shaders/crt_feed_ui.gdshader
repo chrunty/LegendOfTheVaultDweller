@@ -1,3 +1,6 @@
+// COMPLETELY AI GENERATED SCRIPTS
+
+
 // crt_feed_ui.gdshader
 // CRT screen effect for UI. Usually laid over existing UI (Source Mode 2)
 // so the panels, text and icons underneath look like they're on a curved

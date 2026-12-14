@@ -5,7 +5,7 @@ public partial class CharacterController : CharacterBody3D
 {
 	#region Export Variables
 	[ExportCategory("Required")]
-	[Export] private BaseBrain brain;
+	[Export] public BaseBrain Brain { get; private set; }
 	[Export] private CharacterData data;
 	[Export] private HealthHitBoxRig health;
 	[Export] private HeadRig headRig;
@@ -25,7 +25,7 @@ public partial class CharacterController : CharacterBody3D
 	#endregion
 	
 	private bool isFrozen = false;
-	private bool isPlayer => brain is PlayerBrain;
+	private bool isPlayer => Brain is PlayerBrain;
 
 
 	#region Ready
@@ -39,13 +39,13 @@ public partial class CharacterController : CharacterBody3D
 	public override void _Process(double delta)
 	{
 		// Updates the horizontal camera orientation.
-		if (brain != null)
+		if (Brain != null)
 		{
-			brain.UpdateLook(delta);
-			Rotation = new Vector3(0f, brain.Yaw, 0f);
+			Brain.UpdateLook(delta);
+			Rotation = new Vector3(0f, Brain.Yaw, 0f);
 			
 			// Updates the HeadRig rotation and positon.
-			headRig?.ProcessHead(brain.Pitch, delta, data.CrouchTransitionSpeed);
+			headRig?.ProcessHead(Brain.Pitch, delta, data.CrouchTransitionSpeed);
 		}
 	}
 	#endregion
@@ -53,8 +53,10 @@ public partial class CharacterController : CharacterBody3D
 	#region Physics Process
 	public override void _PhysicsProcess(double delta)
 	{
+		Brain?.Tick(delta);
+
 		// Update CharacterIntent using the BrainCog.
-		CharacterIntent intent = brain.UpdateIntent(delta);
+		CharacterIntent intent = Brain.UpdateIntent(delta);
 		// Get current velocity from previous physics tick.
 		Vector3 velocity = Velocity;
 
@@ -120,7 +122,7 @@ public partial class CharacterController : CharacterBody3D
 	private void InitiateSystems(CharacterController c, CharacterData d)
 	{
 		// Pass self to BrainCog.
-		brain?.Init(c);
+		Brain?.Init(c);
 		// Setup HealthCog min and max health.
 		health?.SetHealth(d.MaxHealth, d.MaxHealth);
 		// Pass self and required data to MovementRig.

@@ -49,7 +49,8 @@ public partial class InputSystem : Node
 		MoveDirection = Input.GetVector("move_left", "move_right", "move_forwards", "move_backwards");
 
 		// Handle held inputs.
-		SprintHeld = Input.IsActionPressed("sprint");
+		// HACK: DISABLED FOR ASSIGNMENTS
+		// SprintHeld = Input.IsActionPressed("sprint");
 		AimPressed = Input.IsActionPressed("aim");
 
 		// Handle single press inputs.
@@ -70,8 +71,8 @@ public partial class InputSystem : Node
 		CloseUiPressed = Input.IsActionJustPressed("exit_ui");
 		OpenMainMenuPressed = Input.IsActionJustPressed("open_main_menu");
 
-		DebugMouseLockTogglePressed = Input.IsActionJustPressed("debug_mouse_lock_toggle");
-		DebugKillPressed = Input.IsActionJustPressed("debug_kill");
+		// DebugMouseLockTogglePressed = Input.IsActionJustPressed("debug_mouse_lock_toggle");
+		// DebugKillPressed = Input.IsActionJustPressed("debug_kill");
 
 		// Handle reload and holster inputs.
 		ReloadPressed = false;

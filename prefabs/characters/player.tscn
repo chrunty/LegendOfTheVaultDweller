@@ -22,7 +22,6 @@
 [ext_resource type="Script" uid="uid://bmdo5ocbw3sx2" path="res://scripts/characters/brains/PlayerBrain.cs" id="19_gqqtv"]
 [ext_resource type="Script" uid="uid://81gsl41bq8u2" path="res://scripts/resources/data/SettingsData.cs" id="19_qd4qe"]
 [ext_resource type="PackedScene" uid="uid://bpnq5y17pbs3q" path="res://prefabs/ui/hud_ui_controller.tscn" id="22_sho32"]
-[ext_resource type="PackedScene" uid="uid://5vbhwjedgql0" path="res://prefabs/ui/main_menu.tscn" id="38_wefwn"]
 
 [sub_resource type="Resource" id="Resource_sho32"]
 script = ExtResource("19_qd4qe")
@@ -104,11 +103,11 @@ size = Vector3(0.14257813, 0.29442978, 0.11053467)
 [sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_f1elx"]
 length = 0.39094985
 
-[node name="Player" type="CharacterBody3D" unique_id=2070181425 node_paths=PackedStringArray("brain", "health", "headRig", "movementRig", "handsRig", "inventoryRig") groups=["Player"]]
+[node name="Player" type="CharacterBody3D" unique_id=2070181425 node_paths=PackedStringArray("Brain", "health", "headRig", "movementRig", "handsRig", "inventoryRig") groups=["Player"]]
 collision_layer = 2
 collision_mask = 261
 script = ExtResource("1_3vyb7")
-brain = NodePath("Brain")
+Brain = NodePath("Brain")
 data = ExtResource("2_atpat")
 health = NodePath("HealthHitBoxRig")
 headRig = NodePath("HeadRig")
@@ -700,7 +699,5 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 shape = SubResource("SeparationRayShape3D_f1elx")
 
 [node name="HudUiController" parent="." unique_id=1080155384 instance=ExtResource("22_sho32")]
-
-[node name="MainMenu" parent="." unique_id=1737375822 instance=ExtResource("38_wefwn")]
 
 [editable path="VaultBoyRig"]

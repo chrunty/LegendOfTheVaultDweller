@@ -28,23 +28,26 @@ public partial class HudUiController : Node
 
 	private void OnPlayerOpenedInventory()
 	{
-		InventoryRig playerInventory = GetPlayerInventory();
-		if (playerInventory ==  null)
-			return;
+		// HACK: DISABLED FOR ASSIGNMENTS
+		return;
+
+		// InventoryRig playerInventory = GetPlayerInventory();
+		// if (playerInventory ==  null)
+		// 	return;
 		
-		HideAllPanels();
+		// HideAllPanels();
 
-		equipment.Display(player.GetData(), playerInventory);
-		inventory.Display(playerInventory);
+		// equipment.Display(player.GetData(), playerInventory);
+		// inventory.Display(playerInventory);
 		
-		otherInventory.Visible = false;
-		hud.Visible = false;
+		// otherInventory.Visible = false;
+		// hud.Visible = false;
 
-		equipment.Visible = true;
-		inventory.Visible = true;
-		exitLabel.Visible = true;
+		// equipment.Visible = true;
+		// inventory.Visible = true;
+		// exitLabel.Visible = true;
 
-		UiLayerHelper.SetLayersVisibleForEquipmentUi(playerInventory.Owner, (1 << 0) | (1 << 1));
+		// UiLayerHelper.SetLayersVisibleForEquipmentUi(playerInventory.Owner, (1 << 0) | (1 << 1));
 	}
 
 	private void OnPlayerOpenedContainer(InventoryRig container)

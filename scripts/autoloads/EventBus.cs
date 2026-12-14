@@ -4,6 +4,7 @@ public partial class EventBus : Node
 {
 	public static EventBus Instance { get; private set; }
 
+
 	#region Ui
 	[Signal] public delegate void ConnectPlayerToSystemsEventHandler
 		(CharacterController player);
@@ -31,6 +32,20 @@ public partial class EventBus : Node
 
 	[Signal] public delegate void OpenMainMenuEventHandler();
 	[Signal] public delegate void CloseUiEventHandler();
+
+	[Signal] public delegate void GameStartedEventHandler();
+	[Signal] public delegate void GamePausedEventHandler();
+	[Signal] public delegate void GameUnpausedEventHandler();
+	[Signal] public delegate void GameWonEventHandler();
+	[Signal] public delegate void PlayerSpottedEventHandler(Node3D player);
+	[Signal] public delegate void PlayerCaughtEventHandler();
+	[Signal] public delegate void SaveToScoreboardEventHandler(float time, int deaths);
+
+
+	[Signal] public delegate void CheckpointReachedEventHandler();
+	[Signal] public delegate void TurretsDisabledEventHandler();
+
+
 
 	public override void _EnterTree()
 	{

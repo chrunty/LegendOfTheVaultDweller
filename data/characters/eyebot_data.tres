@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://c13pn2cm27nh1"]
+
+[ext_resource type="Script" uid="uid://cexkswoq3of16" path="res://scripts/resources/data/CharacterData.cs" id="1_cmxao"]
+
+[resource]
+script = ExtResource("1_cmxao")
+MoveSpeed = 3.75
+metadata/_custom_type_script = "uid://cexkswoq3of16"

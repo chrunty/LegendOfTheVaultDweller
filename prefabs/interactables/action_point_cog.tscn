@@ -33,6 +33,7 @@ shape = SubResource("BoxShape3D_55512")
 
 [node name="_DebugPromptFacingDirection" type="CSGCylinder3D" parent="." unique_id=670554960]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+visible = false
 height = 0.12452344
 sides = 16
 material = SubResource("StandardMaterial3D_upnov")
