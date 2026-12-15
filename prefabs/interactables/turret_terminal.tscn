@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://c6fn0xxp5uu4i"]
+
+[ext_resource type="PackedScene" uid="uid://citcsjvtq5k3o" path="res://_workshop/props/furniture/vault_terminal_03_mesh.tscn" id="1_ix3gd"]
+[ext_resource type="Script" uid="uid://ls5am0nlnupm" path="res://scripts/interactables/BaseInteractable.cs" id="2_lepg7"]
+[ext_resource type="FontFile" uid="uid://ccjqb2ohnyio5" path="res://assets/fonts/r_fallouty.ttf" id="3_35mio"]
+[ext_resource type="PackedScene" uid="uid://blrfil2trqtcv" path="res://prefabs/interactables/action_point_cog.tscn" id="4_ovhxi"]
+
+[node name="TurretTerminal" type="Node3D" unique_id=1343674599 node_paths=PackedStringArray("actionPoints")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 0, 0, 0)
+script = ExtResource("2_lepg7")
+InteractableName = "Turret Terminal"
+actionPoints = [NodePath("ActionPointCog")]
+singleUse = true
+
+[node name="VaultTerminal03Mesh" parent="." unique_id=1345517898 node_paths=PackedStringArray("actionPoints") instance=ExtResource("1_ix3gd")]
+script = ExtResource("2_lepg7")
+InteractableName = "Turret Terminal"
+actionPoints = [NodePath("../ActionPointCog")]
+singleUse = true
+
+[node name="DisplayLabel" type="Label3D" parent="VaultTerminal03Mesh" unique_id=1802529664]
+transform = Transform3D(1.1999993, -2.540428e-08, -4.822845e-10, -8.940689e-09, 1.1588835, -0.31143105, 5.3644168e-08, 0.31143123, 1.1588832, -0.29685616, 1.6720542, -0.13722299)
+pixel_size = 0.0007
+texture_filter = 1
+modulate = Color(0.44313726, 0.78039217, 0.30588236, 0.83137256)
+outline_modulate = Color(0, 0, 0, 0.59607846)
+text = "Robco Industries (TM)
+Welcome Termlink: A01.1261
+======================================
+>_ INITIALIZING ...
+Connect to remote turrets ...
+Establish remote connection...
+
+>_CONNECTING...
+Connected to 2 Turret(s)
+
+>_ INSTRUCTIONS ...
+* Survey Room
+* Target
+* Lock-On
+* Kill
+
+
+
+
+
+
+>_DISABLE?
+>_"
+font = ExtResource("3_35mio")
+font_size = 28
+horizontal_alignment = 0
+line_spacing = -10.0
+autowrap_mode = 3
+autowrap_trim_flags = 64
+width = 685.0
+
+[node name="ActionPointCog" parent="." unique_id=972048041 instance=ExtResource("4_ovhxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.25)

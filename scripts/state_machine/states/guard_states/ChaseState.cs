@@ -19,15 +19,19 @@ public partial class ChaseState : GuardState
 			EventBus.Instance.EmitSignal(EventBus.SignalName.PlayerSpotted, Target);
 	}
 
+	public override void ExitState()
+	{
+		Brain.Destination = Vector3.Inf;
+	}
+
 	public override void Tick(double delta)
 	{
 		Brain.Destination = Brain.LastKnownPosition;
 
-		// Caught means actually close to the player, checked every tick, seen or not.
 		if (Brain.DistanceToTarget <= catchDistance)
 		{
 			EventBus.Instance.EmitSignal(EventBus.SignalName.PlayerCaught);
-			SwitchTo(CanCommunicate ? searchState : patrolState);
+			SwitchTo(patrolState);
 			return;
 		}
 
@@ -39,7 +43,6 @@ public partial class ChaseState : GuardState
 
 		timeSinceSeen += (float)delta;
 
-		// Reached the last place it saw the player, or forgot about them: give up.
 		if (timeSinceSeen > memorySeconds || Brain.AtDestination)
 			SwitchTo(CanCommunicate ? searchState : patrolState);
 	}

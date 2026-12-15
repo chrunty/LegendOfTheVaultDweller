@@ -35,6 +35,11 @@ public partial class CharacterController : CharacterBody3D
 	}
 	#endregion
 
+	public void Revive()
+	{
+		health.Revive();
+	}
+
 	#region Process
 	public override void _Process(double delta)
 	{
@@ -140,6 +145,9 @@ public partial class CharacterController : CharacterBody3D
 			EventBus.Instance.FreezePlayer += OnFreezePlayer;
 			EventBus.Instance.UnfreezePlayer += OnUnfreezePlayer;
 		}
+
+		if (isPlayer)
+			EventBus.Instance.PlayerShot += health.Damage;
 	}
 	#endregion
 

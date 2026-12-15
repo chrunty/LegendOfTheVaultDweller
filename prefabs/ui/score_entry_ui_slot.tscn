@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bcy1ppyuc6pqd"]
+
+[ext_resource type="Script" uid="uid://b6oedtn8qccvu" path="res://scripts/ui/ScoreEntryUiSlot.cs" id="1_0i32k"]
+[ext_resource type="Texture2D" uid="uid://c7puk2q7yk8a2" path="res://assets/icons/10mmAmmo.png" id="2_6x7x8"]
+[ext_resource type="LabelSettings" uid="uid://bgb7vijirxbba" path="res://assets/labels/InvUiSlotTitle.tres" id="3_q2xks"]
+
+[node name="ScoreEntryUiSlot" type="PanelContainer" unique_id=1518658683 node_paths=PackedStringArray("deathCounter", "timeCounter")]
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 2
+script = ExtResource("1_0i32k")
+deathCounter = NodePath("MarginContainer/HBoxContainer/Label")
+timeCounter = NodePath("MarginContainer/HBoxContainer/Label2")
+
+[node name="Button" type="Button" parent="." unique_id=2079569515]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1857700706]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1058885282]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=93459647]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_6x7x8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer" unique_id=343037433]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Deaths:
+0"
+label_settings = ExtResource("3_q2xks")
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer" unique_id=2033518956]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Time:
+0.00s"
+label_settings = ExtResource("3_q2xks")
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3

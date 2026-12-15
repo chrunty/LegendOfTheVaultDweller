@@ -2,7 +2,7 @@ using Godot;
 using Godot.Collections;
 
 [GlobalClass]
-public partial class BaseInteractable : Node
+public partial class BaseInteractable : Node3D
 {
 	[Export] public string InteractableName { get; private set; }
 	[Export] private Array<ActionPointCog> actionPoints = [];
@@ -15,6 +15,7 @@ public partial class BaseInteractable : Node
 	private bool busy = false;
 	private bool used = false;
 
+	[Signal] public delegate void InteractedEventHandler();
 
     public override void _Ready()
     {
@@ -59,6 +60,7 @@ public partial class BaseInteractable : Node
 		}
 
 		RefreshPrompts();
+		EmitSignal(SignalName.Interacted);
 	}
 
 	private void RefreshPrompts()
@@ -69,6 +71,10 @@ public partial class BaseInteractable : Node
 				point.OverridePrompt("Used", "", "");
 			else
 				point.OverridePrompt(interactVerb, InteractableName, interactKey);
+			
+			DoorRig rig = GetRig<DoorRig>();
+			if (rig != null && rig.Locked)
+				point.OverridePrompt("Locked", "", "");
 		}
 	}
 

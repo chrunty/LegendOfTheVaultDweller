@@ -32,9 +32,9 @@ public partial class InterceptState : GuardState
 			SwitchTo(searchState);
 	}
 
-	private void OnPlayerSpotted(Node3D player)
+	private void OnPlayerSpotted()
 	{
-		Brain.ReportSighting(player);
+		Brain.ReportSighting();
 		Brain.Destination = Brain.LastKnownPosition;
 	}
 }

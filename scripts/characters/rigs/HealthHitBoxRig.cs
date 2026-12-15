@@ -36,12 +36,18 @@ public partial class HealthHitBoxRig : BaseRig
 
 		CurrentHealth -= damage;
 		EventBus.Instance.EmitSignal(EventBus.SignalName.HealthUpdated, CurrentHealth, MaxHealth);
+
+		if (IsDead)
+			EventBus.Instance.EmitSignal(EventBus.SignalName.PlayerDied);
 	}
 
 	public void Heal(float healAmount)
 	{
 		if (IsDead)
+		{
+			EventBus.Instance.EmitSignal(EventBus.SignalName.PlayerDied);
 			return;
+		}
 
 		CurrentHealth += healAmount;
 		EventBus.Instance.EmitSignal(EventBus.SignalName.HealthUpdated, CurrentHealth, MaxHealth);

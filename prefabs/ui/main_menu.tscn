@@ -10,11 +10,12 @@
 [ext_resource type="Texture2D" uid="uid://c7puk2q7yk8a2" path="res://assets/icons/10mmAmmo.png" id="6_22sjr"]
 [ext_resource type="Material" uid="uid://b5qbhcm8ljvny" path="res://assets/shaders/crt_feed_ui.tres" id="6_qp6nb"]
 [ext_resource type="LabelSettings" uid="uid://v3prqdhddgxb" path="res://assets/labels/InvUiSlotDescription.tres" id="9_v6cxs"]
+[ext_resource type="PackedScene" uid="uid://bcy1ppyuc6pqd" path="res://prefabs/ui/score_entry_ui_slot.tscn" id="11_qp6nb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_noxyr"]
 bg_color = Color(0, 0, 0, 1)
 
-[node name="MainMenu" type="Control" unique_id=1737375822 node_paths=PackedStringArray("startBtn", "highscoreBtn", "backBtn", "quitBtn", "startBtnNode", "highscorePanel")]
+[node name="MainMenu" type="Control" unique_id=1737375822 node_paths=PackedStringArray("startBtn", "highscoreBtn", "backBtn", "quitBtn", "startBtnNode", "highscorePanel", "highscoreSlotContainer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,6 +29,8 @@ backBtn = NodePath("MarginContainer/Highscores/MarginContainer/VBoxContainer/Mar
 quitBtn = NodePath("MarginContainer/MainMenu/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/PanelContainer3/Button")
 startBtnNode = NodePath("MarginContainer/MainMenu/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/PanelContainer")
 highscorePanel = NodePath("MarginContainer/Highscores")
+highscoreSlotContainer = NodePath("MarginContainer/Highscores/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/InventoryContainer")
+highscoreUiSlot = ExtResource("11_qp6nb")
 
 [node name="Panel" type="Panel" parent="." unique_id=1085676516]
 layout_mode = 1
@@ -267,7 +270,6 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="Highscores" type="Panel" parent="MarginContainer" unique_id=837470045]
-visible = false
 layout_mode = 2
 
 [node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer/Highscores" unique_id=1113543214]
@@ -368,60 +370,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 text = "Back"
-label_settings = ExtResource("5_v6cxs")
-vertical_alignment = 1
-clip_text = true
-text_overrun_behavior = 3
-
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Highscores/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/InventoryContainer" unique_id=2140832655]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-focus_mode = 2
-
-[node name="Button" type="Button" parent="MarginContainer/Highscores/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/InventoryContainer/PanelContainer" unique_id=563757105]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Highscores/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/InventoryContainer/PanelContainer" unique_id=1578237683]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 6
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Highscores/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/InventoryContainer/PanelContainer/MarginContainer" unique_id=1919115722]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 6
-
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/Highscores/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/InventoryContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=298047973]
-texture_filter = 1
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("6_22sjr")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Label2" type="Label" parent="MarginContainer/Highscores/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/InventoryContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1558638268]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-text = "Time:
-0.00s"
-label_settings = ExtResource("5_v6cxs")
-vertical_alignment = 1
-clip_text = true
-text_overrun_behavior = 3
-
-[node name="Label" type="Label" parent="MarginContainer/Highscores/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/InventoryContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=983990809]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-text = "Deaths:
-0"
 label_settings = ExtResource("5_v6cxs")
 vertical_alignment = 1
 clip_text = true

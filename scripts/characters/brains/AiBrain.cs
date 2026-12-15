@@ -6,6 +6,7 @@ public partial class AiBrain : BaseBrain
 	#region Export Variables
 	[Export] private StateMachine stateMachine;
 	[Export] public Node3D Target;
+	[Export] public bool CanMove = true;
 	[Export] public bool CanCommunicate;
 
 	[Export] private NavigationAgent3D navAgent;
@@ -15,7 +16,7 @@ public partial class AiBrain : BaseBrain
 	[Export] private float attackRange = 12f;
 
 	[Export] private VisionConeCog visionConeCog;
-	[Export] private float visionDistance = 5f;
+	[Export] public float VisionDistance = 5f;
 	[Export] private float fovDegrees = 90.0f;
 	#endregion
 
@@ -31,7 +32,7 @@ public partial class AiBrain : BaseBrain
 	public override void Init(CharacterController owner)
 	{
 		base.Init(owner);
-		visionConeCog?.SetupVisionCone(owner, visionDistance, fovDegrees);
+		visionConeCog?.SetupVisionCone(owner, VisionDistance, fovDegrees);
 		stateMachine?.Init(owner);
 	}
 
@@ -47,10 +48,9 @@ public partial class AiBrain : BaseBrain
 		stateMachine?.Tick(delta);
 	}
 
-	public void ReportSighting(Node3D target)
+	public void ReportSighting()
 	{
-		Target = target;
-		LastKnownPosition = target.GlobalPosition;
+		LastKnownPosition = Target.GlobalPosition;
 	}
 
 	#region Public Update Methods
@@ -71,6 +71,9 @@ public partial class AiBrain : BaseBrain
 
 	public override CharacterIntent UpdateIntent(double delta)
 	{
+		if (!CanMove)
+			return new CharacterIntent();
+
 		if (Destination == Vector3.Inf || !Body.CheckIsAlive())
 			return default;
 

@@ -31,5 +31,6 @@ public partial class TurretState : State
 
 		StartingRotationY = Character.Rotation.Y;
 		Brain.SetYaw(StartingRotationY);
+		Brain.CanMove = false;
 	}
 }

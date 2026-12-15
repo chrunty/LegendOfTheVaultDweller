@@ -419,11 +419,9 @@ Ai Systems & Modular Code ...
 (E) - Interact             (L Click) Shoot
 
 >_ INSTRUCTIONS ...
-* You must get to the Overseer without getting caught.
-* There are three levels of security you need to get past.
-* Use hiding spots to stay out of sight.
-* Turrets can be remotely disabled.
-
+* Get to the Overseer without getting caught. There are three levels of security you need to sneak past.
+* The turrets have a control terminal in one of the rooms, use it to disable them.
+* Stay out of sight and the bots will forget all about you.
 >_"
 font = ExtResource("9_w1c72")
 font_size = 28

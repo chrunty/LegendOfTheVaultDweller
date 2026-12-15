@@ -625,9 +625,8 @@ material = ExtResource("3_a6eu7")
 script = ExtResource("8_tarpo")
 stateMachine = NodePath("StateMachine")
 navAgent = NodePath("../NavigationAgent3D")
-arriveDistance = 1.0
+arriveDistance = 0.8
 visionConeCog = NodePath("../HeadRig/VisionConeCog")
-visionDistance = 3.0
 
 [node name="StateMachine" type="Node" parent="AiBrain" unique_id=538968987 node_paths=PackedStringArray("initialState")]
 script = ExtResource("14_g8d8c")
@@ -648,8 +647,7 @@ interceptState = NodePath("../Intercept")
 script = ExtResource("18_m8mjr")
 searchState = NodePath("../Search")
 patrolState = NodePath("../Patrol")
-memorySeconds = 3.5
-catchDistance = 1.25
+memorySeconds = 2.5
 
 [node name="Intercept" type="Node" parent="AiBrain/StateMachine" unique_id=732013893 node_paths=PackedStringArray("searchState", "chaseState")]
 script = ExtResource("19_pa770")

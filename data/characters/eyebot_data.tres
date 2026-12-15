@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_cmxao")
-MoveSpeed = 3.75
+MoveSpeed = 3.5
 metadata/_custom_type_script = "uid://cexkswoq3of16"

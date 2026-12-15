@@ -6,6 +6,8 @@ public partial class MainMenu : Control
 	[Export] private Button startBtn, highscoreBtn, backBtn, quitBtn;
 	[Export] private Control startBtnNode;
 	[Export] private Panel highscorePanel;
+	[Export] private VBoxContainer highscoreSlotContainer;
+	[Export] private PackedScene highscoreUiSlot; 
 
 	public bool GameInProgress { get; set; } = false;
 
@@ -24,6 +26,7 @@ public partial class MainMenu : Control
 	{
 		EventBus.Instance.OpenMainMenu += OpenMainMenu;
 		EventBus.Instance.CloseUi += OnCloseUi;
+		EventBus.Instance.SaveToScoreboard += OnSaveToScoreboard;
 	}
 
 	public void OpenMainMenu()
@@ -57,6 +60,13 @@ public partial class MainMenu : Control
 		EventBus.Instance.EmitSignal(EventBus.SignalName.UnfreezePlayer);
 		EventBus.Instance.EmitSignal(EventBus.SignalName.GameUnpaused);
 		Visible = false;
+	}
+
+	private void OnSaveToScoreboard(float time, int deaths)
+	{
+		ScoreEntryUiSlot slot = highscoreUiSlot.Instantiate<ScoreEntryUiSlot>();
+		highscoreSlotContainer.AddChild(slot);
+		slot.Init(time, deaths);
 	}
 
 	private void OnHighscoreBtnPressed() => highscorePanel.Visible = true;

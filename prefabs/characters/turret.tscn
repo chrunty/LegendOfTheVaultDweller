@@ -27,6 +27,8 @@
 [ext_resource type="Script" uid="uid://cgf0rxu3e52n3" path="res://scripts/state_machine/states/turret_states/LockOnState.cs" id="21_wsb6m"]
 [ext_resource type="Script" uid="uid://w6ho4pl8bp1s" path="res://scripts/state_machine/states/turret_states/FireState.cs" id="22_ofhvb"]
 [ext_resource type="Script" uid="uid://bh6wwkn6xq2oj" path="res://scripts/state_machine/states/turret_states/DisabledState.cs" id="23_5nerd"]
+[ext_resource type="AudioStream" uid="uid://jy5acbjnpug0" path="res://assets/sounds/effects/lock_on_sfx.mp3" id="28_wsb6m"]
+[ext_resource type="AudioStream" uid="uid://b3jfmh0hxvkoj" path="res://assets/sounds/effects/machine_gun_sfx.mp3" id="29_ofhvb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b3ye5"]
 transparency = 1
@@ -658,14 +660,18 @@ script = ExtResource("20_kpsfi")
 lockOnState = NodePath("../LockOn")
 disabledState = NodePath("../Disabled")
 
-[node name="LockOn" type="Node" parent="AiBrain/StateMachine" unique_id=247993395 node_paths=PackedStringArray("fireState", "sweepState")]
+[node name="LockOn" type="Node" parent="AiBrain/StateMachine" unique_id=247993395 node_paths=PackedStringArray("fireState", "sweepState", "sfx")]
 script = ExtResource("21_wsb6m")
 fireState = NodePath("../Fire")
 sweepState = NodePath("../Sweep")
+sfx = NodePath("../../../AudioStreamPlayer3D3")
 
-[node name="Fire" type="Node" parent="AiBrain/StateMachine" unique_id=1329574315 node_paths=PackedStringArray("sweepState")]
+[node name="Fire" type="Node" parent="AiBrain/StateMachine" unique_id=1329574315 node_paths=PackedStringArray("sweepState", "leftBarrel", "rightBarrel", "sfx")]
 script = ExtResource("22_ofhvb")
 sweepState = NodePath("../Sweep")
+leftBarrel = NodePath("../../../TurretMesh/OmniLight3D3")
+rightBarrel = NodePath("../../../TurretMesh/OmniLight3D4")
+sfx = NodePath("../../../AudioStreamPlayer3D4")
 
 [node name="Disabled" type="Node" parent="AiBrain/StateMachine" unique_id=2039846482]
 script = ExtResource("23_5nerd")
@@ -776,6 +782,28 @@ light_color = Color(1, 0, 0, 1)
 light_energy = 0.75
 omni_range = 0.06944437
 
+[node name="OmniLight3D3" type="OmniLight3D" parent="TurretMesh" unique_id=358671178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6962316, 0.8660326, -0.42072853)
+visible = false
+light_color = Color(1, 0.77, 0.31, 1)
+light_energy = 4.78
+shadow_enabled = true
+shadow_opacity = 0.9
+shadow_blur = 1.25
+omni_range = 6.0
+omni_attenuation = 3.0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="TurretMesh" unique_id=974823429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.696, 0.8659818, -0.42086768)
+visible = false
+light_color = Color(1, 0.77, 0.31, 1)
+light_energy = 4.78
+shadow_enabled = true
+shadow_opacity = 0.9
+shadow_blur = 1.25
+omni_range = 6.0
+omni_attenuation = 3.0
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1529506052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89772207, 0)
 shape = SubResource("CapsuleShape3D_5xnmf")
@@ -873,4 +901,19 @@ max_db = 0.0
 pitch_scale = 0.6
 autoplay = true
 max_distance = 8.0
+parameters/looping = true
+
+[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="." unique_id=1075389742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42932677, 0)
+stream = ExtResource("28_wsb6m")
+max_distance = 8.0
+parameters/looping = true
+
+[node name="AudioStreamPlayer3D4" type="AudioStreamPlayer3D" parent="." unique_id=1702435554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42932677, 0)
+stream = ExtResource("29_ofhvb")
+volume_db = 15.0
+unit_size = 12.0
+pitch_scale = 0.8
+max_distance = 10.0
 parameters/looping = true

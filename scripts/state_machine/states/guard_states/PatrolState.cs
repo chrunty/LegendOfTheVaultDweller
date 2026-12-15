@@ -11,6 +11,8 @@ public partial class PatrolState : GuardState
 
 	public override void EnterState()
 	{
+		Brain.LastKnownPosition = Vector3.Inf;
+
 		if (CanCommunicate)
 			EventBus.Instance.PlayerSpotted += OnPlayerSpotted;
 
@@ -56,9 +58,9 @@ public partial class PatrolState : GuardState
 		}
 	}
 
-	private void OnPlayerSpotted(Node3D player)
+	private void OnPlayerSpotted()
 	{
-		Brain.ReportSighting(player);
+		Brain.ReportSighting();
 		SwitchTo(interceptState);
 	}
 }

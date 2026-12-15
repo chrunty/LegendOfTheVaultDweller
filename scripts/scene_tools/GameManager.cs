@@ -6,8 +6,12 @@ public partial class GameManager : Node
 	[Export] private MainMenu mainMenu;
 	[Export] private Marker3D spawn, checkpoint;
 	[Export] private CharacterController player;
-	[Export] private Control deathScreen;
+	[Export] private BaseInteractable overseer;
+	[Export] private CharacterController[] turrets;
+	[Export] private BaseInteractable[] turretTerminals;
+	[Export] private Node3D[] shrooms;
 	[Export] private AudioStreamPlayer lossSfx, winSfx;
+	[Export] private Control deathScreen;
 	[Export] private float deathScreenTime = 2f;
 	[Export] private Label timerLabel;
 	[Export] private Label deathsLabel;
@@ -27,7 +31,13 @@ public partial class GameManager : Node
 		EventBus.Instance.GameWon += OnGameWon;
 		EventBus.Instance.PlayerCaught += OnPlayerCaught;
 		EventBus.Instance.CheckpointReached += OnCheckpointReached;
+		EventBus.Instance.PlayerDied += OnPlayerDied;
+		
 		deathScreen.Visible = false;
+
+		PickTurretTerminal();
+
+		overseer.Interacted += OnGameWon;
 	}
 
     public override void _PhysicsProcess(double delta)
@@ -64,6 +74,7 @@ public partial class GameManager : Node
 		EventBus.Instance.EmitSignal(EventBus.SignalName.SaveToScoreboard, gameTime, deaths);
 		gameTime = 0f;
 		deaths = 0;
+		isCheckpointReached = false;
 
 		winSfx?.Play();
 		RespawnPlayer();
@@ -93,6 +104,12 @@ public partial class GameManager : Node
 		playerCaughtInProgress = false;
 	}
 
+	private void OnPlayerDied()
+	{
+		OnPlayerCaught();
+		player.Revive();
+	}
+
 	private void RespawnPlayer()
 	{
 		if (isCheckpointReached)
@@ -100,4 +117,29 @@ public partial class GameManager : Node
 		else
 			player.GlobalPosition = spawn.GlobalPosition;
 	}
+
+	private void PickTurretTerminal()
+	{
+		foreach (BaseInteractable terminal in turretTerminals)
+		{
+			terminal.Visible = false;
+		}
+		foreach (Node3D shroom in shrooms)
+		{
+			shroom.Visible = false;
+		}
+
+		int randInt = GD.RandRange(0, turretTerminals.Length - 1);
+		turretTerminals[randInt].Visible = true;
+		turretTerminals[randInt].Interacted += OnTurretTerminalInteracted;
+
+		for (int i = 0; i < randInt + 1; i++)
+		{
+			shrooms[i].Visible = true;
+		}
+
+		GD.Print($"Room: {randInt + 1}");
+	}
+
+	private void OnTurretTerminalInteracted() => EventBus.Instance.EmitSignal(EventBus.SignalName.TurretsDisabled);
 }

@@ -13,8 +13,8 @@ public partial class SweepState : TurretState
 	public override void EnterState()
 	{
 		EventBus.Instance.TurretsDisabled += OnTurretsDisabled;
-
 		targetYaw = StartingRotationY + Mathf.DegToRad(sweepRange);
+		Brain.Destination = Vector3.Inf;
 	}
 
 	public override void ExitState()
@@ -30,14 +30,12 @@ public partial class SweepState : TurretState
 		if (Mathf.IsEqualApprox(yaw, targetYaw))
 		{
 			float range = Mathf.DegToRad(sweepRange);
-			targetYaw = targetYaw > StartingRotationY
-				? StartingRotationY - range
-				: StartingRotationY + range;
+			targetYaw = targetYaw > StartingRotationY ? StartingRotationY - range : StartingRotationY + range;
 		}
+
+		if (Brain.CanSeeTarget)
+			SwitchTo(lockOnState);
 	}
 
-	private void OnTurretsDisabled()
-	{
-
-	}
+	private void OnTurretsDisabled() => SwitchTo(disabledState);
 }

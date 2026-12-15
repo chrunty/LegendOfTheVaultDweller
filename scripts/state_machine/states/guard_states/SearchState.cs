@@ -4,7 +4,7 @@ using Godot;
 public partial class SearchState : GuardState
 {
 	[Export] private State patrolState, chaseState, interceptState;
-	[Export] private float searchSeconds = 5f;
+	[Export] private float searchSeconds = 3f;
 
 	private float timeSearching = 0f;
 
@@ -21,6 +21,8 @@ public partial class SearchState : GuardState
 	{
 		if (CanCommunicate)
 			EventBus.Instance.PlayerSpotted -= OnPlayerSpotted;
+		
+		Brain.Destination = Vector3.Inf;
 	}
 
 	public override void Tick(double delta)
@@ -36,9 +38,9 @@ public partial class SearchState : GuardState
 			SwitchTo(patrolState);
 	}
 
-	private void OnPlayerSpotted(Node3D player)
+	private void OnPlayerSpotted()
 	{
-		Brain.ReportSighting(player);
+		Brain.ReportSighting();
 		SwitchTo(interceptState);
 	}
 }
