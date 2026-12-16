@@ -32,12 +32,17 @@ public partial class GameManager : Node
 		EventBus.Instance.PlayerCaught += OnPlayerCaught;
 		EventBus.Instance.CheckpointReached += OnCheckpointReached;
 		EventBus.Instance.PlayerDied += OnPlayerDied;
-		
-		deathScreen.Visible = false;
-
-		PickTurretTerminal();
 
 		overseer.Interacted += OnGameWon;
+
+		foreach (BaseInteractable terminal in turretTerminals)
+		{
+			terminal.Visible = false;
+			terminal.Interacted += OnTurretTerminalInteracted;
+		}
+		PickTurretTerminal();
+
+		deathScreen.Visible = false;
 	}
 
     public override void _PhysicsProcess(double delta)
@@ -120,10 +125,6 @@ public partial class GameManager : Node
 
 	private void PickTurretTerminal()
 	{
-		foreach (BaseInteractable terminal in turretTerminals)
-		{
-			terminal.Visible = false;
-		}
 		foreach (Node3D shroom in shrooms)
 		{
 			shroom.Visible = false;
@@ -131,7 +132,6 @@ public partial class GameManager : Node
 
 		int randInt = GD.RandRange(0, turretTerminals.Length - 1);
 		turretTerminals[randInt].Visible = true;
-		turretTerminals[randInt].Interacted += OnTurretTerminalInteracted;
 
 		for (int i = 0; i < randInt + 1; i++)
 		{

@@ -14,7 +14,6 @@
 [ext_resource type="AnimationNodeStateMachine" uid="uid://uk4fblrnvyda" path="res://assets/animations/player_locomotion.tres" id="10_pa770"]
 [ext_resource type="Script" uid="uid://c342ay82l6nib" path="res://scripts/navigation/VisionConeCog.cs" id="11_1m0jy"]
 [ext_resource type="Script" uid="uid://dl0owev44q3ag" path="res://scripts/characters/rigs/HeadRig.cs" id="11_qji2d"]
-[ext_resource type="Script" uid="uid://b6s03iu0mje7k" path="res://scripts/characters/cogs/InteractorCog.cs" id="13_nsxgw"]
 [ext_resource type="Script" uid="uid://deksh8b3hp78g" path="res://scripts/state_machine/StateMachine.cs" id="14_g8d8c"]
 [ext_resource type="Script" uid="uid://b8n01nl5doiyy" path="res://scripts/state_machine/states/guard_states/PatrolState.cs" id="16_1m0jy"]
 [ext_resource type="AudioStream" uid="uid://c6o5bxg7by5b5" path="res://assets/sounds/characters/robot_beeping.mp3" id="17_a6eu7"]
@@ -157,12 +156,8 @@ _data = {
 }
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_whe1m"]
-radius = 0.248
+radius = 0.25
 height = 1.6917969
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rd4at"]
-radius = 0.0073242188
-height = 1.1930183
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_pvp44"]
 radius = 3.0
@@ -188,6 +183,10 @@ node_connections = [&"output", 0, &"Interact", &"Interact", 0, &"Locomotion", &"
 
 [sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_f6xns"]
 length = 0.39094985
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_f1elx"]
+height = 1.7875977
+radius = 0.84375
 
 [node name="Eyebot" type="CharacterBody3D" unique_id=1452287529 node_paths=PackedStringArray("Brain", "health", "headRig", "movementRig")]
 collision_layer = 4
@@ -621,12 +620,13 @@ radius = 0.032714844
 height = 0.04675293
 material = ExtResource("3_a6eu7")
 
-[node name="AiBrain" type="Node" parent="." unique_id=1140797833 node_paths=PackedStringArray("stateMachine", "navAgent", "visionConeCog")]
+[node name="AiBrain" type="Node" parent="." unique_id=1140797833 node_paths=PackedStringArray("stateMachine", "navAgent", "visionConeCog", "interactZone")]
 script = ExtResource("8_tarpo")
 stateMachine = NodePath("StateMachine")
 navAgent = NodePath("../NavigationAgent3D")
 arriveDistance = 0.8
 visionConeCog = NodePath("../HeadRig/VisionConeCog")
+interactZone = NodePath("../InteractZone")
 
 [node name="StateMachine" type="Node" parent="AiBrain" unique_id=538968987 node_paths=PackedStringArray("initialState")]
 script = ExtResource("14_g8d8c")
@@ -647,7 +647,7 @@ interceptState = NodePath("../Intercept")
 script = ExtResource("18_m8mjr")
 searchState = NodePath("../Search")
 patrolState = NodePath("../Patrol")
-memorySeconds = 2.5
+memorySeconds = 1.5
 
 [node name="Intercept" type="Node" parent="AiBrain/StateMachine" unique_id=732013893 node_paths=PackedStringArray("searchState", "chaseState")]
 script = ExtResource("19_pa770")
@@ -716,25 +716,8 @@ debug_color = Color(0.34, 0.45466667, 0.5, 0.4117647)
 transform = Transform3D(1, 0, -3.0199163e-07, 0, 1, 0, 3.0199163e-07, 0, 1, 0, 0.87981975, 0)
 script = ExtResource("11_qji2d")
 
-[node name="PromptShapeTrigger" type="Area3D" parent="HeadRig" unique_id=1106822600]
+[node name="ProjectileCollisionRayCast" type="RayCast3D" parent="HeadRig" unique_id=43132803]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17065167, 0)
-collision_layer = 512
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadRig/PromptShapeTrigger" unique_id=558990449]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.6002787)
-shape = SubResource("CapsuleShape3D_rd4at")
-
-[node name="InteractCog" type="RayCast3D" parent="HeadRig/PromptShapeTrigger" unique_id=1290976836]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44100153, 0)
-target_position = Vector3(0, 0, -1.2)
-collision_mask = 33
-hit_from_inside = true
-collide_with_areas = true
-debug_shape_custom_color = Color(0.45999998, 1, 0.5409999, 1)
-script = ExtResource("13_nsxgw")
-
-[node name="ProjectileCollisionRayCast" type="RayCast3D" parent="HeadRig/PromptShapeTrigger" unique_id=43132803]
 target_position = Vector3(0, 0, -50)
 collision_mask = 6
 debug_shape_thickness = 1
@@ -791,3 +774,11 @@ parameters/Interact/request = 0
 [node name="StepUp" type="CollisionShape3D" parent="." unique_id=722158541]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.4, -0.256)
 shape = SubResource("SeparationRayShape3D_f6xns")
+
+[node name="InteractZone" type="Area3D" parent="." unique_id=1773996513]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractZone" unique_id=368558247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8937988, 0)
+shape = SubResource("CylinderShape3D_f1elx")

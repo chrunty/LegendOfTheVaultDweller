@@ -18,7 +18,6 @@
 [ext_resource type="Script" uid="uid://cixop3mkcgbxg" path="res://scripts/characters/brains/AiBrain.cs" id="14_wg2od"]
 [ext_resource type="AudioStream" uid="uid://bfvvfebrp54y3" path="res://assets/sounds/characters/computer_beeping.mp3" id="15_3783o"]
 [ext_resource type="Script" uid="uid://c342ay82l6nib" path="res://scripts/navigation/VisionConeCog.cs" id="15_kpsfi"]
-[ext_resource type="Script" uid="uid://b6s03iu0mje7k" path="res://scripts/characters/cogs/InteractorCog.cs" id="15_sal4h"]
 [ext_resource type="AudioStream" uid="uid://duthbtw884b5l" path="res://assets/sounds/effects/faulty_fan_effect.mp3" id="16_3783o"]
 [ext_resource type="Script" uid="uid://bxa352w67038a" path="res://scripts/characters/rigs/HealthHitBoxRig.cs" id="16_r20qy"]
 [ext_resource type="Script" uid="uid://bkusyl2he0vpi" path="res://scripts/state_machine/states/turret_states/SweepState.cs" id="20_kpsfi"]
@@ -210,10 +209,6 @@ _data = {
 radius = 0.5908203
 height = 1.7800598
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dfkax"]
-radius = 0.0073242188
-height = 1.1930183
-
 [sub_resource type="SphereShape3D" id="SphereShape3D_wsb6m"]
 radius = 3.0
 
@@ -235,6 +230,10 @@ nodes/Interact/position = Vector2(280, 320)
 nodes/Interacting/node = SubResource("AnimationNodeAnimation_qd4qe")
 nodes/Interacting/position = Vector2(100, 480)
 node_connections = [&"output", 0, &"Interact", &"Interact", 0, &"Locomotion", &"Interact", 1, &"Interacting"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ofhvb"]
+height = 1.7875977
+radius = 0.84375
 
 [node name="Turret" type="CharacterBody3D" unique_id=1727575494 node_paths=PackedStringArray("Brain", "health", "headRig", "movementRig")]
 collision_layer = 4
@@ -645,11 +644,12 @@ height = 0.427755
 sides = 3
 material = ExtResource("2_6ikju")
 
-[node name="AiBrain" type="Node" parent="." unique_id=1110966818 node_paths=PackedStringArray("stateMachine", "navAgent", "visionConeCog")]
+[node name="AiBrain" type="Node" parent="." unique_id=1110966818 node_paths=PackedStringArray("stateMachine", "navAgent", "visionConeCog", "interactZone")]
 script = ExtResource("14_wg2od")
 stateMachine = NodePath("StateMachine")
 navAgent = NodePath("../NavigationAgent3D")
 visionConeCog = NodePath("../HeadRig/VisionConeCog")
+interactZone = NodePath("../InteractZone")
 
 [node name="StateMachine" type="Node" parent="AiBrain" unique_id=888841384 node_paths=PackedStringArray("initialState")]
 script = ExtResource("12_skg4a")
@@ -812,24 +812,8 @@ shape = SubResource("CapsuleShape3D_5xnmf")
 transform = Transform3D(1.2499998, 0, -7.946626e-08, 0, 1.25, 0, 7.946626e-08, 0, 1.2499998, 0, 1.7418582, 0)
 script = ExtResource("14_g5xjr")
 
-[node name="PromptShapeTrigger" type="Area3D" parent="HeadRig" unique_id=209827269]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17065167, 0)
-collision_layer = 512
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadRig/PromptShapeTrigger" unique_id=388997612]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.6002787)
-shape = SubResource("CapsuleShape3D_dfkax")
-
-[node name="InteractCog" type="RayCast3D" parent="HeadRig/PromptShapeTrigger" unique_id=1480086493]
-target_position = Vector3(0, 0, -1.2)
-collision_mask = 33
-hit_from_inside = true
-collide_with_areas = true
-debug_shape_custom_color = Color(0.45999998, 1, 0.5409999, 1)
-script = ExtResource("15_sal4h")
-
-[node name="ProjectileCollisionRayCast" type="RayCast3D" parent="HeadRig/PromptShapeTrigger" unique_id=818243107]
+[node name="ProjectileCollisionRayCast" type="RayCast3D" parent="HeadRig" unique_id=818243107]
+transform = Transform3D(1, 0, -7.1054274e-15, 0, 1, 0, 7.1054274e-15, 0, 1, 0, -0.17065167, 0)
 target_position = Vector3(0, 0, -50)
 collision_mask = 6
 debug_shape_thickness = 1
@@ -917,3 +901,11 @@ unit_size = 12.0
 pitch_scale = 0.8
 max_distance = 10.0
 parameters/looping = true
+
+[node name="InteractZone" type="Area3D" parent="." unique_id=1952337160]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractZone" unique_id=1286646564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8937988, 0)
+shape = SubResource("CylinderShape3D_ofhvb")

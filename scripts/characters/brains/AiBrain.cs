@@ -1,4 +1,6 @@
+using System;
 using Godot;
+using Godot.Collections;
 
 [GlobalClass]
 public partial class AiBrain : BaseBrain
@@ -18,6 +20,8 @@ public partial class AiBrain : BaseBrain
 	[Export] private VisionConeCog visionConeCog;
 	[Export] public float VisionDistance = 5f;
 	[Export] private float fovDegrees = 90.0f;
+
+	[Export] private Area3D interactZone;
 	#endregion
 
 	#region Public Variables
@@ -46,6 +50,22 @@ public partial class AiBrain : BaseBrain
 			LastKnownPosition = Target.GlobalPosition;
 
 		stateMachine?.Tick(delta);
+
+		if (interactZone.HasOverlappingAreas())
+		{
+			Array<Area3D> interactables = interactZone.GetOverlappingAreas();
+			foreach (Area3D point in interactables)
+			{
+				ActionPointCog actionPoint = point as ActionPointCog;
+				DoorRig door = actionPoint.Parent.GetRig<DoorRig>();
+
+				if (door != null && door.DoorState == DoorRig.DoorStates.Closed)
+				{
+					door.OpenDoor();
+					GD.Print("ai opened door");
+				}
+			}
+		}
 	}
 
 	public void ReportSighting()

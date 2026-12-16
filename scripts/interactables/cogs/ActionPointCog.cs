@@ -9,14 +9,16 @@ public partial class ActionPointCog : Area3D, ICog, IInteractable
 	private Array<CharacterController> bodiesAtPoint = [];
 	public bool HasBodiesAtPoint => bodiesAtPoint.Count > 0;
 
+	public BaseInteractable Parent { get; private set; }
 
 	[Signal] public delegate void InteractCalledEventHandler();
 	[Signal] public delegate void CharacterEnteredPointEventHandler(ActionPointCog point);
 
 
-    public override void _Ready()
+    public  void Init(BaseInteractable parent)
     {
         promptLabel.Visible = false;
+		Parent = parent;
     }
 
 	public void TryInteract(CharacterController character)

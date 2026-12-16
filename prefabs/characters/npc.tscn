@@ -13,7 +13,7 @@
 [ext_resource type="AnimationNodeStateMachine" uid="uid://uk4fblrnvyda" path="res://assets/animations/player_locomotion.tres" id="9_58uwt"]
 [ext_resource type="Script" uid="uid://dl0owev44q3ag" path="res://scripts/characters/rigs/HeadRig.cs" id="10_r3wh7"]
 [ext_resource type="Script" uid="uid://dfqdi4xd60cfl" path="res://scripts/characters/rigs/HandsRig.cs" id="11_2qwhn"]
-[ext_resource type="PackedScene" uid="uid://cxbtf0g5ujrcy" path="res://prefabs/characters/pip_boy.tscn" id="11_rjwk6"]
+[ext_resource type="PackedScene" uid="uid://cxbtf0g5ujrcy" path="res://prefabs/items/pip_boy.tscn" id="11_rjwk6"]
 [ext_resource type="Script" uid="uid://b6s03iu0mje7k" path="res://scripts/characters/cogs/InteractorCog.cs" id="12_gpvbq"]
 [ext_resource type="Script" uid="uid://d2bblhygqehad" path="res://scripts/characters/cogs/HandCog.cs" id="14_g60tr"]
 [ext_resource type="Script" uid="uid://dts0sj5otkv6r" path="res://scripts/characters/rigs/EquipmentRig.cs" id="14_gmys3"]
@@ -107,6 +107,10 @@ length = 0.39094985
 [sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_hjl10"]
 length = 0.39094985
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_d7t7f"]
+height = 1.7875977
+radius = 0.84375
+
 [node name="NPC" type="CharacterBody3D" unique_id=2070181425 node_paths=PackedStringArray("Brain", "health", "headRig", "movementRig", "handsRig", "inventoryRig")]
 collision_layer = 4
 collision_mask = 263
@@ -119,11 +123,12 @@ movementRig = NodePath("MovementRig")
 handsRig = NodePath("HeadRig/HandsRig")
 inventoryRig = NodePath("InventoryRig")
 
-[node name="Brain" type="Node" parent="." unique_id=1830330077 node_paths=PackedStringArray("stateMachine", "navAgent", "visionConeCog")]
+[node name="Brain" type="Node" parent="." unique_id=1830330077 node_paths=PackedStringArray("stateMachine", "navAgent", "visionConeCog", "interactZone")]
 script = ExtResource("3_b1rjv")
 stateMachine = NodePath("StateMachine")
 navAgent = NodePath("../NavigationAgent3D")
 visionConeCog = NodePath("../HeadRig/VisionConeCog")
+interactZone = NodePath("../InteractZone")
 
 [node name="StateMachine" type="Node" parent="Brain" unique_id=489893190 node_paths=PackedStringArray("initialState")]
 script = ExtResource("4_d7t7f")
@@ -705,5 +710,13 @@ shape = SubResource("SeparationRayShape3D_hjl10")
 [node name="StepUp4" type="CollisionShape3D" parent="." unique_id=1130168107]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.256, 0.4, 0)
 shape = SubResource("SeparationRayShape3D_hjl10")
+
+[node name="InteractZone" type="Area3D" parent="." unique_id=636192216]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractZone" unique_id=1481571747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8937988, 0)
+shape = SubResource("CylinderShape3D_d7t7f")
 
 [editable path="VaultBoyRig"]

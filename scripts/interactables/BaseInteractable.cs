@@ -7,6 +7,7 @@ public partial class BaseInteractable : Node3D
 	[Export] public string InteractableName { get; private set; }
 	[Export] private Array<ActionPointCog> actionPoints = [];
 	[Export] private Array<BaseRig> rigs = [];
+	[Export] private AudioStreamPlayer3D sfx;
 	[Export] private bool disabled;
 	[Export] private bool singleUse = false;
 
@@ -34,10 +35,13 @@ public partial class BaseInteractable : Node3D
 		}
 		foreach (ActionPointCog point in actionPoints)
 		{
+			point.Init(this);
 			point.Connect(ActionPointCog.SignalName.InteractCalled, Callable.From(Interact));
 			point.Connect(ActionPointCog.SignalName.CharacterEnteredPoint, Callable.From<ActionPointCog>(ShowPrompt));
 			point.OverridePrompt(interactVerb, InteractableName, interactKey);
 		}
+
+		EventBus.Instance.GameWon += ResetItem;
     }
 
 	private void Interact()
@@ -58,6 +62,8 @@ public partial class BaseInteractable : Node3D
 			else
 				inventory.OpenInventory();
 		}
+
+		sfx?.Play();
 
 		RefreshPrompts();
 		EmitSignal(SignalName.Interacted);
@@ -134,5 +140,10 @@ public partial class BaseInteractable : Node3D
 			if (point.HasBodiesAtPoint)
 				point.UpdateVisibility(true);
 		}
+	}
+
+	private void ResetItem()
+	{
+		used = false;
 	}
 }

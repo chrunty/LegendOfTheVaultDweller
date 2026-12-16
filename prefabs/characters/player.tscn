@@ -17,8 +17,7 @@
 [ext_resource type="Script" uid="uid://cjbc7lenab7jy" path="res://scripts/shared/rigs/InventoryRig.cs" id="14_g66nw"]
 [ext_resource type="Resource" uid="uid://dwxevej4ci6f2" path="res://data/inventories/player_inventory.tres" id="15_rpnd8"]
 [ext_resource type="Script" uid="uid://dts0sj5otkv6r" path="res://scripts/characters/rigs/EquipmentRig.cs" id="16_l70q0"]
-[ext_resource type="Resource" uid="uid://cn7r6r8d0sbbr" path="res://data/items/flashlight.tres" id="16_qd4qe"]
-[ext_resource type="PackedScene" uid="uid://cxbtf0g5ujrcy" path="res://prefabs/characters/pip_boy.tscn" id="17_gqqtv"]
+[ext_resource type="PackedScene" uid="uid://cxbtf0g5ujrcy" path="res://prefabs/items/pip_boy.tscn" id="17_gqqtv"]
 [ext_resource type="Script" uid="uid://bmdo5ocbw3sx2" path="res://scripts/characters/brains/PlayerBrain.cs" id="19_gqqtv"]
 [ext_resource type="Script" uid="uid://81gsl41bq8u2" path="res://scripts/resources/data/SettingsData.cs" id="19_qd4qe"]
 [ext_resource type="PackedScene" uid="uid://bpnq5y17pbs3q" path="res://prefabs/ui/hud_ui_controller.tscn" id="22_sho32"]
@@ -134,13 +133,13 @@ thirdPersonCameraCollisonCast = NodePath("../../HeadRig/ThirdPersonCameraCollisi
 [node name="VaultBoyRig" parent="." unique_id=1274195933 instance=ExtResource("3_gqqtv")]
 transform = Transform3D(-1, 0, 8.940697e-08, 0, 1, 0, -8.940697e-08, 0, -1, 0, 0, 0)
 
-[node name="BodyMesh" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="0" unique_id=1398800984]
+[node name="BodyMesh" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 294510747) index="0" unique_id=395386664]
 layers = 3
 
-[node name="HeadMesh" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="1" unique_id=839147636]
+[node name="HeadMesh" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 294510747) index="1" unique_id=1029496290]
 layers = 3
 
-[node name="Spine_03" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="2" unique_id=760005419]
+[node name="Spine_03" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 294510747) index="2" unique_id=760005419]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 influence = 0.3
 target_node = NodePath("../../../../HeadRig/HeadBoneMarker")
@@ -148,7 +147,7 @@ bone_name = "Spine_03"
 bone = 4
 duration = 0.2
 
-[node name="Neck" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="3" unique_id=1459311356]
+[node name="Neck" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 294510747) index="3" unique_id=1459311356]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 influence = 0.5
 target_node = NodePath("../../../../HeadRig/HeadBoneMarker")
@@ -156,14 +155,14 @@ bone_name = "Neck"
 bone = 5
 duration = 0.2
 
-[node name="Face" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="4" unique_id=894742195]
+[node name="Face" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 294510747) index="4" unique_id=894742195]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 target_node = NodePath("../../../../HeadRig/HeadBoneMarker")
 bone_name = "Head"
 bone = 6
 duration = 0.2
 
-[node name="Clavicle_R" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="5" unique_id=597182933]
+[node name="Clavicle_R" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 294510747) index="5" unique_id=597182933]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 active = false
 influence = 0.08
@@ -174,7 +173,7 @@ forward_axis = 1
 origin_offset = Vector3(1.71, 0, 0.985)
 duration = 0.2
 
-[node name="Upperarm_R" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="6" unique_id=1980143509]
+[node name="Upperarm_R" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 294510747) index="6" unique_id=1980143509]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 active = false
 influence = 0.629
@@ -186,7 +185,7 @@ primary_rotation_axis = 0
 origin_offset = Vector3(1.325, -1.445, 0)
 duration = 0.2
 
-[node name="Lowerarm_R" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="7" unique_id=1740747663]
+[node name="Lowerarm_R" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 294510747) index="7" unique_id=1740747663]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 active = false
 influence = 0.927
@@ -198,7 +197,7 @@ primary_rotation_axis = 2
 origin_offset = Vector3(0.14, 0, 0)
 duration = 0.2
 
-[node name="Hand_R" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 87665083) index="8" unique_id=325639005]
+[node name="Hand_R" type="LookAtModifier3D" parent="VaultBoyRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1274195933, 294510747) index="8" unique_id=325639005]
 transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, 0, 0, 0)
 active = false
 target_node = NodePath("../../../../HeadRig/AimBoneMarker")
@@ -669,7 +668,6 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 script = ExtResource("4_kqtwu")
 projectileRayCast = NodePath("../../../HeadRig/Camera3D/ProjectileCollisionRayCast")
 holsterMarker = NodePath("../../BoneAttachmentHolsterL/OffhandHolsterMarker")
-HeldItemData = ExtResource("16_qd4qe")
 
 [node name="BoneAttachmentLArmL" type="BoneAttachment3D" parent="EquipmentRig" unique_id=1128924450]
 transform = Transform3D(0.8155608, -0.56563467, 0.1221385, -0.5786713, -0.7971879, 0.17213607, 1.2724603e-06, -0.21106529, -0.97747153, -0.29770216, -0.46192622, 0.0803245)

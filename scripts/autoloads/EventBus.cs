@@ -47,6 +47,7 @@ public partial class EventBus : Node
 	[Signal] public delegate void CheckpointReachedEventHandler();
 	[Signal] public delegate void TurretsDisabledEventHandler();
 
+	[Signal] public delegate void ResetLevelEventHandler();
 
 
 	public override void _EnterTree()

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cq31nfudxkfng"]
+
+[ext_resource type="PackedScene" uid="uid://dv1dmqaf24wpc" path="res://_imports/characters/VaultBoy.glb" id="1_bwg5i"]
+[ext_resource type="Script" uid="uid://g052p2wvtp8e" path="res://scripts/scene_tools/Corpse.cs" id="1_nh75w"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nh75w"]
+radius = 0.4111328
+height = 1.3598633
+
+[node name="Corpse" type="Node3D" unique_id=414983460 node_paths=PackedStringArray("poser")]
+script = ExtResource("1_nh75w")
+poser = NodePath("VaultBoy/AnimationPlayer")
+
+[node name="VaultBoy" parent="." unique_id=675695690 instance=ExtResource("1_bwg5i")]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+
+[node name="Skeleton3D" parent="VaultBoy/Armature" parent_id_path=PackedInt32Array(675695690, 564579806) index="0" unique_id=599740288]
+bones/0/position = Vector3(0, 0.13301887, 0.8465258)
+bones/0/rotation = Quaternion(-0.5000001, -0.49999985, 0.5, 0.49999994)
+bones/1/position = Vector3(4.5663855e-09, 0.8006128, 0.029533941)
+bones/1/rotation = Quaternion(-0.4912251, -0.06645482, -0.116432756, 0.8606539)
+bones/2/rotation = Quaternion(0.5079406, -0.08710861, -0.051724542, 0.85541403)
+bones/3/rotation = Quaternion(4.6890465e-05, -0.1261144, -0.0008373467, 0.9920154)
+bones/4/rotation = Quaternion(0.16709875, -0.1081889, -0.009845349, 0.97993684)
+bones/5/rotation = Quaternion(0.26116082, 0.32265383, 0.009253587, 0.90972745)
+bones/6/rotation = Quaternion(0.0152588645, -0.012398535, 0.083845854, 0.9962848)
+bones/8/rotation = Quaternion(-0.018501015, -0.016806684, -0.7134707, 0.7002392)
+bones/9/rotation = Quaternion(0.032297883, -0.14960213, -0.5700118, 0.80725616)
+bones/10/rotation = Quaternion(0.063746065, 0.54596853, -0.6905027, 0.4701711)
+bones/11/rotation = Quaternion(-0.042624686, -0.0042146826, -0.055842597, 0.99752045)
+bones/12/rotation = Quaternion(0.13338622, 0.020245297, -0.31229368, 0.94035685)
+bones/13/rotation = Quaternion(0.24147609, 0.025200125, -0.26572382, 0.9329764)
+bones/15/rotation = Quaternion(-0.116053134, -0.06998556, 0.6583137, 0.74044365)
+bones/16/rotation = Quaternion(-0.12044594, -0.026005404, 0.47113806, 0.8734103)
+bones/17/rotation = Quaternion(0.47017813, -0.6629459, 0.28808984, 0.5063986)
+bones/18/rotation = Quaternion(-0.042624645, 0.004214646, 0.05584261, 0.9975205)
+bones/19/rotation = Quaternion(0.12983221, -0.03667907, 0.42682904, 0.894212)
+bones/20/rotation = Quaternion(0.19495516, -0.044806294, 0.27019128, 0.9417971)
+bones/23/rotation = Quaternion(0.18309167, -0.32048047, 0.91265476, -0.1755876)
+bones/24/rotation = Quaternion(-0.7802184, -1.079496e-05, -0.05871351, 0.62274545)
+bones/25/rotation = Quaternion(-0.03939842, 0.8535918, -0.39849782, 0.33320907)
+bones/26/rotation = Quaternion(0.12287182, -0.002171558, 0.006176066, 0.992401)
+bones/28/rotation = Quaternion(0.16525103, -0.0036053143, 0.9641766, -0.20746724)
+bones/29/rotation = Quaternion(-0.5564397, 1.4340503e-05, 0.04187355, 0.8298322)
+bones/30/rotation = Quaternion(0.4713258, 0.21966003, 0.061021738, 0.8519847)
+bones/31/rotation = Quaternion(0.122871816, 0.0021718433, -0.0061760196, 0.992401)
+
+[node name="AnimationPlayer" parent="VaultBoy" index="1" unique_id=314001408]
+reset_on_save = false
+autoplay = &"DeathPose01"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=986783170]
+transform = Transform3D(0.9999349, 0, 0.011403933, 0, 1, 0, -0.011403933, 0, 0.9999349, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=335686184]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -1.7394913e-09, -0.039794922)
+shape = SubResource("CapsuleShape3D_nh75w")
+
+[editable path="VaultBoy"]

@@ -1,20 +1,23 @@
+using System.Collections.Generic;
 using Godot;
 
 [GlobalClass]
 public partial class MainMenu : Control
 {
-	[Export] private Button startBtn, highscoreBtn, backBtn, quitBtn;
+	[Export] private Button startBtn, highscoreBtn, clearScoreboardBtn, backBtn, quitBtn;
 	[Export] private Control startBtnNode;
 	[Export] private Panel highscorePanel;
 	[Export] private VBoxContainer highscoreSlotContainer;
 	[Export] private PackedScene highscoreUiSlot; 
 
 	public bool GameInProgress { get; set; } = false;
+	private List<ScoreEntry> scores = [];
 
     public override void _Ready()
     {
         startBtn.Pressed += OnStartBtnPressed;
         highscoreBtn.Pressed += OnHighscoreBtnPressed;
+		clearScoreboardBtn.Pressed += OnClearScoreboardBtnPressed;
 		backBtn.Pressed += OnBackBtnPressed;
         quitBtn.Pressed += OnQuitBtnPressed;
 
@@ -64,13 +67,47 @@ public partial class MainMenu : Control
 
 	private void OnSaveToScoreboard(float time, int deaths)
 	{
-		ScoreEntryUiSlot slot = highscoreUiSlot.Instantiate<ScoreEntryUiSlot>();
-		highscoreSlotContainer.AddChild(slot);
-		slot.Init(time, deaths);
+        ScoreEntry score = new()
+        {
+            Deaths = deaths,
+            TimeSeconds = time
+        };
+        scores.Add(score);
+		SaveManager.Save(scores);
 	}
 
-	private void OnHighscoreBtnPressed() => highscorePanel.Visible = true;
+	private void OnClearScoreboardBtnPressed()
+	{
+		ClearScoreboardUi();
+
+		scores.Clear();
+		SaveManager.Save(scores);
+	}
+
+	private void OnHighscoreBtnPressed()
+	{
+		ClearScoreboardUi();
+
+		scores = SaveManager.Load();
+		foreach (ScoreEntry score in scores)
+		{
+			ScoreEntryUiSlot slot = highscoreUiSlot.Instantiate<ScoreEntryUiSlot>();
+			highscoreSlotContainer.AddChild(slot);
+			slot.Init((float)score.TimeSeconds, score.Deaths);
+		}
+
+		highscorePanel.Visible = true;
+	}
+
+	private void ClearScoreboardUi()
+	{
+		var slots = highscoreSlotContainer.GetChildren();
+		foreach (Node slot in slots)
+		{
+			slot.QueueFree();
+		}
+	}
+
 	private void OnBackBtnPressed() => highscorePanel.Visible = false;
 	private void OnQuitBtnPressed() => GetTree().Quit();
-
 }
