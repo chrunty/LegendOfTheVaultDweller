@@ -1597,7 +1597,6 @@ transform = Transform3D(-0.50000006, 0, -0.8660252, 0, 1, 0, 0.8660252, 0, -0.50
 Target = NodePath("../../../../Player")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1010116750]
-visible = false
 navigation_mesh = SubResource("NavigationMesh_ldxlf")
 
 [node name="NavigationLink3D" type="NavigationLink3D" parent="NavigationRegion3D" unique_id=1501895917]

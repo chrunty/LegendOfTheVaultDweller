@@ -673,8 +673,9 @@ leftBarrel = NodePath("../../../TurretMesh/OmniLight3D3")
 rightBarrel = NodePath("../../../TurretMesh/OmniLight3D4")
 sfx = NodePath("../../../AudioStreamPlayer3D4")
 
-[node name="Disabled" type="Node" parent="AiBrain/StateMachine" unique_id=2039846482]
+[node name="Disabled" type="Node" parent="AiBrain/StateMachine" unique_id=2039846482 node_paths=PackedStringArray("sweepState")]
 script = ExtResource("23_5nerd")
+sweepState = NodePath("../Sweep")
 
 [node name="TurretMesh" type="MeshInstance3D" parent="." unique_id=768910181]
 mesh = SubResource("ArrayMesh_650rr")
